@@ -27,7 +27,7 @@ class ISHA_Core_Settings {
 		return array(
 			'phone'        => array( __( 'Hotline', 'isha-core' ), 'text' ),
 			'email'        => array( __( 'Email hiển thị', 'isha-core' ), 'email' ),
-			'notify_email' => array( __( 'Email nhận thông báo đặt lịch (để trống = email admin)', 'isha-core' ), 'email' ),
+			'notify_email' => array( __( 'Email nhận thông báo đặt lịch và liên hệ (để trống = ISHA_NOTIFY_EMAIL trong wp-config.php, rồi tới email admin)', 'isha-core' ), 'email' ),
 			'address'      => array( __( 'Địa chỉ', 'isha-core' ), 'textarea' ),
 			'hours'        => array( __( 'Giờ làm việc (mỗi dòng: "Thứ 2 – Thứ 6: 08:00 – 18:00")', 'isha-core' ), 'textarea' ),
 			'map_url'      => array( __( 'Link nhúng Google Maps (Chia sẻ → Nhúng bản đồ → copy giá trị src)', 'isha-core' ), 'url' ),

@@ -142,6 +142,15 @@ function isha_booking_url() {
  * @return string
  */
 function isha_policies_url() {
+	// Trang danh sách thật là trang Elementor "Chính sách khách hàng" (slug chinh-sach-khach-hang), không dùng page template.
+	$page = get_page_by_path( 'chinh-sach-khach-hang', OBJECT, 'page' );
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		$url = get_permalink( $page );
+		if ( is_string( $url ) && '' !== $url ) {
+			return $url;
+		}
+	}
+	// Dự phòng: trang dùng mẫu "Chính sách dịch vụ" (hoặc trang chủ nếu chưa có).
 	return isha_page_url_by_template( 'templates/template-policies.php' );
 }
 

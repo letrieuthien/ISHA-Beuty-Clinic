@@ -66,7 +66,7 @@ $isha_svc_img = ISHA_URI . '/assets/img/scene/';
 		</div>
 
 		<?php
-		// Vòng cung ánh kim (assets/css/card-ring.css, assets/js/card-ring/; README-card-ring.md): thẻ hai mặt. Chưa có JS: hàng cuộn ngang
+		// Vòng cung ánh kim (assets/css/card-ring.css, assets/js/card-ring/; docs/sections/README-card-ring.md): thẻ hai mặt. Chưa có JS: hàng cuộn ngang
 		// scroll-snap, viền vàng tĩnh, rê chuột / Tab vào thẻ thì lật ra mặt sau. JS nâng cấp thành vòng 3D xoay ở chân núi (main.js).
 		// __glint (ánh kim chạy), __hit / __flare (chỗ tia nắng chạm viền) là lớp trang trí rỗng.
 		?>

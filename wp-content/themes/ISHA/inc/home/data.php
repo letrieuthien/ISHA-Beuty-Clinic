@@ -51,7 +51,7 @@ function isha_home_page_id() {
 }
 
 /**
- * Nội dung mặc định của trang chủ (Phụ lục A của docs/prompt-trang-chu.md).
+ * Nội dung mặc định của trang chủ.
  *
  * Khoá khớp từng trường và nhóm trong home-schema.php của ISHA Core: chuỗi cho text/textarea, true cho bool, 0 cho
  * image/video, array() cho gallery, danh sách đủ số phần tử cho nhóm lặp. Không có khoá `enabled` (công tắc do ISHA Core

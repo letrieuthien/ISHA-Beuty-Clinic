@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Quét code thừa của section "Bình minh lan tỏa" (docs/isha-lookdev-prompt-v3.md mục 1). Theme không có bước build nên không có
+ * Quét code thừa của section "Bình minh lan tỏa". Theme không có bước build nên không có
  * tree-shaking: file hay khoá còn sót vẫn nằm trong repo và gây nhiễu.
  *
  * Ba phép quét:

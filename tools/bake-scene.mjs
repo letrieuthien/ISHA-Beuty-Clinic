@@ -13,7 +13,7 @@
  *   - poster.webp (1920 × 1080) và poster-m.webp (860 × 1864, khung dọc): chính cảnh v3 đã tô màu ở giữa đoạn cuộn (p = 0.5), chụp từ
  *     tools/lookdev.html (SwiftShader, không bụi, không grain: grain phủ bằng CSS). Nền của chế độ tĩnh (giảm chuyển động, không JS),
  *     chế độ 2D và màn che lúc WebGL đang dựng (đặc tả mục 16). Chạy lại sau khi đổi màu / ánh sáng của cảnh. Chỉ poster: --only=poster.
- *   - ../cards/brushed.webp (256 × 256, lặp liền): vân kim loại chải xước của mặt thẻ "Vòng cung ánh kim" (README-card-ring.md), nhiễu
+ *   - ../cards/brushed.webp (256 × 256, lặp liền): vân kim loại chải xước của mặt thẻ "Vòng cung ánh kim" (docs/sections/README-card-ring.md), nhiễu
  *     xám kéo ngang (mờ theo trục x, nối vòng nên lặp không thấy mối). Chỉ texture này: --only=brushed.
  * Không có bản đồ độ sâu: độ sâu tự suy từ độ sáng (README mục 9), trang thật không dò depth.webp.
  */

@@ -1,5 +1,5 @@
 /**
- * Sương của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 11). 4 dải desktop, 2 điện thoại (tầng chất lượng chọn theo CONFIG.mist.priority).
+ * Sương của cảnh v3. 4 dải desktop, 2 điện thoại (tầng chất lượng chọn theo CONFIG.mist.priority).
  *
  * Mỗi dải là một quad rộng trên mặt phẳng z = −khoảng cách, đặt theo HÀNG ẢNH (thung lũng nằm ở đâu trong ảnh, qua luật đóng khung của
  * plate.js) nên đúng chỗ trên mọi tỉ lệ khung và có parallax như núi ở cùng độ sâu. Che khuất mềm bởi lưới ảnh (OCCLUSION_GLSL của plate.js,

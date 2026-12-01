@@ -25,7 +25,6 @@ themes/ISHA/
 ├─ assets/                    css, js, vendor, fonts, icons, images, img (chi tiết bên dưới)
 ├─ tests/                     12 test Node (*.test.mjs): autoplay, card-machine, card-ring-{governor,light,machine,ring,spring}, intro, intro-layout, lifecycle, stops, tier
 ├─ languages/README.txt       Chưa có .po/.mo (chuỗi gốc tiếng Việt, textdomain isha)
-└─ README-card-ring.md, README-services-cinematic.md   Ghi chú quyết định của hai module lớn
 ```
 
 ### inc/ (nạp bởi functions.php theo đúng thứ tự dưới đây)
@@ -60,7 +59,7 @@ themes/ISHA/
 | `admin.php` (47) | Ẩn mục Bình luận ở wp-admin |
 | `customizer.php` (229) | Panel `isha_panel` (landing, hero, home, footer, 404) + live preview |
 | `demo-content.php` (145) | Tạo 9 trang + menu khi kích hoạt theme (một lần, option `isha_default_content_installed`) |
-| `plugins/recommended.php` (56) | Nhắc kích hoạt ISHA Core (hàm `isha_recommended_plugins()` không được gọi ở đâu) |
+| `plugins/recommended.php` (56) | Nhắc kích hoạt ISHA Core |
 | `plugins/compat.php` (43) | CF7 autop, breadcrumb Yoast, nạp `elementor.css` |
 
 ### template-parts/ (gom theo nhóm)
@@ -108,7 +107,6 @@ plugins/isha-core/
 │  ├─ class-forms.php, class-booking.php, class-contact.php   Form công khai: nonce AJAX, rate-limit, CPT hộp thư, email
 │  ├─ class-shortcodes.php, lp-waves-data.php   11 shortcode + dữ liệu 6 lớp sóng SVG
 │  ├─ class-legacy-urls.php   301 /bai-viet/... sang /tin-tuc/...
-│  └─ class-seed.php          Seed 6 nhóm + 17 liệu trình + 3 loại sự kiện (nút admin, WP-CLI `wp isha seed services`)
 └─ assets/
    ├─ css/isha-core.css (360)  CSS front-end của shortcode (nạp ở MỌI trang), admin-home.css, admin-media.css
    └─ js/                      Front: isha-lp-ladder.js, isha-lp-stack.js · Admin: admin-media.js, admin-home.js, admin-gallery.js
@@ -260,7 +258,6 @@ Trang chủ `page_on_front` và Trang bài viết `page_for_posts` do option cor
 | Page mẫu "Chính sách dịch vụ" | `templates/template-policies.php` | `isha_page_banner()` + shortcode `[isha_policies view="list"]` | |
 | `/lien-he/` | `templates/template-contact.php` | `contact/page.php` (mode contact) → `forms/contact-form.php` | |
 | `/dat-lich-hen/` | `templates/template-booking.php` | `contact/page.php` (mode booking) → `forms/booking-form.php` | Popup `dialog#isha-book` in ở chân mọi trang |
-| Page mẫu "Toàn chiều rộng" | `templates/template-fullwidth.php` | chỉ `the_content()` | |
 | Page thường (ví dụ `chinh-sach-khach-hang`) | `page.php` (hoặc mẫu Elementor nếu chọn: chưa xác minh) | `isha_page_banner()`, `the_content()`, `comments_template()` | |
 | Bài core (`post`) | `single.php` | `isha_page_banner()`, `comments_template()` | |
 | `/?s=` | `search.php` | `content-card.php` / `content-none.php`, `sidebar.php` | `searchform.php` dùng qua `get_search_form()` trong `content-none.php:15` |
@@ -294,7 +291,7 @@ Chỉ ghi dự án có dùng plugin nào và dùng vào việc gì (theo thư m�
 
 Chú ý: comment đầu file trong code còn trỏ tới `docs/*.md` đã bị xoá hoặc không còn trong `docs/` (`news.md`, `events.md`, `testimonial.md`, `testimonial-mobile.md`, `single-service.md`, `prompt-trang-chu.md`, `prompt-section-the-vong-cung.md`, `footer.md`, `header.md`, `search.md`, `founder-section*.md`, `ISHA Beauty Clinic_ productsList.md`, `bang-ma-mau.md`): chỉ là lịch sử, không tin nội dung của chúng. `.gitignore` có dòng `docs/` nên file trong `docs/` **không** hiện trong `git status`.
 
-Ngoài theme/plugin: `tools/` (ở gốc repo) gồm `bake-intro.mjs`, `bake-scene.mjs`, `deadcode.mjs`, `shot.mjs`, `lookdev*.{html,js}`, `out/`, `imgs-research/`; bộ QA hồi quy nằm ngoài repo ở `C:\xampp\isha-backups\2026-11-18_after-phase3-restructure\qa-regression\` (`run.mjs`, `README-QA.md`).
+Ngoài theme/plugin: `tools/` (ở gốc repo) gồm `bake-intro.mjs`, `bake-scene.mjs`, `deadcode.mjs`, `shot.mjs`, `lookdev*.{html,js}`, `out/`, `refs/` (ảnh nguồn, gitignore; `refs/visual/Visual_*.png` cho `bake-intro.mjs`), `.htaccess` (`Require local`); bộ QA hồi quy nằm ngoài repo ở `C:\xampp\isha-backups\2026-11-18_after-phase3-restructure\qa-regression\` (`run.mjs`, `README-QA.md`).
 
 ## 7. Ghi chú lệch (tin code, ghi ngắn)
 
@@ -307,5 +304,4 @@ Ngoài theme/plugin: `tools/` (ở gốc repo) gồm `bake-intro.mjs`, `bake-sce
 | `page-tin-tuc.php:3-6` tự áp cho slug `tin-tuc` | Trang này là "Trang bài viết" nên WP dùng `home.php` (mẫu chỉ là dự phòng) |
 | `style.css:17` "toàn bộ CSS ở main.css" | Đúng, nhưng `style.css` vẫn được nạp thành một request riêng (`enqueue.php:18`) |
 | `style.css:8` "Requires at least 6.0" | Code dùng `strategy: defer` (WP 6.3+) và Script Modules (6.5+, có `function_exists` bảo vệ); Elementor 4.3.6 yêu cầu WP 6.8 nên không ảnh hưởng |
-| `recommended.php` liệt kê Yoast/WP Super Cache/UpdraftPlus | Hàm `isha_recommended_plugins()` không được gọi; chỉ có thông báo ISHA Core |
 | `isha-lp-ladder.js:18` mốc `max-width: 900px`; `isha-lp-stack.js:14` mốc `767px` | Khác mốc 900/901 và 560/561 của theme (mục 8 file 02) |

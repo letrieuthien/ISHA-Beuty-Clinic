@@ -1,8 +1,8 @@
 /**
- * Hằng số của "Vòng cung ánh kim" (docs/prompt-section-the-vong-cung.md, phụ lục). Giá trị khởi đầu, chỉnh qua lil-gui
+ * Hằng số của "Vòng cung ánh kim". Giá trị khởi đầu, chỉnh qua lil-gui
  * (tools/lookdev-card-ring.html, nút "Copy config JSON"). Không đóng băng: bảng debug ghi trực tiếp.
  *
- * Lệch prompt (README-card-ring.md):
+ * Lệch đặc tả (docs/sections/README-card-ring.md):
  * - Vòng nằm trong section "Bình minh lan tỏa" (thay dãy card ở chân núi, khách chọn), trên cảnh WebGL: thẻ nhỏ hơn prompt
  *   (200 × 280 desktop thay 260 × 360) để vẫn thấy mặt trời và núi; R nhỏ theo (1100 thay 1400) để độ cong lõm như cũ (thẻ ở mép khung
  *   to hơn thẻ giữa khoảng 1.2 lần).

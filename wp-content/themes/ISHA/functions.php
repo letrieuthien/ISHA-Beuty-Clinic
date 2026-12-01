@@ -43,7 +43,7 @@ $isha_includes = array(
 	'inc/admin.php',              // Tuỳ chỉnh wp-admin khi theme bật: ẩn mục Bình luận (menu và thanh admin).
 	'inc/customizer.php',         // Tuỳ biến giao diện (hero, footer, ...).
 	'inc/demo-content.php',       // Tạo trang + menu mặc định khi kích hoạt theme.
-	'inc/plugins/recommended.php',// Nhắc cài plugin ISHA Core & plugin khuyên dùng.
+	'inc/plugins/recommended.php',// Nhắc kích hoạt plugin ISHA Core.
 	'inc/plugins/compat.php',     // Tương thích plugin bên thứ ba (Contact Form 7, ...).
 );
 

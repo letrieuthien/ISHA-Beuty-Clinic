@@ -1,0 +1,9 @@
+# Công cụ dev (lookdev, bake ảnh, chụp): chỉ mở từ máy dev (localhost). Lỡ tải lên host thì không phục vụ ra ngoài.
+<IfModule mod_authz_core.c>
+	Require local
+</IfModule>
+<IfModule !mod_authz_core.c>
+	Order deny,allow
+	Deny from all
+	Allow from 127.0.0.1 ::1
+</IfModule>

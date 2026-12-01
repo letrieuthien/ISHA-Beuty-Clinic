@@ -1142,6 +1142,9 @@
 				geo.r1 = Math.sqrt( dx * dx + dy * dy ) + 2;
 				film.style.setProperty( '--iris-x', cx.toFixed( 1 ) + 'px' );
 				film.style.setProperty( '--iris-y', cy.toFixed( 1 ) + 'px' );
+				if ( rays ) {
+					rays.style.setProperty( '--rw', ( 50 / Math.max( s.width, 1 ) ).toFixed( 4 ) ); // 1px màn hình đổi sang đơn vị viewBox của tia (SVG rộng 4 lần mặt trời, viewBox 200).
+				}
 				show( cur.e, cur.t );
 			}
 

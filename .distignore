@@ -1,0 +1,36 @@
+# Không đưa lên production. Dùng khi đóng gói/đồng bộ (rsync --exclude-from=.distignore, wp dist-archive, hoặc bỏ tay khi FTP).
+# Chỉ là danh sách loại trừ: các mục dưới đây vẫn nằm trong git để bảo trì.
+
+# Kho mã và cấu hình máy dev
+.git/
+.gitignore
+.gitattributes
+.distignore
+.claude/
+.vscode/
+.idea/
+CLAUDE.md
+README.md
+LICENSE
+
+# Tài liệu nội bộ và công cụ dev (lookdev, bake ảnh, chụp, dò code thừa)
+docs/
+tools/
+wp-content/themes/ISHA/tests/
+
+# Mẫu cấu hình (host dùng wp-config.php riêng)
+wp-config-sample.php
+
+# Lộ phiên bản WordPress
+readme.html
+license.txt
+
+# Sao lưu, cache, nhật ký
+*.bak
+*.bak-*
+*.sql
+*.sql.gz
+*.log
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/cache/

@@ -109,20 +109,28 @@ class ISHA_Core_Forms {
 	}
 
 	/**
-	 * Gửi email thông báo cho phòng khám (văn bản thuần). Người nhận: "Email nhận thông báo" ở ISHA Clinic, trống thì email quản trị.
+	 * Gửi email thông báo cho phòng khám (văn bản thuần). Người nhận, theo thứ tự ưu tiên: "Email nhận thông báo" ở ISHA Clinic,
+	 * hằng số ISHA_NOTIFY_EMAIL trong wp-config.php, email quản trị của WordPress.
 	 *
 	 * @param string $subject   Tiêu đề (đã có tên website).
 	 * @param array  $lines     Các dòng nội dung.
 	 * @param string $reply_to  Email người gửi (tuỳ chọn).
+	 * @param int    $post_id   ID lịch hẹn hoặc lời nhắn để ghi trạng thái gửi thư (tuỳ chọn).
 	 * @return bool
 	 */
-	public static function notify( $subject, array $lines, $reply_to = '' ) {
-		$to      = function_exists( 'isha_core_get' ) ? isha_core_get( 'notify_email', get_option( 'admin_email' ) ) : get_option( 'admin_email' );
+	public static function notify( $subject, array $lines, $reply_to = '', $post_id = 0 ) {
+		$default = defined( 'ISHA_NOTIFY_EMAIL' ) && is_email( (string) ISHA_NOTIFY_EMAIL ) ? (string) ISHA_NOTIFY_EMAIL : get_option( 'admin_email' );
+		$to      = function_exists( 'isha_core_get' ) ? isha_core_get( 'notify_email', $default ) : $default;
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 		if ( '' !== $reply_to && is_email( $reply_to ) ) {
 			$headers[] = 'Reply-To: ' . $reply_to;
 		}
-		return (bool) wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+		ISHA_Core_Mailer::reset_error();
+		$sent = (bool) wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+		if ( $post_id ) {
+			ISHA_Core_Mailer::record( $post_id, $sent );
+		}
+		return $sent;
 	}
 
 	/**

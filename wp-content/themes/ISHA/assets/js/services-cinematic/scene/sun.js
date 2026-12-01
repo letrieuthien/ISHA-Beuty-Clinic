@@ -1,5 +1,5 @@
 /**
- * Mặt trời và ánh sáng thể tích của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 10). Bỏ hẳn sprite tia bánh răng và vòng lens-flare cũ.
+ * Mặt trời và ánh sáng thể tích của cảnh v3. Bỏ hẳn sprite tia bánh răng và vòng lens-flare cũ.
  *
  * Che khuất: không dùng depth test cứng (cắt quầng / tia theo đường đồng độ sâu giữa sườn núi thành mép sắc); mỗi pixel tự tính lưới ảnh
  * nằm trước hay sau mình (OCCLUSION_GLSL của plate.js) và mờ dần trong khoảng mềm. Đĩa dùng khoảng mềm hẹp nên ở đường viền rặng vẫn bị cắt

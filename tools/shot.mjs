@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Chụp tools/lookdev.html ra PNG trong tools/out/ (docs/isha-lookdev-prompt-v3.md mục 17.1). Chạy từ gốc repo:
+ * Chụp tools/lookdev.html ra PNG trong tools/out/. Chạy từ gốc repo:
  *
  *   node tools/shot.mjs [--views=depth] [--p=0,0.33,0.66,1] [--size=1920x1080] [--dpr=1] [--tag=v3] [--source=auto] [--url=...] [--gpu]
  *                       [--times=0,10,20,30] [--extra=&birds=6]

@@ -141,8 +141,8 @@ export async function detectMode( { reduced, debug, timeoutMs = 2500, loadDetect
 export const LADDER_DIMS = Object.freeze( [ 'grid', 'mist', 'dust', 'rays' ] );
 
 /**
- * Thang chất lượng của governor (thuần). Bậc 0 là preset của chế độ đầu; mỗi bậc sau hạ đúng một thứ theo thứ tự của docs/isha-lookdev-prompt-v3.md
- * mục 16 (bỏ cỏ lau theo góp ý khách): DPR → (tắt bloom) → mật độ lưới → số dải sương → số hạt bụi → số quad tia, rồi DPR 1.0, cuối cùng 2D. Mỗi bậc giảm số
+ * Thang chất lượng của governor (thuần). Bậc 0 là preset của chế độ đầu; mỗi bậc sau hạ đúng một thứ theo thứ tự đã chốt
+ * (bỏ cỏ lau theo góp ý khách): DPR → (tắt bloom) → mật độ lưới → số dải sương → số hạt bụi → số quad tia, rồi DPR 1.0, cuối cùng 2D. Mỗi bậc giảm số
  * lượng còn một nửa (làm tròn lên) nhưng không dưới một nửa cấu hình LITE. Bậc không làm gì khác trên thiết bị này thì bỏ (hạ DPR khi màn hình
  * vốn DPR thấp; tắt bloom khi chưa bật). Grain và vignette không nằm trong thang: không bao giờ bị tắt.
  *

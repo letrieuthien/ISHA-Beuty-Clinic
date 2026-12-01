@@ -1,6 +1,6 @@
 <?php
 /**
- * Nhắc cài plugin ISHA Core (bắt buộc cho dịch vụ/đặt lịch) và plugin khuyên dùng.
+ * Nhắc kích hoạt plugin ISHA Core (bắt buộc cho dịch vụ/đặt lịch).
  * Không phụ thuộc TGMPA để theme nhẹ và dễ bảo trì.
  *
  * @package ISHA
@@ -8,19 +8,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
-}
-
-/**
- * Danh sách plugin khuyên dùng (slug => tên).
- *
- * @return array
- */
-function isha_recommended_plugins() {
-	return array(
-		'wordpress-seo' => 'Yoast SEO',
-		'wp-super-cache' => 'WP Super Cache',
-		'updraftplus'   => 'UpdraftPlus (sao lưu)',
-	);
 }
 
 /**

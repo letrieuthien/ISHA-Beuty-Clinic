@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VÒNG CUNG ÁNH KIM (docs/prompt-section-the-vong-cung.md; README-card-ring.md)
+   VÒNG CUNG ÁNH KIM (docs/sections/README-card-ring.md)
    Dãy thẻ liệu trình ở chân núi của section "Bình minh lan tỏa": thẻ dựng trên mặt trong một hình trụ, người xem ở tâm (assets/js/card-ring/).
    Chỉ token màu; 4 mã kim loại (--isha-metal-*) chỉ cho viền. Không có .is-3d (chưa có JS, giảm chuyển động): hàng cuộn ngang tĩnh.
    ========================================================================== */
@@ -12,7 +12,7 @@
 	   mask), mà thẻ ở rìa vòng lõm to và cao hơn thẻ giữa nên quầng ánh kim ở mép trên của chúng vượt lên quá mép khung và bị cắt thành
 	   một đường ngang thẳng. Khung nới ra --ring-bleed mỗi phía, margin âm bù lại nên bố cục không đổi; gốc phối cảnh tính trên phần lõi
 	   (ring.js), toạ độ thẻ trừ đệm (index.js). Khung trong suốt và trùm lên nội dung kề bên: chỉ thẻ nhận chuột. Quy tắc như quad hiệu
-	   ứng (README-services-cinematic mục 49): không để mép khung cắt ngang một lớp sáng. */
+	   ứng (docs/sections/README-services-cinematic.md mục 49): không để mép khung cắt ngang một lớp sáng. */
 	--ring-bleed: 120px;
 	position: relative;
 	height: calc(var(--ring-card-h) * 1.5 + 2 * var(--ring-bleed));

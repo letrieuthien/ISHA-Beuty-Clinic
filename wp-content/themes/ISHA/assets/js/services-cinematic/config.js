@@ -31,7 +31,7 @@ export const CONFIG = {
 
 	debugProgress: -1,            // >= 0: ép progress (thanh trượt debug), -1: theo bình minh tự chạy
 
-	// Cảnh v3 (docs/isha-lookdev-prompt-v3.md). Ảnh nguồn: một tấm ảnh núi thật; số đo ở bước 1 (README mục 6 – 8, tools/refs/NOTES.md).
+	// Cảnh v3. Ảnh nguồn: một tấm ảnh núi thật; số đo ở bước 1 (docs/sections/README-services-cinematic.md mục 6 – 8, tools/refs/NOTES.md).
 	// Lưới ảnh nền (scene/plate.js, đặc tả 3.3 – 3.5, 5.2, 7). Đỉnh đặt dọc tia từ camera tham chiếu (vị trí p = 0) ở khoảng cách
 	// mix( near, far, độ sâu ): nhìn từ đó hình trùng khít ảnh gốc, camera rời chỗ mới sinh parallax.
 	plate: {
@@ -176,7 +176,7 @@ export const CONFIG = {
 		dprSteps: [ 1.75, 1.5, 1.25, 1 ],
 	},
 
-	// Tầng chất lượng của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 16; bậc 0 của thang governor, tier.js buildLadder hạ dần từ đây). Mọi
+	// Tầng chất lượng của cảnh v3 (bậc 0 của thang governor, tier.js buildLadder hạ dần từ đây). Mọi
 	// thiết bị chạy cùng một cảnh, chỉ khác tham số. grid: số segment ngang của lưới địa hình (dọc = grid · 9 / 16); mist: số dải sương; dust:
 	// số hạt bụi; rays: số quad tia thể tích; bloom: chỉ desktop. LITE là cấu hình điện thoại. (Cỏ lau của đặc tả đã bỏ theo góp ý khách.)
 	presets: {

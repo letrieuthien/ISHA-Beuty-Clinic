@@ -1,5 +1,5 @@
 /**
- * Trang lookdev của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 17). Nạp đúng các module scene của theme, lil-gui đầy đủ, nút "Copy config
+ * Trang lookdev của cảnh v3. Nạp đúng các module scene của theme, lil-gui đầy đủ, nút "Copy config
  * JSON". Làm và duyệt từng bước ở đây trước khi tích hợp vào theme (bước 8).
  *
  * Chế độ xem: scene (cảnh), alpha / stretch / rim (gỡ lỗi lưới ảnh: độ đục, độ giãn so với vị trí tham chiếu, viền sáng), photo / depth /

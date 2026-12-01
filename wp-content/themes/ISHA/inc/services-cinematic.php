@@ -4,8 +4,8 @@
  *
  * Khi section phủ kín màn hình, bình minh tự chạy: camera tiến tới, mặt trời mọc từ chân đỉnh núi chính (không theo cuộn chuột; khuất hẳn
  * thì đặt lại, quay lại thì chạy lại). Liệu trình là vòng cung ánh kim ở chân núi. Cảnh nền (v3): một ảnh núi thật + bản đồ độ sâu suy từ độ
- * sáng + camera 2.5D bằng WebGL (Three.js r187). Đặc tả: docs/isha-lookdev-prompt-v3.md
- * (thay docs/ISHA Beauty Clinic_ productsList.md cho phần cảnh); ghi chú quyết định: README-services-cinematic.md (thư mục theme).
+ * sáng + camera 2.5D bằng WebGL (Three.js r187). Ghi chú quyết định:
+ * docs/sections/README-services-cinematic.md.
  *
  * Tệp này: dựng dữ liệu (isha_svc_data, cache transient 12 giờ theo nhóm, xoá khi lưu liệu trình hoặc sửa nhóm), đăng ký thư viện tự host
  * trong assets/vendor bằng WordPress Script Modules API (importmap gốc của WP 6.5+), nạp CSS/JS có điều kiện (chỉ trang nhóm dịch vụ có

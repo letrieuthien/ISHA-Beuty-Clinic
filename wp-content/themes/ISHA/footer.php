@@ -4,7 +4,7 @@
  *
  * - Tầng 1: dải mời đặt lịch riêng (isha_footer_invite_visible(): ẩn khi trang đã có khối đặt lịch riêng).
  * - Tầng 2: lưới 4 cột: nhận diện + mạng xã hội, Liên hệ, Giờ làm việc, Khám phá.
- * - Tầng 3: bottom bar: bản quyền, liên kết chính sách, chỗ đặt bộ chuyển ngôn ngữ (action isha_footer_language_switcher).
+ * - Tầng 3: bottom bar: bản quyền, liên kết chính sách (bộ chuyển ngôn ngữ nằm ở header).
  * Chế độ landing (isha_landing_only()): chỉ còn cột nhận diện và bản quyền.
  *
  * @package ISHA
@@ -23,7 +23,6 @@ $isha_address = trim( (string) isha_opt( 'address' ) );
 $isha_route   = isha_footer_directions_url();
 $isha_hours   = isha_footer_hours();
 $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
-$isha_lang    = ! $isha_landing && has_action( 'isha_footer_language_switcher' );
 ?>
 </main><!-- #content -->
 
@@ -149,9 +148,8 @@ $isha_lang    = ! $isha_landing && has_action( 'isha_footer_language_switcher' )
 				}
 				?>
 			</p>
-			<?php if ( $isha_legal || $isha_lang ) : ?>
+			<?php if ( $isha_legal ) : ?>
 			<div class="site-footer__legal">
-				<?php if ( $isha_legal ) : ?>
 				<nav aria-label="<?php esc_attr_e( 'Chính sách', 'isha' ); ?>">
 					<ul class="site-footer__legal-list">
 						<?php foreach ( $isha_legal as $isha_link ) : ?>
@@ -159,10 +157,6 @@ $isha_lang    = ! $isha_landing && has_action( 'isha_footer_language_switcher' )
 						<?php endforeach; ?>
 					</ul>
 				</nav>
-				<?php endif; ?>
-				<?php if ( $isha_lang ) : ?>
-					<div class="site-footer__lang"><?php do_action( 'isha_footer_language_switcher' ); ?></div>
-				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 		</div>

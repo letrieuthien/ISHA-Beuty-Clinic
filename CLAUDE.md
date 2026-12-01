@@ -40,8 +40,8 @@ Site WordPress của phòng khám da liễu thẩm mỹ ISHA, chạy local trên
 | Founder 3D, bánh xe dịch vụ, sự kiện trang chủ | `assets/js/founder-gallery/`, `home-wheel/`, `events-list/` |
 | Giới thiệu, Không gian ISHA | `inc/about.php`, `inc/space.php`, `template-parts/about/`, `template-parts/space/`, `about.css`, `space.css`; trường: `isha-core/class-about-fields.php`, `class-space-fields.php` |
 | Trang Dịch vụ, nhóm dịch vụ | `inc/services-hero.php`, `inc/service-group.php`, `template-parts/services-*.php`, `template-parts/service-group/`; trường: `isha-core/class-term-fields.php` |
-| Cảnh WebGL "Bình minh" (`#lieu-trinh`) | `assets/js/services-cinematic/`, `inc/services-cinematic.php`, `README-services-cinematic.md`, `docs/isha-lookdev-prompt-v3.md`; công cụ `tools/bake-*.mjs`; test `tests/` |
-| Vòng thẻ Card Ring | `assets/js/card-ring/`, `card-ring.css`, `README-card-ring.md` |
+| Cảnh WebGL "Bình minh" (`#lieu-trinh`) | `assets/js/services-cinematic/`, `inc/services-cinematic.php`, `docs/sections/README-services-cinematic.md`; công cụ `tools/bake-*.mjs` (ảnh nguồn `tools/refs/`, gitignore); test `tests/` |
+| Vòng thẻ Card Ring | `assets/js/card-ring/`, `card-ring.css`, `docs/sections/README-card-ring.md` |
 | Chi tiết liệu trình | `inc/service-single.php`, `template-parts/service-single.php`, `service-single.css/js` |
 | Danh sách Tin tức / Sự kiện | `inc/editorial-list.php`, `template-parts/editorial/`, `editorial-list.css`; mẫu mỏng `home.php`, `page-danh-sach-su-kien.php` |
 | Chi tiết Tin tức / Sự kiện | `inc/post-single.php`, `template-parts/post-article.php`, `post-event.php`, `post-article.css`, `post-event.css`, `post-article.js` |

@@ -1,5 +1,5 @@
 /**
- * Renderer WebGL của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 4 và phụ lục).
+ * Renderer WebGL của cảnh v3.
  *
  * - outputColorSpace sRGB; tone mapping Neutral, A/B với AgX qua debug. Không dùng ACESFilmic (làm lệch hue của vàng).
  * - DPR có trần (tầng chất lượng: desktop 1.75, điện thoại 1.5; governor hạ dần).

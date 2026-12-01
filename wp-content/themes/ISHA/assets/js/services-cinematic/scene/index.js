@@ -1,5 +1,5 @@
 /**
- * Cảnh v3 trên trang thật (bước 8): một ảnh thật + độ sâu tự suy từ độ sáng + camera 2.5D (docs/isha-lookdev-prompt-v3.md), cùng các module
+ * Cảnh v3 trên trang thật (bước 8): một ảnh thật + độ sâu tự suy từ độ sáng + camera 2.5D, cùng các module
  * đã duyệt trên tools/lookdev.html. Khác lookdev: progress lấy từ store (camera theo store.smoothed, mặt trời / trời / sương theo
  * store.sunSmoothed, chậm hơn để mặt trời trôi theo sau progress của bình minh tự chạy), điểm dừng thật (stops.js, hai bộ: khung ngang và khung dọc), bậc chất
  * lượng theo thang của tier.js và governor hạ bậc khi khung hình chậm.
@@ -36,7 +36,7 @@ import { linkRays } from '../../card-ring/light.js';
  * @param {boolean}  o.reduced     Giảm chuyển động (bình thường không tới đây: chế độ tĩnh).
  * @param {string}   o.imgBase     URL thư mục assets/img/scene/ (có / cuối).
  * @param {{ring: object, on: () => boolean}} [o.cards] Vòng cung ánh kim (card-ring/index.js, gốc toạ độ là stage chứa canvas) và cờ
- *                                 đang hiện: tia nắng dài tới sát viền thẻ, chỗ chạm sáng ánh kim (README-card-ring mục 24).
+ *                                 đang hiện: tia nắng dài tới sát viền thẻ, chỗ chạm sáng ánh kim (docs/sections/README-card-ring.md mục 24).
  * @param {Function} [o.onStep]    Gọi khi governor hạ bậc (main.js lưu bậc vào phiên).
  * @param {Function} [o.onFallback] Gọi khi governor quyết định xuống 2D.
  */

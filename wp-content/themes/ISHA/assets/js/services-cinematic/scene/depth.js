@@ -1,5 +1,5 @@
 /**
- * Bản đồ độ sâu của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 3.1, 3.2). Quy ước: 0 = gần, 1 = xa.
+ * Bản đồ độ sâu của cảnh v3. Quy ước: 0 = gần, 1 = xa.
  *
  * Với ảnh núi chìm sương, rặng càng xa càng nhiều sương chắn nên càng sáng: độ sáng tỉ lệ thuận với khoảng cách. Tiền xử lý MỘT LẦN lúc
  * nạp (và khi debug đổi bán kính làm mượt), không mỗi khung:

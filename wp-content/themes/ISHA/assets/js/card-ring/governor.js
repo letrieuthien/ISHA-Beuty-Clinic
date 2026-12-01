@@ -4,7 +4,7 @@
  *   1 NO_REFLECT   tắt phản chiếu sàn;
  *   2 CENTER_GLINT ánh kim chạy chỉ ở thẻ giữa ± 1 (thẻ khác giữ viền vàng tĩnh).
  * Không bao giờ tắt viền vàng tĩnh. Chỉ hạ, không nâng lại (index.js lưu bậc trong phiên của tab). Tia nắng CSS (bậc đầu của prompt) không
- * làm (README-card-ring mục 27), nên thang bắt đầu từ phản chiếu.
+ * làm (docs/sections/README-card-ring.md mục 27), nên thang bắt đầu từ phản chiếu.
  * HÀM THUẦN, không DOM (test: tests/card-ring-governor.test.mjs). Bỏ qua: khởi động / vừa chạy lại / vừa hạ bậc (warmup), khung khựng hẳn
  * (> stall ms: tab nền, GC lớn, breakpoint) và cửa sổ quá ít khung.
  */

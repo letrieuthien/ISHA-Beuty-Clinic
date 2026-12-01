@@ -230,7 +230,8 @@ class ISHA_Core_Booking {
 				'',
 				'Xem trong admin: ' . admin_url( 'post.php?post=' . $post_id . '&action=edit' ),
 			),
-			(string) $meta( '_isha_email' )
+			(string) $meta( '_isha_email' ),
+			$post_id
 		);
 	}
 
@@ -290,6 +291,7 @@ class ISHA_Core_Booking {
 			__( 'Ghi chú', 'isha-core' )              => $m( '_isha_note' ),
 			__( 'Đồng ý xử lý dữ liệu', 'isha-core' ) => $m( '_isha_consent_at' ) ? sprintf( /* translators: %s: thời điểm */ __( 'Có, lúc %s', 'isha-core' ), $m( '_isha_consent_at' ) ) : '',
 			__( 'Gửi từ', 'isha-core' )               => isset( $sources[ $m( '_isha_source' ) ] ) ? $sources[ $m( '_isha_source' ) ] : '',
+			__( 'Email thông báo', 'isha-core' )      => ISHA_Core_Mailer::status_label( $post->ID ),
 		);
 		echo '<table class="form-table" role="presentation">';
 		foreach ( $rows as $label => $value ) {

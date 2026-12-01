@@ -6,13 +6,13 @@
  * không tải thư viện → các chế độ khác: thêm .is-enhanced (section cao một khung nhìn), bình minh tự chạy (autoplay.js: khi section phủ kín
  * màn hình, camera tiến tới và mặt trời mọc tự động; khuất hẳn thì đặt lại, quay lại thì chạy lại), hiện / ẩn vòng thẻ theo state card và
  * trợ năng (ui/a11y.js) →
- * FULL_HIGH / FULL / LITE: dựng cảnh v3 (scene/index.js: một ảnh thật + độ sâu tự suy + camera 2.5D, docs/isha-lookdev-prompt-v3.md),
+ * FULL_HIGH / FULL / LITE: dựng cảnh v3 (scene/index.js: một ảnh thật + độ sâu tự suy + camera 2.5D),
  * poster SSR che tới khi khung đầu sẵn sàng (.is-ready mờ dần sang canvas); vòng render chỉ chạy khi section trong khung nhìn và tab đang
  * hiện (lifecycle.js, kèm khôi phục khi mất context WebGL). Chế độ 2D, hoặc cảnh lỗi / governor xuống 2D / mất context lần hai: giữ poster
  * (phóng nhẹ theo progress của bình minh). Bảng
  * debug (lil-gui) khi data.debug (quản trị viên + ?isha-debug=1).
  *
- * Vòng cung ánh kim (assets/js/card-ring/, README-card-ring.md) dựng ở boot, ĐỘC LẬP với chế độ cảnh: mọi chế độ (kể cả STATIC) đều có vòng;
+ * Vòng cung ánh kim (assets/js/card-ring/, docs/sections/README-card-ring.md) dựng ở boot, ĐỘC LẬP với chế độ cảnh: mọi chế độ (kể cả STATIC) đều có vòng;
  * giảm chuyển động thì vòng tự thành hàng cuộn ngang (theo dõi cài đặt). Cảnh WebGL nối tia nắng của mặt trời với viền thẻ (scene/index.js).
  */
 import { CONFIG, applyRingTimes } from './config.js';

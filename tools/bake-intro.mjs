@@ -5,7 +5,7 @@
  *
  *   node tools/bake-intro.mjs [--base=http://localhost/ISHA-Beuty-Clinic/]
  *
- * Ảnh nguồn (assets/images/Visual_1-1.png, trang 1 của "Visual Element preview": ba lớp núi thanh dọc) có NỀN TRẮNG ĐẶC, nét nâu #996A35 mờ dần
+ * Ảnh nguồn (tools/refs/visual/Visual_1-1.png, trang 1 của "Visual Element preview": ba lớp núi thanh dọc) có NỀN TRẮNG ĐẶC, nét nâu #996A35 mờ dần
  * về trắng, nên kênh alpha suy từ độ đậm của nét: alpha = (255 − R) / (255 − 153), màu cố định (153, 106, 53). Ra:
  *   - ridge.webp       2560 px, có alpha: ba lớp núi. Máy không có cwebp / sharp nên dùng bộ mã hoá WebP của Chrome headless (canvas.toDataURL).
  *   - ridge-mask.svg   silhouette đặc của đường đỉnh núi (hợp của ba lớp; đỉnh từng thanh nối bằng đường mượt, hạ xuống INSET px so với đầu
@@ -30,7 +30,7 @@ const arg = ( name, def ) => {
 	return a ? a.slice( name.length + 3 ) : def;
 };
 const BASE = arg( 'base', 'http://localhost/ISHA-Beuty-Clinic/' );
-const SRC = `${ THEME }/assets/images/Visual_1-1.png`;
+const SRC = 'tools/refs/visual/Visual_1-1.png';
 
 const INK = '#996a35';       // màu nét của Visual_*.png (153, 106, 53), gần --isha-metal-deep #8e6837
 const RIDGE_W = 2560;        // ridge.webp

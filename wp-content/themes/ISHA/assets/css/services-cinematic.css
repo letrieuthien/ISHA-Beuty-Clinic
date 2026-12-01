@@ -10,7 +10,7 @@
    - Cinematic (.is-enhanced do main.js thêm): section cao đúng một khung nhìn (100svh); camera và mặt trời KHÔNG theo cuộn: khi section phủ
      kín màn hình thì bình minh tự chạy (autoplay.js), khuất hẳn thì đặt lại. Canvas WebGL phủ stage, vòng cung ánh kim ở chân núi (tia nắng
      của mặt trời chạm viền thẻ).
-   Thẻ, viền, ánh kim, tương tác của vòng: assets/css/card-ring.css (README-card-ring.md); tệp này chỉ đặt vòng trong section.
+   Thẻ, viền, ánh kim, tương tác của vòng: assets/css/card-ring.css (docs/sections/README-card-ring.md); tệp này chỉ đặt vòng trong section.
    ========================================================================== */
 
 .isha-home .isha-svc {

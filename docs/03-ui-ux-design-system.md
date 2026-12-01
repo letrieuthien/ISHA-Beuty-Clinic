@@ -170,7 +170,7 @@ Dùng lại trước khi đặt class mới (quy tắc dự án). Danh sách đ�
 
 | Nơi nói | Code thực tế |
 |---|---|
-| `bang-ma-mau.md` (đã xoá 27/11) và comment trỏ tới nó (`main.css:31`, `README-services-cinematic.md:56`): Shadow `#1C1B19`; kim loại `#FCF6BA/#BF953F/#AA771C/#B38728`; bảng section → tông (Câu chuyện, Triết lý, Giá trị...) | Shadow `#141414`; kim loại hạ về `#eadcbc/#b59466/#8e6837/#a3814f` (20/11); section hiện là 11 id khác (xem 01 mục 1). File đó chỉ đúng phần tông theo giờ và quy tắc tương phản, hai phần này đã nằm ở mục 1 |
+| `bang-ma-mau.md` (đã xoá 27/11) và comment trỏ tới nó (`main.css:31`, `docs/sections/README-services-cinematic.md:56`): Shadow `#1C1B19`; kim loại `#FCF6BA/#BF953F/#AA771C/#B38728`; bảng section → tông (Câu chuyện, Triết lý, Giá trị...) | Shadow `#141414`; kim loại hạ về `#eadcbc/#b59466/#8e6837/#a3814f` (20/11); section hiện là 11 id khác (xem 01 mục 1). File đó chỉ đúng phần tông theo giờ và quy tắc tương phản, hai phần này đã nằm ở mục 1 |
 | Bảng tương phản ở đầu `home.css` ghi nền `night` `#1c1b19` | Giá trị thật `#141414`; tỉ lệ tương phản lệch nhẹ |
 | `--isha-line`, `--shadow-card` (`main.css:28,45`), `isha-core.css` dùng `rgba(28,27,25,…)`, `var(--isha-shadow, #1c1b19)` | Màu Shadow cũ; chỉ lệch nhẹ về sắc, không phải lỗi hiển thị |
 | `--font-heading` = Montserrat, `--font-body` = Garamond | Tên ngược với vai trò thực tế của `.isha-home` (xem mục 2) |

@@ -204,7 +204,8 @@ class ISHA_Core_Contact {
 				'',
 				'Xem trong admin: ' . admin_url( 'post.php?post=' . $post_id . '&action=edit' ),
 			),
-			$email
+			$email,
+			$post_id
 		);
 
 		$result['status'] = 'success';
@@ -289,6 +290,7 @@ class ISHA_Core_Contact {
 			__( 'Chủ đề', 'isha-core' )               => isset( $topics[ $m( '_isha_topic' ) ] ) ? $topics[ $m( '_isha_topic' ) ] : '',
 			__( 'Lời nhắn', 'isha-core' )             => $m( '_isha_message' ),
 			__( 'Đồng ý xử lý dữ liệu', 'isha-core' ) => $m( '_isha_consent_at' ) ? sprintf( /* translators: %s: thời điểm */ __( 'Có, lúc %s', 'isha-core' ), $m( '_isha_consent_at' ) ) : '',
+			__( 'Email thông báo', 'isha-core' )      => ISHA_Core_Mailer::status_label( $post->ID ),
 		);
 		echo '<table class="form-table" role="presentation">';
 		foreach ( $rows as $label => $value ) {

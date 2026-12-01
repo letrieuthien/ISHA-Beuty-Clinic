@@ -41,7 +41,7 @@ Onboarding ngắn cho phiên mới nằm ở [CLAUDE.md](../CLAUDE.md) (thư m�
 | File | Tình trạng |
 |---|---|
 | `home-architecture.md` (~288 KB) | **Chưa rà, không tin.** Hợp đồng kỹ thuật cũ của trang chủ, được ~49 comment trong code trỏ tới theo mục; chắc chắn có phần cũ (còn mô tả header cũ, 13 section). Chờ phiên rà riêng, phiên này không đụng vào. Dùng `01`-`05` thay thế khi có thể |
-| `isha-lookdev-prompt-v3.md` | **Giữ.** 16 file trong `assets/js/services-cinematic/` trích dẫn theo mục |
+| `sections/README-services-cinematic.md`, `sections/README-card-ring.md` | Nhật ký quyết định của cảnh Bình minh và vòng thẻ (dời khỏi thư mục theme 28/11/2026 để không lên production). Comment trong code trỏ tới đây theo "mục N" |
 | `Visual Element preview.pdf` | **Giữ.** Họa tiết thương hiệu (mặt trời, núi, đường kẻ) dùng cho màn chờ và cảnh Bình minh |
 | `.htaccess` | Cấu hình truy cập thư mục |
 
@@ -56,6 +56,8 @@ Các prompt dựng UI cũ đã xóa ở phiên 1. Phiên 3 xóa tiếp năm file
 | home-brand-script (ý tưởng từ ISHA Brand Story) | 05 phụ lục D |
 | editorial-list (danh sách Bento) | 05 phụ lục C (đã đối chiếu code; bỏ các mục lỗi thời: đường dẫn `/bai-viet/`, "sắp theo ngày đăng" của Sự kiện) |
 | bang-ma-mau (bảng mã màu) | `03` mục 1 (màu thật, Shadow là `#141414`); cách đổi màu: `CLAUDE.md` |
+
+Ngày 28/11/2026 (dọn trước production) xóa thêm `isha-lookdev-prompt-v3.md` và `promt-create-module/loading-screen.md` (prompt dựng section); comment trong code trỏ tới prompt đã được bỏ. Danh sách loại trừ khi deploy: `.distignore` ở gốc repo.
 
 Comment trong CSS/JS/PHP vẫn có thể trỏ tới các file đã xóa (ví dụ `main.css:31` → bang-ma-mau); đó là lịch sử, để nguyên theo quyết định 27/11, đừng tin nội dung.
 

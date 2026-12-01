@@ -1,5 +1,5 @@
 /**
- * Trời của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 7, 8). Vẽ đầu tiên, phủ kín khung, theo toạ độ màn hình (trời ở vô cực: camera
+ * Trời của cảnh v3. Vẽ đầu tiên, phủ kín khung, theo toạ độ màn hình (trời ở vô cực: camera
  * dolly không làm trời dịch). Toàn bộ trời của ảnh nguồn đã bị cắt (plate.js) nên trời chuyển sáng theo hành trình mặt trời và mây trôi được.
  *
  * - Gradient 4 chặng từ trên xuống tới đường chân trời của khung: Daylight → Skin soft → mix( Skin, Golden, 0.5 ) → Golden. Chặng dịch

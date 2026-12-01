@@ -30,6 +30,7 @@ require_once ISHA_CORE_DIR . 'includes/class-post-types.php';
 require_once ISHA_CORE_DIR . 'includes/class-service-fields.php';
 require_once ISHA_CORE_DIR . 'includes/class-policy-fields.php';
 require_once ISHA_CORE_DIR . 'includes/class-settings.php';
+require_once ISHA_CORE_DIR . 'includes/class-mailer.php';
 require_once ISHA_CORE_DIR . 'includes/class-forms.php';
 require_once ISHA_CORE_DIR . 'includes/class-booking.php';
 require_once ISHA_CORE_DIR . 'includes/class-contact.php';
@@ -46,7 +47,6 @@ require_once ISHA_CORE_DIR . 'includes/class-page-hero-fields.php';
 require_once ISHA_CORE_DIR . 'includes/class-about-fields.php';
 require_once ISHA_CORE_DIR . 'includes/class-space-fields.php';
 require_once ISHA_CORE_DIR . 'includes/class-legacy-urls.php';
-require_once ISHA_CORE_DIR . 'includes/class-seed.php';
 require_once ISHA_CORE_DIR . 'includes/class-admin-ui.php';
 require_once ISHA_CORE_DIR . 'includes/class-image-alt.php';
 
@@ -68,13 +68,13 @@ function isha_core_init() {
 	ISHA_Core_About_Fields::init(); // Trang Giới thiệu (mẫu templates/template-about.php).
 	ISHA_Core_Space_Fields::init(); // Bài Không gian ISHA (CPT isha_space).
 	ISHA_Core_Legacy_Urls::init();  // 301 cho đường dẫn Tin tức cũ /bai-viet/….
-	ISHA_Core_Seed::init();
 	ISHA_Core_Admin_UI::init();      // Giao diện wp-admin tông ISHA, liquid glass (assets/css/isha-admin.css) và widget Tổng quan.
 	ISHA_Core_Image_Alt::init();     // Alt mặc định của ảnh = tên tệp không đuôi.
 
 	ISHA_Core_Service_Fields::init();
 	ISHA_Core_Policy_Fields::init();
 	ISHA_Core_Settings::init();
+	ISHA_Core_Mailer::init();  // Gửi email: SMTP (khi wp-config.php khai đủ ISHA_SMTP_*) và ghi trạng thái gửi thư.
 	ISHA_Core_Forms::init();   // Phần dùng chung của form công khai: nonce lấy mới qua AJAX, giới hạn tần suất, bong bóng thư mới.
 	ISHA_Core_Booking::init();
 	ISHA_Core_Contact::init(); // Hộp thư Liên hệ (CPT isha_contact) và xử lý form liên hệ.

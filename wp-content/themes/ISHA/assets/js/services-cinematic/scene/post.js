@@ -1,5 +1,5 @@
 /**
- * Hậu kỳ của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 14).
+ * Hậu kỳ của cảnh v3.
  *
  * GRAIN + VIGNETTE (mọi tầng, governor không bao giờ tắt): một quad phủ khung vẽ cuối cùng với phép trộn nhân đôi (src · dst + dst · src =
  * 2 · src · dst). Shader xuất src = 0.5 · hệ số, nên điểm ảnh đích được nhân với hệ số = vignette · ( 1 + nhiễu · grain ): vừa tối góc vừa có

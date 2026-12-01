@@ -1,5 +1,5 @@
 /**
- * Camera của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 9).
+ * Camera của cảnh v3.
  *
  * Camera chỉ TỊNH TIẾN, không xoay: hướng nhìn luôn trùng camera tham chiếu (−Z, đặt tại gốc ở p = 0) mà lưới ảnh (plate.js) dùng để đặt
  * đỉnh, nên ở p = 0 hình trùng khít ảnh gốc và mọi chuyển động sau đó là parallax thuần.

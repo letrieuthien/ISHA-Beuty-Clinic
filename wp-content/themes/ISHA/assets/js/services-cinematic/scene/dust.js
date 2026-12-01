@@ -1,5 +1,5 @@
 /**
- * Bụi sáng của cảnh v3 (docs/isha-lookdev-prompt-v3.md mục 12). Tắt khi giảm chuyển động. Đàn chim của đặc tả (birds.js) đã làm rồi bỏ
+ * Bụi sáng của cảnh v3. Tắt khi giảm chuyển động. Đàn chim của đặc tả (birds.js) đã làm rồi bỏ
  * theo góp ý khách: motif tranh quê, không hợp tiêu chí sang trọng hiện đại.
  *
  * BỤI (createDust): THREE.Points, 300 hạt desktop / 120 điện thoại, sâu 40 … 200 đơn vị trước camera.

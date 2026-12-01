@@ -38,7 +38,6 @@ Tất cả đều `with_front=false` (trừ ba CPT không public). Danh sách c�
 | `_isha_order` | int ≤ ±999999999 | Thứ tự hiển thị | `::sanitize_order()` | như trên | `ISHA_Core_Term_Fields::ordered_terms()` (hero nan quạt `services-hero.php:86`, ô chọn dịch vụ `forms.php:126`, `service-single.php:18,41`) |
 | `_isha_hero_image_desktop`, `_isha_hero_image_mobile`, `_isha_hero_video_desktop`, `_isha_hero_video_mobile` (service_cat) | ID tệp | Ảnh/Video nền (rộng/điện thoại) | `sanitize('image'/'video')` | `ISHA_Core_Page_Hero_Fields::save_term` (`class-page-hero-fields.php`, hook `edited_isha_service_cat`) | `services-hero.php:159` (`get_term`) |
 | `_isha_service_group` (article_cat) | ID term `isha_service_cat` | Nhóm dịch vụ gợi ý | số nguyên + kiểm term còn tồn tại | `ISHA_Core_Article_Fields::save_term` (nonce `isha_save_article_term`/`isha_article_cat_nonce`) | `post-single.php:119` (`service_group_of`) |
-| `_isha_seed_key` (term, và cả post `isha_service`); `_isha_seed_legacy` (chỉ post) | chuỗi mã seed / `'1'` | (không hiện) | `wp_slash` | `class-seed.php:509,630,722,842` | `class-seed.php:627,667,795` (chống tạo trùng) |
 
 ## 3. Post meta thực tế
 
@@ -120,7 +119,6 @@ Tổng: 43 trường lẻ + 1 nhóm lặp (5 mục × 2 trường) + 11 công t�
 | theme_mods của ISHA | `theme_mods_ISHA` | Customizer, panel `isha_panel` (`customizer.php:21-205`) | `isha_mod()` (`helpers.php:33-36`), `isha_landing_only()` (`:86`) | Khoá: `isha_landing_only` (mặc định **true**), `isha_hero_{eyebrow,title,subtitle,btn_text,btn2_text,image}`, `isha_{intro_title,intro_text,cta_title,cta_text}`, `isha_{footer_about,footer_invite,footer_credit}`, `isha_404_image`; thêm `custom_logo`, `nav_menu_locations.primary` |
 | `isha_svc_{term_id}` | transient 12 giờ (`ISHA_SVC_CACHE_TTL`) | `isha_svc_data()` (`services-cinematic.php:130`) | cùng hàm (`:63`) | Xoá khi `save_post_isha_service`, `before_delete_post`, `created/edited_isha_service_cat`, `set_object_terms` (`:148-183`) |
 | `isha_rl_{form}_{md5}` | transient 1 giờ (bộ đếm gửi form) | `ISHA_Core_Forms::bump` (`class-forms.php:75-78`) | `::limited` (`:66`) | Khoá băm theo IP + salt, không lưu IP thô |
-| `isha_seed_result_{user_id}` | transient 300 giây | `class-seed.php:985` | `:861` | Kết quả nút seed |
 | `option_elementor_optimized_image_loading` | filter ép `false` | `setup.php:208` | Elementor | Không ghi DB |
 | Cron | không có | - | - | Không có `wp_schedule_*` trong theme/plugin |
 
@@ -154,7 +152,6 @@ Không có REST tuỳ biến. Bảng đã đối chiếu 100% với code.
 | `isha_booking`, `isha_contact` qua `admin-post.php` (POST, không JS) | `admin_post_` và `_nopriv_` | như hai dòng trên | như trên | Không trả JSON: `wp_safe_redirect` về trang trước kèm `?isha_booking=<status>` (`#isha-booking`) hoặc `?isha_contact=<status>` (`#isha-contact-form`) | như trên | `class-booking.php:24-25,184-189`; `class-contact.php:27-28,218-223` | form HTML (`action=admin-post.php`) |
 | `isha_live_search_nonce` (GET) | public + đăng nhập | không | không | `{success:true,data:{nonce}}`; `nocache_headers()` | không | `live-search.php:253-258` | `live-search.js:220` (chỉ khi gặp 403) |
 | `isha_live_search` (POST) | public + đăng nhập | action `isha_live_search` (`check_ajax_referer`, tham số `nonce`); tạo ở `live-search.php:351` rồi in vào `window.ISHA.search.nonce` | `q` (≤ 80 ký tự), `lang` (≤ 12, `sanitize_key`), `nonce` | Thành công: `{success:true,data:{groups:[{key:"service/article/event",label,count,items:[{title,url,thumb,badge}]}],total}}` (rỗng: `groups:[]`, `total:0`). Nonce sai: `{success:false,data:{code:"nonce"}}` với HTTP **403** | không có rate-limit/honeypot; tối đa 6 bài mỗi nhóm (lọc `isha/live_search/per_group`, kẹp 1-12); chỉ post_status publish, không mật khẩu | `live-search.php:263-320` | `live-search.js:208-215` (FormData) |
-| `isha_seed_services` (POST, `admin_post_` chỉ đăng nhập) | `manage_options` | `isha_seed_services`/`isha_seed_nonce` | không (nút admin) | Không JSON: `wp_safe_redirect` về trang trước; kết quả lưu transient 300 giây | quyền + nonce | `class-seed.php:57,963-992` | form admin |
 
 ## 7. UI/JS component dùng lại
 
@@ -201,7 +198,7 @@ Quy ước: "Trigger" là selector/ID/data-attribute mà JS tìm. Mọi JS front
 | View Transitions | Chuyển cảnh trang chủ ↔ Không gian, ảnh phòng "mở ra" thành hero | `space.php:302-308` (`<style id="isha-view-transition">`) | `space.css` | `home.js` (`pageswap`, `:1904-1916`) | `view-transition-name: isha-room` | CSS `@view-transition` | Trang chủ, trang Không gian |
 | Admin: ô chọn media | Ảnh/video/gallery có thứ tự bằng `wp.media` | `ISHA_Core_Admin_Media::render()` (`class-admin-media.php:139`) | `admin-media.css` | `admin-media.js` | `div.isha-media[data-type]`, sự kiện `isha-media:change` | `::enqueue()` (`:48`) | admin |
 | Helper PHP dùng lại | Ảnh responsive, placeholder, nút, pager, logo chữ; ô form; banner; CTA | `home/helpers.php` (`isha_home_image/placeholder/media/button/pager/wordmark/p`), `forms.php:202` (`isha_forms_field`), `template-tags.php` (`isha_page_banner/isha_cta_section/isha_social_links/isha_logo`) | `home.css`, `booking.css`, `main.css` | - | - | PHP | toàn theme |
-| Elementor widget/class | Widget "ZigZag Section" (Angie snippet) và lớp tiện ích `isha-elementor-*` | `wp-content/angie-snippets/{dev,prod}/snippet-57/` | `themes/ISHA/assets/css/elementor.css` | - | lớp CSS trong tab "Nâng cao" của Elementor | hook `elementor/widgets/register` | trang dựng bằng Elementor |
+| Elementor widget/class | Lớp tiện ích `isha-elementor-*` | - | `themes/ISHA/assets/css/elementor.css` | - | lớp CSS trong tab "Nâng cao" của Elementor | hook `elementor/widgets/register` | trang dựng bằng Elementor |
 
 ## 8. Design token và breakpoint
 
@@ -249,16 +246,16 @@ Chỉ những thứ thực sự có trong code, kèm bằng chứng.
 | 3 | **Lớp dữ liệu trang chủ**: lược đồ, mặc định, trộn, filter `isha/home/data/{section}`, `isha_core/home_schema`, `isha_core/home_defaults`, `isha/home/sections`, cách ly lỗi section | `home-schema.php`, `home/data.php:210-235,1381`, `home/registry.php:86`, `home/shortcodes.php:62` |
 | 4 | **Rewrite rules và URL cũ**: slug CPT, 301 `/bai-viet/` và `/chu-de/`, `ISHA_CORE_REWRITE_VERSION` | `isha-core.php:27,86-93`, `class-legacy-urls.php`, `editorial-list.php:778-828` |
 | 5 | **Đa ngôn ngữ (TranslatePress)**: bộ chuyển header, `data-no-translation`, giới hạn của tìm kiếm, chưa có `.po/.mo` | `inc/header.php`, `live-search.php:142-155`, `languages/README.txt` |
-| 6 | **Pipeline WebGL Bình minh** (tier, governor, lookdev, bake, dead-code, test) | `README-services-cinematic.md`, `README-card-ring.md`, `tools/*.mjs`, `tests/*.test.mjs`, `services-cinematic/tier.js` |
+| 6 | **Pipeline WebGL Bình minh** (tier, governor, lookdev, bake, dead-code, test) | `docs/sections/README-services-cinematic.md`, `docs/sections/README-card-ring.md`, `tools/*.mjs`, `tests/*.test.mjs`, `services-cinematic/tier.js` |
 | 7 | **Hook/filter tự định nghĩa** (24 tên, kể cả filter động `isha/home/data/{section}`; ví dụ `isha/home/sections`, `isha/home/isolate_errors`, `isha/scroll_top/enabled` và `.../compact`, `isha/live_search/*`, `isha/editorial/*`, `isha/event/online_pattern`, `isha_svc_should_load`, `isha_core/news_url`) | grep `apply_filters/do_action` trong theme và plugin |
-| 8 | **Seed, migration, demo content**: seed 6 nhóm + 17 liệu trình (WP-CLI `wp isha seed services`), `after_switch_theme` | `class-seed.php:8,56-57,1000+`, `demo-content.php:83-145` |
+| 8 | **Demo content**: tạo trang + menu khi kích hoạt theme (`after_switch_theme`). Lớp seed dịch vụ đã gỡ 28/11/2026 | `demo-content.php:83-145` |
 | 9 | **Hiệu năng và ngân sách JS**: `home.css` 202 KB + `home.js` 80 KB nạp ở nhiều trang, three không minify, gate 6 giây, preload font/poster, `.htaccess` no-cache | `home/assets.php`, `assets/js/.htaccess`; kích thước ở file 01 mục 1 và 3.4 |
 | 10 | **Bộ QA hồi quy** (ngoài repo) | `C:\xampp\isha-backups\2026-11-18_after-phase3-restructure\qa-regression\run.mjs`, `README-QA.md` |
 | 11 | **Cache/transient**: `isha_svc_{term_id}`, rate-limit, nocache khi xem trước | `services-cinematic.php:62-183`, `class-forms.php:54-78` |
 | 12 | **Admin UX**: menu cấp 1 (Trang chủ 20.5, Giới thiệu 20.6, Không gian 20.7, ISHA Clinic 24), bong bóng thư mới, cột admin, ẩn Bình luận, thông báo ACF | `class-home-fields.php:103`, `class-about-fields.php:419`, `class-space-fields.php:42`, `class-forms.php:131-152`, `inc/admin.php` |
 | 13 | **Phân quyền/capabilities**: `manage_options`, `edit_pages`, `edit_post`, `edit_term`, `create_posts=do_not_allow` | `class-settings.php:46`, `class-home-fields.php:103`, `class-post-types.php:96` (appointment), `class-contact.php:63` |
 | 14 | **Image sizes + media**: 8 kích thước, dedupe thuộc tính ảnh, preload poster | `setup.php:49-61,175-201` |
-| 15 | **Elementor integration**: `supports elementor`, `elementor.css`, nhận biết `builder`, Angie snippet | `class-post-types.php:214,371`, `compat.php`, `post-single.php:96`, `angie-snippets/` |
+| 15 | **Elementor integration**: `supports elementor`, `elementor.css`, nhận biết `builder` | `class-post-types.php:214,371`, `compat.php`, `post-single.php:96` |
 | 16 | **Menu/widget/Customizer**: `primary`/`footer`, sidebar `sidebar-blog`, panel `isha_panel` | `setup.php:42-47,76-89`, `customizer.php` |
 | 17 | **Trợ năng**: `dialog`, ARIA slider/tab/combobox, `forced-colors` (16), `reduced-motion`, skip-link | `header.php:24`, `live-search-dialog.php`, `service-group.js` |
 | 18 | **Khoảng trống SEO**: không có meta description, Open Graph, JSON-LD, canonical tự viết; Yoast được nhắc nhưng chưa cài | grep `ld+json`, `og:`, `canonical` không có kết quả trong theme/plugin; `recommended.php:18-23` |
@@ -268,7 +265,6 @@ Chỉ những thứ thực sự có trong code, kèm bằng chứng.
 
 | Nơi nói | Code thực tế |
 |---|---|
-| `class-seed.php:4` "Phụ lục A của docs/prompt-trang-chu.md" | File đó không còn trong `docs/`; mặc định thực tế nằm ở `home/data.php:63` |
 | `home-schema.php:9-11` "Câu chuyện, Triết lý, Giá trị chuyển sang trang Giới thiệu" | Đúng: khoá mới `_isha_about_*`; khoá cũ `_isha_home_story/philosophy/values/vision` còn trong DB nhưng không còn nơi đọc hay nhập |
 | `isha-core.css` dùng fallback `var(--isha-shadow, #1c1b19)`, rgba(28,27,25) | Token hiện tại của theme là `#141414` (`main.css:21`); chỉ khác khi theme không nạp |
 | `[isha_map]` chỉ cho host Google (`class-shortcodes.php:553`) | `contact/page.php:151` nhúng bất kỳ URL https lấy từ `map_url` (`forms.php:99`); nhãn ô cài đặt hướng dẫn dán `src` của Google Maps |

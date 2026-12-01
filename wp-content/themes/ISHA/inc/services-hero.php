@@ -294,18 +294,6 @@ function isha_services_hero_assets() {
 add_action( 'wp_enqueue_scripts', 'isha_services_hero_assets', 20 );
 
 /**
- * In hero (giữ cho nơi gọi cũ). Trang danh sách dùng isha_services_listing().
- *
- * @param WP_Post|WP_Term|int $context Trang, nhóm dịch vụ hoặc ID trang (mặc định trang hiện tại).
- */
-function isha_services_hero( $context = 0 ) {
-	if ( ! $context ) {
-		$context = (int) get_the_ID();
-	}
-	get_template_part( 'template-parts/services-hero', null, isha_services_hero_data( $context ) );
-}
-
-/**
  * In toàn bộ trang nhóm dịch vụ (hero + giới thiệu + hiệu quả liệu trình + lưới liệu trình + CTA) bằng
  * template-parts/services-listing.php. Dùng ở taxonomy-isha_service_cat.php. Nhận WP_Post thì chuyển sang isha_services_page()
  * (giữ cho nơi gọi cũ).

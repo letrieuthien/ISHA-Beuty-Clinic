@@ -1,5 +1,5 @@
 /**
- * Màu của cảnh v3, truy được về token CSS (KHÔNG có mã hex trong JS / GLSL). Đặc tả: docs/isha-lookdev-prompt-v3.md mục 7.
+ * Màu của cảnh v3, truy được về token CSS (KHÔNG có mã hex trong JS / GLSL).
  *
  * - readTokens(): giá trị sRGB [0..1] của các biến CSS. Token khai báo bằng color-mix() thì getPropertyValue chỉ trả chuỗi công thức, nên
  *   phân giải qua phần tử thăm dò (style.color = var(...)) rồi đọc màu đã tính (rgb() hoặc color(srgb ...)).

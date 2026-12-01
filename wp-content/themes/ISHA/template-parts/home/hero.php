@@ -110,6 +110,7 @@ $isha_has_video = '' !== $isha_video_l;
 // dài ra như vệt sáng ống kính ngang.
 $isha_ray_len  = array( 15, 7, 11, 5, 18, 8, 13, 6, 10, 20, 7, 12 );
 $isha_ray_path = '';
+$isha_rays      = array(); // Từng tia riêng: đường thẳng từ tâm ra mút tia, cho ánh sáng chạy từ tâm ra ngoài (CSS .isha-hero__run).
 for ( $isha_i = 0; $isha_i < 48; $isha_i++ ) {
 	$isha_rad = deg2rad( $isha_i * 7.5 );
 	$isha_cos = cos( $isha_rad );
@@ -120,12 +121,19 @@ for ( $isha_i = 0; $isha_i < 48; $isha_i++ ) {
 		continue;
 	}
 	$isha_spans = $isha_len >= 13 ? array( array( 0, 0.55 ), array( 0.72, 1 ) ) : array( array( 0, 1 ) );
+	$isha_one = '';
+	$isha_sum = 0;
 	foreach ( $isha_spans as $isha_span ) {
-		$isha_from      = 29 + $isha_len * $isha_span[0];
-		$isha_to        = 29 + $isha_len * $isha_span[1];
-		$isha_ray_path .= 'M' . number_format( $isha_from * $isha_cos, 2, '.', '' ) . ' ' . number_format( $isha_from * $isha_sin, 2, '.', '' );
-		$isha_ray_path .= 'L' . number_format( $isha_to * $isha_cos, 2, '.', '' ) . ' ' . number_format( $isha_to * $isha_sin, 2, '.', '' );
+		$isha_from = 29 + $isha_len * $isha_span[0];
+		$isha_to   = 29 + $isha_len * $isha_span[1];
+		$isha_one .= 'M' . number_format( $isha_from * $isha_cos, 2, '.', '' ) . ' ' . number_format( $isha_from * $isha_sin, 2, '.', '' );
+		$isha_one .= 'L' . number_format( $isha_to * $isha_cos, 2, '.', '' ) . ' ' . number_format( $isha_to * $isha_sin, 2, '.', '' );
+		$isha_sum += $isha_len * ( $isha_span[1] - $isha_span[0] );
 	}
+	$isha_ray_path .= $isha_one;
+	$isha_tip       = 29 + $isha_len;
+	// Vệt sáng xuất phát từ bán kính 8 (dưới ảnh tròn, ngay sát tâm) để không phí thời gian chạy ở vùng chưa có nét nào.
+	$isha_rays[]    = array( 'M' . number_format( 8 * $isha_cos, 2, '.', '' ) . ' ' . number_format( 8 * $isha_sin, 2, '.', '' ) . 'L' . number_format( $isha_tip * $isha_cos, 2, '.', '' ) . ' ' . number_format( $isha_tip * $isha_sin, 2, '.', '' ), $isha_tip - 8, $isha_i );
 }
 
 isha_home_section_open( 'hero' );
@@ -174,6 +182,35 @@ get_template_part( 'template-parts/home/intro', null, $isha_hero );
 				<svg class="isha-hero__rays" data-isha-hero-rays viewBox="-100 -100 200 200" focusable="false" aria-hidden="true">
 					<circle class="isha-hero__ring" r="30"></circle>
 					<path class="isha-hero__beams" d="<?php echo esc_attr( $isha_ray_path ); ?>"></path>
+					<?php // Lớp neon vàng gold: quầng sáng + ánh sáng chạy từ tâm ra ngoài. Trang trí thuần; home.js chỉ đọc .isha-hero__beams nên không ảnh hưởng. ?>
+					<path class="isha-hero__halo" d="<?php echo esc_attr( $isha_ray_path ); ?>"></path>
+					<defs>
+						<?php // Mặt nạ = đúng các nét hiện có (vòng + tia): ánh sáng chạy thẳng từ tâm nhưng chỉ hiện trên các nét này. ?>
+						<mask id="isha-hero-rays-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200">
+							<circle r="30" fill="none" stroke="#fff" stroke-width="8" vector-effect="non-scaling-stroke"></circle>
+							<path d="<?php echo esc_attr( $isha_ray_path ); ?>" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+						</mask>
+					</defs>
+					<g class="isha-hero__runs" mask="url(#isha-hero-rays-mask)">
+					<?php foreach ( $isha_rays as $isha_ray ) : ?>
+						<?php
+						// Số giả ngẫu nhiên cố định theo từng tia (không đổi giữa các lần tải, nên HTML vẫn cache được): mỗi tia một tốc độ,
+						// một độ dài vệt sáng và một pha riêng, nên các tia không bao giờ chạy đồng bộ.
+						$isha_r1    = fmod( abs( sin( ( $isha_ray[2] + 1 ) * 12.9898 ) * 43758.5453 ), 1 );
+						$isha_r2    = fmod( abs( sin( ( $isha_ray[2] + 1 ) * 78.233 ) * 12345.6789 ), 1 );
+						$isha_dur   = 2 + $isha_r1 * 3.2;  // 1,8 đến 5 giây cho cả chu kỳ (bay ra + nghỉ ngắn).
+						$isha_style = sprintf(
+							'--len:%s;--pl:%s;--dur:%ss;--del:-%ss',
+							number_format( $isha_ray[1], 2, '.', '' ),
+							number_format( 12 + $isha_r2 * 14, 2, '.', '' ),  // Độ dài tối đa của vệt khi tới mút tia: 10 đến 24 đơn vị.
+							number_format( $isha_dur, 2, '.', '' ),
+							number_format( $isha_dur * fmod( $isha_r1 * 7.3 + $isha_r2 * 3.1, 1 ), 2, '.', '' )
+						);
+						?>
+						<path class="isha-hero__run isha-hero__run--glow" style="<?php echo esc_attr( $isha_style ); ?>" d="<?php echo esc_attr( $isha_ray[0] ); ?>"></path>
+						<path class="isha-hero__run" style="<?php echo esc_attr( $isha_style ); ?>" d="<?php echo esc_attr( $isha_ray[0] ); ?>"></path>
+					<?php endforeach; ?>
+					</g>
 				</svg>
 			</div>
 		</div>
