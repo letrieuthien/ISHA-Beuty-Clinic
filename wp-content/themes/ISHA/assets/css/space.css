@@ -3,77 +3,13 @@
 
    Hai trang dùng phong cách trang Giới thiệu (about.css: hero, section kiểu "Câu chuyện nhà sáng lập"). Tệp này chỉ có phần riêng:
    - Dòng thông báo khi chưa có bài.
-   - Hình ảnh không gian (bài chi tiết): lưới hai cột so le, cột phải hạ thấp; khung 3:2 cho ảnh ngang, 4:5 hẹp hơn cho ảnh dọc, nép về
-     phía giữa trang; chú thích Garamond nghiêng lệch vào trong như dải ảnh của trang chủ. Chế độ gọn: một cột.
+   - Hình ảnh không gian (bài chi tiết): từ 2/12/2026 là gallery toàn màn hình, nằm ở space-gallery.css (tệp riêng, nạp sau tệp này).
    - Không gian khác: tối đa 3 thẻ (ảnh 4:5, tên Garamond, tiêu đề nhỏ nghiêng), rê chuột ảnh phóng nhẹ và khung vàng hiện ra.
    ========================================================================== */
 
 .isha-home .isha-space-page__empty {
 	margin-inline: auto;
 	text-align: center;
-}
-
-/* --- Hình ảnh không gian ------------------------------------------------------ */
-.isha-home .isha-space-gallery {
-	padding-block: clamp(88px, 10vw, 152px);
-}
-
-.isha-home .isha-space-gallery__grid {
-	--gallery-stagger: clamp(48px, 9vw, 140px);
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	align-items: start;
-	column-gap: clamp(28px, 5vw, 88px);
-	row-gap: clamp(48px, 6vw, 96px);
-	margin: 0;
-	padding: 0 0 var(--gallery-stagger);
-	list-style: none;
-}
-
-.isha-home .isha-space-gallery__item {
-	min-width: 0;
-	margin: 0;
-}
-
-.isha-home .isha-space-gallery__item:nth-child(even) {
-	transform: translateY(var(--gallery-stagger));
-}
-
-.isha-home .isha-space-gallery__figure {
-	margin: 0;
-}
-
-.isha-home .isha-space-gallery__frame {
-	position: relative;
-	overflow: hidden;
-	aspect-ratio: 3 / 2;
-	background-color: var(--tone-ph);
-	border-radius: var(--radius);
-}
-
-/* Ảnh dọc: khung 4:5 hẹp hơn, nép về phía giữa trang (cột trái canh phải, cột phải canh trái). */
-.isha-home .isha-space-gallery__item--tall .isha-space-gallery__frame {
-	width: 78%;
-	aspect-ratio: 4 / 5;
-}
-
-.isha-home .isha-space-gallery__item--tall:nth-child(odd) .isha-space-gallery__frame {
-	margin-left: auto;
-}
-
-.isha-home .isha-space-gallery__frame > .isha-img {
-	position: absolute;
-	inset: 0;
-}
-
-.isha-home .isha-space-gallery__caption {
-	max-width: 22em;
-	margin: 16px 0 0 clamp(16px, 12%, 56px);
-	font-size: var(--isha-fs-body);
-}
-
-.isha-home .isha-space-gallery__item--tall:nth-child(odd) .isha-space-gallery__caption {
-	margin-left: calc(22% + clamp(16px, 9%, 48px));
 }
 
 /* --- Không gian khác ------------------------------------------------------- */
@@ -184,7 +120,6 @@
 
 /* --- Chế độ gọn -------------------------------------------------------------- */
 @media (max-width: 900px), (max-height: 560px) {
-	.isha-home .isha-space-gallery,
 	.isha-home .isha-space-more {
 		padding-block: clamp(72px, 16vw, 112px);
 	}
@@ -195,28 +130,6 @@
 }
 
 @media (max-width: 700px) {
-	.isha-home .isha-space-gallery__grid {
-		grid-template-columns: minmax(0, 1fr);
-		padding-bottom: 0;
-	}
-
-	.isha-home .isha-space-gallery__item:nth-child(even) {
-		transform: none;
-	}
-
-	.isha-home .isha-space-gallery__item--tall .isha-space-gallery__frame {
-		width: 86%;
-		margin-left: 0;
-	}
-
-	.isha-home .isha-space-gallery__item--tall:nth-child(odd) .isha-space-gallery__frame {
-		margin-left: 0;
-	}
-
-	.isha-home .isha-space-gallery__item--tall:nth-child(odd) .isha-space-gallery__caption {
-		margin-left: clamp(16px, 12%, 56px);
-	}
-
 	.isha-home .isha-space-more__list {
 		grid-template-columns: minmax(0, 1fr);
 		max-width: 420px;
@@ -254,11 +167,5 @@
 	.isha-home .isha-space-more__frame::after {
 		border-image: none;
 		border-color: CanvasText;
-	}
-}
-
-@media print {
-	.isha-home .isha-space-gallery__item:nth-child(even) {
-		transform: none;
 	}
 }

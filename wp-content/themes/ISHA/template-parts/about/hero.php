@@ -104,7 +104,7 @@ $isha_scrub     = $isha_has_media && ! empty( $isha_hero['scrub'] );
 
 	<div class="isha-wrap isha-about-hero__inner">
 		<?php if ( '' !== $isha_eyebrow_url ) : ?>
-			<p class="isha-label isha-about-hero__eyebrow"><a class="isha-about-hero__back" href="<?php echo esc_url( $isha_eyebrow_url ); ?>"><?php echo esc_html( $isha_eyebrow ); ?></a></p>
+			<p class="isha-label isha-about-hero__eyebrow"><a class="isha-about-hero__back text-decorate-none" href="<?php echo esc_url( $isha_eyebrow_url ); ?>"><?php echo esc_html( $isha_eyebrow ); ?></a></p>
 		<?php else : ?>
 			<p class="isha-label isha-about-hero__eyebrow"><?php echo esc_html( $isha_eyebrow ); ?></p>
 		<?php endif; ?>

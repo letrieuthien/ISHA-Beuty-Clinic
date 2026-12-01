@@ -1,0 +1,465 @@
+/* --- Hình ảnh không gian: gallery toàn màn hình (2/12/2026) ---------------------------------------------------------------------------
+   Đầu mục: nhãn, đường kẻ (cùng kiểu .isha-about-hero__rule của hero), tiêu đề, số khung ảnh, canh giữa trên nền sáng. Dưới là "rèm"
+   toàn màn hình: mỗi ảnh là một tấm cao đúng một màn hình (--isha-vh = 100svh, không giật khi thanh địa chỉ điện thoại co lại),
+   position: sticky; top: 0, z-index tăng dần theo --slide-index nên tấm sau trượt lên phủ tấm trước. Mỗi tấm chừa một nhịp dừng
+   (--isha-space-dwell) để ảnh được xem trọn trước khi tấm kế tiếp trồi lên.
+
+   Parallax "nền cố định": ảnh là position: fixed trong một khung cắt bằng clip-path (figure), nên ảnh đứng yên theo khung nhìn còn tấm trượt
+   lên như cánh cửa hé lộ ảnh; hoàn toàn do trình duyệt xử lý khi cuộn nên không giật. space-gallery.js chỉ thêm chuyển động chậm (trôi nhẹ,
+   quét ảnh dọc từ trần xuống sàn, tấm bị đè lùi sâu) và các chuyển cảnh có thời lượng (ảnh vào thu từ 1.1 về 1, viên mô tả trượt vào).
+
+   Mặc định tĩnh, đọc được không cần JS: ảnh phủ kín khung tấm. Hiệu ứng nằm trong prefers-reduced-motion: no-preference; giảm chuyển động
+   thì các tấm xếp chồng bình thường, không ghim. position: sticky cần mọi phần tử cha KHÔNG có overflow hidden/auto; không đặt transform,
+   filter, will-change: transform, contain lên figure, media và tổ tiên của ảnh cố định (sẽ làm position: fixed bám theo phần tử đó thay vì
+   khung nhìn). Ảnh không phủ lớp tối nào; viên mô tả là kính nhỏ ở góc dưới trái. */
+.isha-home .isha-space-gallery {
+	padding-block: clamp(88px, 10vw, 152px) 0;
+}
+
+/* Đầu mục canh giữa: nhãn, đường kẻ, tiêu đề, số khung ảnh. */
+.isha-home .isha-space-gallery__head {
+	justify-items: center;
+	margin-bottom: clamp(32px, 5vw, 64px);
+	text-align: center;
+}
+
+.isha-home .isha-space-gallery__rule {
+	animation: none;
+}
+
+@media (max-width: 900px), (max-height: 560px) {
+	.isha-home .isha-space-gallery {
+		padding-block: clamp(72px, 16vw, 112px) 0;
+	}
+}
+
+.isha-home .isha-space-stage {
+	--isha-space-dwell: calc(var(--isha-vh) * 0.22);
+	position: relative;
+	isolation: isolate;
+}
+
+.isha-home .isha-space-stage__list {
+	position: relative;
+	display: flow-root;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.isha-home .isha-space-stage__slide {
+	position: relative;
+	z-index: var(--slide-index, 1);
+	box-sizing: border-box;
+	width: 100%;
+	height: var(--isha-vh);
+	margin: 0;
+	color: var(--isha-paper);
+	background-color: var(--isha-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-space-stage__slide {
+		position: sticky;
+		top: 0;
+		margin-bottom: var(--isha-space-dwell);
+	}
+
+	/* Tấm cuối không chừa nhịp dừng: ảnh kết thúc sát section sau, không có khoảng trống bên dưới. */
+	.isha-home .isha-space-stage__slide:last-child {
+		margin-bottom: 0;
+	}
+}
+
+/* Tấm thứ hai trở đi: đường viền ánh kim siêu mảnh và bóng đổ mềm hướng lên để tách lớp khi tấm mới trượt lên. */
+.isha-home .isha-space-stage__slide + .isha-space-stage__slide {
+	border-top: 1px solid var(--isha-gold);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.isha-home .isha-space-stage__slide + .isha-space-stage__slide {
+		border-top-color: color-mix(in srgb, var(--isha-gold) 35%, transparent);
+		box-shadow: 0 -24px 60px color-mix(in srgb, var(--isha-shadow) 38%, transparent);
+	}
+}
+
+/* Khung cắt: ảnh fixed bên trong chỉ hiện trong khung của tấm. */
+.isha-home .isha-space-stage__figure {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	overflow: hidden;
+	-webkit-clip-path: inset(0);
+	clip-path: inset(0);
+}
+
+.isha-home .isha-space-stage__media {
+	position: absolute;
+	inset: 0;
+}
+
+/* Ảnh phủ kín khung (trạng thái tĩnh). Ảnh dọc trong khung ngang: lấy phần giữa-trên (trần và tường) làm chủ thể. */
+.isha-home .isha-space-stage .isha-space-stage__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 50%;
+}
+
+.isha-home .isha-space-stage__slide.is-portrait .isha-space-stage__img {
+	object-position: 50% 38%;
+}
+
+/* Lớp tối rất mỏng, chỉ hiện (JS) khi tấm sau đang đè lên tấm này: tạo chiều sâu, không phủ ảnh lúc đang xem. */
+.isha-home .isha-space-stage__dim {
+	position: absolute;
+	inset: 0;
+	background-color: var(--isha-shadow);
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Ảnh cố định theo khung nhìn (parallax nền cố định). Cao hơn khung nhìn một chút (118vh desktop, 114vh gọn) để JS có chỗ trôi nhẹ và lùi
+   sâu mà không lộ mép. 100vh là chiều cao lớn nhất của khung nhìn nên không đổi cỡ khi thanh địa chỉ điện thoại co lại. */
+@media (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-space-stage .isha-space-stage__img {
+		position: fixed;
+		inset: auto 0 auto 0;
+		top: -9vh;
+		height: 118vh;
+	}
+
+	/* Ảnh dọc trên desktop: giữ nguyên tỉ lệ theo bề ngang (cao hơn khung nhìn), JS dịch từ trần xuống sàn. */
+	.isha-home .isha-space-stage.is-live .isha-space-stage__slide.is-sweep .isha-space-stage__img {
+		top: 0;
+		height: auto;
+		min-height: 100vh;
+		object-position: 50% 0;
+	}
+
+	.isha-home .isha-space-stage.is-live .is-near .isha-space-stage__img {
+		will-change: transform;
+	}
+
+	.isha-home .isha-space-stage.is-live .is-near .isha-space-stage__dim {
+		will-change: opacity;
+	}
+
+	/* Chuyển cảnh vào: ảnh thu từ 1.1 về 1 khi tấm hiện ra (lần đầu), thuộc tính scale cộng dồn với transform của JS. */
+	.isha-home .isha-space-stage.is-live .isha-space-stage__img {
+		scale: 1.1;
+		transition: scale 1600ms var(--isha-ease-cine);
+	}
+
+	.isha-home .isha-space-stage.is-live .is-seen .isha-space-stage__img {
+		scale: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-height: 560px) {
+	.isha-home .isha-space-stage .isha-space-stage__img {
+		top: -7vh;
+		height: 114vh;
+	}
+}
+
+/* --- Viên mô tả nổi: kính nhỏ ở góc dưới trái, không che mờ ảnh --------------------------------------------------------------------
+   Kính theo quy chuẩn docs/03 mục 4 (nền Shadow trong suốt một phần + blur + viền sáng mảnh + vệt sáng inset). Blur chỉ ở desktop; chế độ
+   gọn (ảnh đang chuyển động liên tục phía sau) dùng nền đặc hơn, không blur. Trái giữ chừa chỗ nút Lên đầu trang ở góc dưới phải. */
+.isha-home .isha-space-caption {
+	position: absolute;
+	left: clamp(16px, 3vw, 36px);
+	bottom: max(clamp(20px, 3.5vh, 36px), env(safe-area-inset-bottom, 0px));
+	z-index: 4;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas: "num text";
+	align-items: center;
+	column-gap: 14px;
+	row-gap: 8px;
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: min(520px, calc(100vw - 96px));
+	margin: 0;
+	padding: 12px 18px;
+	color: var(--isha-paper);
+	background-color: var(--isha-shadow);
+	border: 1px solid var(--isha-gold);
+	border-radius: 14px;
+}
+
+.isha-home .isha-space-caption--bare {
+	grid-template-columns: auto;
+	grid-template-areas: "num";
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.isha-home .isha-space-caption {
+		background-color: color-mix(in srgb, var(--isha-shadow) 80%, transparent);
+		border-color: color-mix(in srgb, var(--isha-paper) 16%, transparent);
+		box-shadow:
+			0 12px 32px color-mix(in srgb, var(--isha-shadow) 28%, transparent),
+			inset 0 1px 0 color-mix(in srgb, var(--isha-metal-light) 16%, transparent);
+	}
+}
+
+@media (min-width: 901px) and (min-height: 561px) {
+	@supports (color: color-mix(in srgb, red 50%, blue)) and ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.isha-home .isha-space-caption {
+			background-color: color-mix(in srgb, var(--isha-shadow) 58%, transparent);
+			-webkit-backdrop-filter: blur(20px) saturate(150%);
+			backdrop-filter: blur(20px) saturate(150%);
+		}
+	}
+}
+
+/* Số thứ tự: Montserrat 600, vàng nhỏ trên nền tối (#c9a46a theo quy ước, 8,4:1), tách khỏi mô tả bằng vạch dọc mảnh. */
+.isha-home .isha-space-caption__num {
+	grid-area: num;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 0.75rem;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: #c9a46a;
+}
+
+/* Mô tả: Montserrat 17px, một hàng ở desktop, tự xuống dòng êm ở chế độ gọn. */
+.isha-home .isha-space-caption__text {
+	grid-area: text;
+	min-width: 0;
+	padding-left: 14px;
+	font-family: 'Montserrat', var(--font-heading);
+	font-style: normal;
+	font-weight: 400;
+	font-size: 17px;
+	line-height: 1.5;
+	text-wrap: pretty;
+	overflow-wrap: anywhere;
+	color: var(--isha-paper);
+	border-left: 1px solid color-mix(in srgb, var(--isha-paper) 22%, transparent);
+}
+
+@media (max-width: 900px), (max-height: 560px) {
+	.isha-home .isha-space-caption {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"num"
+			"text";
+		padding: 10px 14px;
+	}
+
+	.isha-home .isha-space-caption--bare {
+		grid-template-areas: "num";
+	}
+
+	.isha-home .isha-space-caption__text {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+
+/* Viên mô tả nổi (khi JS chạy và không giảm chuyển động): MỘT viên duy nhất nằm ngoài khung ảnh, đè lên các tấm, đứng yên ở góc dưới trái
+   khi cuộn qua ảnh khác; chỉ nội dung đổi (số và mô tả trượt ra rồi trượt vào theo chiều cuộn). Lớp phủ .isha-space-float cùng ô lưới với danh sách
+   tấm, position: sticky; top: 0 và cao bằng một tấm cộng nhịp dừng, nên khi tấm cuối bắt đầu cuộn đi (cùng lúc đáy danh sách chạm đáy lớp phủ)
+   viên mô tả đi theo tấm cuối lên, nhường chỗ cho section sau. Viên mô tả của từng tấm (figcaption) vẫn có trong DOM cho trình đọc màn hình và
+   cho trường hợp không JS hoặc giảm chuyển động, nhưng ẩn khỏi mắt khi viên nổi hoạt động. */
+.isha-home .isha-space-stage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.isha-home .isha-space-stage__list {
+	grid-area: 1 / 1;
+}
+
+.isha-home .isha-space-float {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-space-stage.is-live .isha-space-float {
+		display: block;
+		grid-area: 1 / 1;
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		align-self: start;
+		height: var(--isha-vh);
+		pointer-events: none;
+	}
+
+	/* Viên nổi: neo theo đáy khung nhìn (đáy = đáy tấm đang ghim), cùng vị trí viên mô tả cũ. */
+	.isha-home .isha-space-caption--float {
+		top: calc(var(--isha-vh) - max(clamp(20px, 3.5vh, 36px), env(safe-area-inset-bottom, 0px)));
+		bottom: auto;
+		transform: translateY(-100%);
+	}
+
+	/* Viên mô tả của từng tấm: chỉ còn cho trình đọc màn hình. */
+	.isha-home .isha-space-stage.is-live .isha-space-stage__slide .isha-space-caption {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		max-width: none;
+		padding: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		border: 0;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		-webkit-clip-path: inset(50%);
+		clip-path: inset(50%);
+	}
+
+	/* Đổi nội dung: cũ trượt ra (ngược chiều cuộn một chút), mới trượt vào; số đi trước mô tả một nhịp. */
+	.isha-home .isha-space-caption--float .isha-space-caption__num,
+	.isha-home .isha-space-caption--float .isha-space-caption__text {
+		transition: opacity 520ms var(--isha-ease-cine), transform 640ms var(--isha-ease-cine);
+	}
+
+	.isha-home .isha-space-caption--float .isha-space-caption__text {
+		transition-delay: 70ms;
+	}
+
+	.isha-home .isha-space-caption--float.is-out .isha-space-caption__num,
+	.isha-home .isha-space-caption--float.is-out .isha-space-caption__text {
+		opacity: 0;
+		transform: translate3d(0, calc(var(--dir, 1) * -8px), 0);
+		transition-duration: 220ms, 260ms;
+		transition-delay: 0s;
+	}
+
+	.isha-home .isha-space-caption--float.is-pre .isha-space-caption__num,
+	.isha-home .isha-space-caption--float.is-pre .isha-space-caption__text {
+		opacity: 0;
+		transform: translate3d(0, calc(var(--dir, 1) * 12px), 0);
+		transition: none;
+	}
+}
+
+/* --- Thanh chỉ báo vị trí (cạnh phải, giữa màn hình) ---------------------------------------------------------------------------------
+   Chỉ có khi JS sẵn sàng; hiện khi đang ở trong section, tự ẩn khi cuộn ra. Mỗi ảnh một vạch ngang mảnh, vạch đang xem dài ra và mang màu
+   kim. Vùng chạm rộng 44px, cao 24px quanh vạch. Ẩn ở chế độ gọn để không cản vùng vuốt ngón cái. z-index 40: dưới header (100) và nút Lên
+   đầu trang (90). */
+.isha-home .isha-space-index {
+	display: none;
+}
+
+@media (min-width: 901px) and (min-height: 561px) {
+	.isha-home .isha-space-stage.is-ready .isha-space-index {
+		position: fixed;
+		top: 50%;
+		right: 20px;
+		z-index: 40;
+		display: block;
+		transform: translateY(-50%);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity var(--isha-dur-ui-lg) var(--isha-ease-out), visibility 0s linear var(--isha-dur-ui-lg);
+	}
+
+	.isha-home .isha-space-stage.is-ready .isha-space-index.is-on {
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s;
+	}
+}
+
+.isha-home .isha-space-index__list {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.isha-home .isha-space-index__link {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	width: 44px;
+	height: 24px;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.isha-home .isha-space-index__bar {
+	display: block;
+	width: 14px;
+	height: 2px;
+	background-color: var(--isha-paper);
+	border-radius: 1px;
+	box-shadow: 0 0 6px var(--isha-shadow);
+	transition: width var(--isha-dur-ui-lg) var(--isha-ease-cine), background-color var(--isha-dur-ui-lg) var(--isha-ease-cine);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.isha-home .isha-space-index__bar {
+		background-color: color-mix(in srgb, var(--isha-paper) 55%, transparent);
+		box-shadow: 0 0 6px color-mix(in srgb, var(--isha-shadow) 45%, transparent);
+	}
+}
+
+.isha-home .isha-space-index__link.is-current .isha-space-index__bar {
+	width: 28px;
+	background: var(--isha-metal-light);
+}
+
+.isha-home .isha-space-index__link:focus-visible {
+	outline: 2px solid var(--isha-golden);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.isha-home .isha-space-index__link:hover .isha-space-index__bar {
+		width: 22px;
+		background: var(--isha-metal-light);
+	}
+}
+
+@media (forced-colors: active) {
+	.isha-home .isha-space-caption {
+		border-color: CanvasText;
+	}
+
+	.isha-home .isha-space-index__bar {
+		background: CanvasText;
+		box-shadow: none;
+	}
+}
+
+@media print {
+	.isha-home .isha-space-stage__slide {
+		position: relative;
+		height: auto;
+		margin: 0;
+		break-inside: avoid;
+	}
+
+	.isha-home .isha-space-stage__figure,
+	.isha-home .isha-space-stage__media {
+		position: static;
+	}
+
+	.isha-home .isha-space-stage .isha-space-stage__img {
+		position: static;
+		width: 100%;
+		height: auto;
+		scale: none;
+	}
+
+	.isha-home .isha-space-caption {
+		position: static;
+		margin: 8px 0 0;
+	}
+
+	.isha-home .isha-space-index {
+		display: none;
+	}
+}

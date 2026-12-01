@@ -198,7 +198,7 @@ function isha_space_list_data( $page_id ) {
  * - hero: tiêu đề bài, mô tả (tiêu đề nhỏ, trống thì mô tả ngắn), ảnh nền (ảnh ngang đủ nét đầu tiên của bộ ảnh), nhãn là liên kết về trang
  *   danh sách.
  * - intro: section giới thiệu (ảnh đại diện 4:5, mô tả ngắn in nghiêng, nội dung bài).
- * - gallery: ảnh của bài trừ ảnh đã dùng ở intro (id, caption, alt, shape).
+ * - gallery: ảnh của bài trừ ảnh đã dùng ở intro (id, caption, alt, shape, portrait).
  * - others: tối đa 3 không gian kế tiếp theo thứ tự hiển thị (vòng về đầu danh sách).
  *
  * @param WP_Post $post Bài.
@@ -228,11 +228,14 @@ function isha_space_single_data( $post ) {
 			continue;
 		}
 		$shape     = isha_space_shape( $id );
+		$meta      = wp_get_attachment_metadata( $id );
 		$gallery[] = array(
-			'id'      => $id,
-			'caption' => isha_home_data_plain( wp_get_attachment_caption( $id ) ),
-			'alt'     => isha_home_data_plain( get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
-			'shape'   => '' !== $shape ? $shape : 'wide',
+			'id'       => $id,
+			'caption'  => isha_home_data_plain( wp_get_attachment_caption( $id ) ),
+			'alt'      => isha_home_data_plain( get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
+			'shape'    => '' !== $shape ? $shape : 'wide',
+			// Gallery toàn màn hình: ảnh dọc (cao hơn rộng) để CSS chọn kiểu khung ngay từ lúc in, không nhảy bố cục.
+			'portrait' => is_array( $meta ) && ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && (int) $meta['height'] > (int) $meta['width'],
 		);
 	}
 
@@ -292,6 +295,39 @@ function isha_space_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'isha_space_assets', 20 );
+
+/**
+ * Gallery toàn màn hình của bài Không gian (2/12/2026): space-gallery.css (sau space.css) và space-gallery.js (không phụ thuộc isha-motion).
+ * Chỉ nạp ở trang chi tiết bài có ảnh.
+ */
+function isha_space_gallery_assets() {
+	if ( ! is_singular( 'isha_space' ) ) {
+		return;
+	}
+	$fields = isha_space_fields( (int) get_queried_object_id() );
+	if ( ! $fields['gallery'] ) {
+		return;
+	}
+
+	$css = ISHA_DIR . '/assets/css/space-gallery.css';
+	if ( is_file( $css ) ) {
+		wp_enqueue_style( 'isha-space-gallery', ISHA_URI . '/assets/css/space-gallery.css', wp_style_is( 'isha-space', 'enqueued' ) ? array( 'isha-space' ) : array( 'isha-main' ), (string) filemtime( $css ) );
+	}
+	$js = ISHA_DIR . '/assets/js/space-gallery.js';
+	if ( is_file( $js ) ) {
+		wp_enqueue_script(
+			'isha-space-gallery',
+			ISHA_URI . '/assets/js/space-gallery.js',
+			array(),
+			(string) filemtime( $js ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'isha_space_gallery_assets', 21 );
 
 /**
  * View Transitions giữa trang chủ và trang danh sách Không gian ISHA (20/11/2026): cả hai trang bật chuyển cảnh khi điều hướng cùng nguồn,

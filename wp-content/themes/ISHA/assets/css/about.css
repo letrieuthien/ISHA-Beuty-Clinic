@@ -643,6 +643,9 @@ html:has(.isha-about) {
 
 /* --- Liên kết (dùng chung với trang Không gian ISHA, 18/11/2026) ------------------------------------------------ */
 /* Nhãn hero là liên kết về trang cha (bài Không gian): gạch chân mảnh, rê chuột đổi sang màu accent. */
+.isha-home .isha-about-hero__back.text-decorate-none {
+	text-decoration: none !important;
+}
 .isha-home .isha-about-hero__back {
 	color: inherit;
 	text-decoration: underline;
