@@ -15,6 +15,11 @@
  *   index                       Mục lục: mảng {anchor, number, title}; in khi có từ 2 mục.
  *   index_label                 Tên truy cập của mục lục.
  *   title_id                    id của h1 (mặc định isha-about-title).
+ *   scrub                       true: hero cuộn mở (trang danh sách và bài Không gian ISHA, 1/12/2026), CHỈ khi hero có ảnh hoặc video nền (không có
+ *                               gì để lớp phủ tan ra thì giữ hero tĩnh). Thêm lớp `isha-about-hero--scrub`, bọc nội dung trong
+ *                               `div.isha-about-hero__stage[data-isha-stage]` (stage dính của cảnh ghim) và thêm lớp tối chân hero. Cuộn xuống thì
+ *                               about.js mở rộng vòng tròn mặt trời, tan lớp phủ ảnh và đưa cụm chữ xuống góc trái dưới (about.css khối "Hero cuộn mở").
+ *                               Không JS, giảm chuyển động hoặc chế độ gọn: hero tĩnh, đọc trọn vẹn.
  *
  * @package ISHA
  */
@@ -68,8 +73,12 @@ if ( '' !== $isha_hero_img && $isha_image_mid > 0 && $isha_image_mid !== $isha_i
 	}
 }
 $isha_has_media = '' !== $isha_hero_img || '' !== $isha_video;
+$isha_scrub     = $isha_has_media && ! empty( $isha_hero['scrub'] );
 ?>
-<section class="isha-sec isha-about-hero<?php echo $isha_has_media ? ' isha-about-hero--media' : ''; ?>" data-tone="night" aria-labelledby="<?php echo esc_attr( $isha_title_id ); ?>">
+<section class="isha-sec isha-about-hero<?php echo $isha_has_media ? ' isha-about-hero--media' : ''; ?><?php echo $isha_scrub ? ' isha-about-hero--scrub' : ''; ?>" data-tone="night" aria-labelledby="<?php echo esc_attr( $isha_title_id ); ?>">
+	<?php if ( $isha_scrub ) : ?>
+	<div class="isha-about-hero__stage" data-isha-stage>
+	<?php endif; ?>
 	<?php if ( $isha_has_media ) : ?>
 		<div class="isha-about-hero__media" aria-hidden="true">
 			<?php if ( '' !== $isha_hero_img ) : ?>
@@ -86,6 +95,9 @@ $isha_has_media = '' !== $isha_hero_img || '' !== $isha_video;
 				<video class="isha-about-hero__video" muted loop playsinline preload="none" data-src="<?php echo esc_url( $isha_video ); ?>" data-src-mobile="<?php echo esc_url( '' !== $isha_video_m ? $isha_video_m : $isha_video ); ?>" hidden></video>
 			<?php endif; ?>
 			<span class="isha-about-hero__veil"></span>
+			<?php if ( $isha_scrub ) : ?>
+				<span class="isha-about-hero__scrim"></span>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 	<span class="isha-about-hero__sun" aria-hidden="true"></span>
@@ -116,4 +128,7 @@ $isha_has_media = '' !== $isha_hero_img || '' !== $isha_video;
 			</nav>
 		<?php endif; ?>
 	</div>
+	<?php if ( $isha_scrub ) : ?>
+	</div>
+	<?php endif; ?>
 </section>

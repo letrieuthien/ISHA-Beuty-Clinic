@@ -3,7 +3,8 @@
  * Markup trang chi tiết bài Không gian ISHA (single-isha_space.php), phong cách trang Giới thiệu:
  *
  * - Hero dùng chung (template-parts/about/hero.php): nhãn là liên kết về trang Không gian ISHA, tên bài, tiêu đề nhỏ, ảnh nền là ảnh ngang
- *   đầu tiên của bộ ảnh (không có thì nền tối với mặt trời vàng kim).
+ *   đầu tiên của bộ ảnh (không có thì nền tối với mặt trời vàng kim). Có ảnh nền thì hero cuộn mở như trang danh sách (cuộn xuống: mặt trời
+ *   nở ra, lớp phủ tan, chữ trôi xuống góc trái dưới).
  * - Giới thiệu (template-parts/about/section.php): ảnh đại diện 4:5 trong khung vàng kim lệch, mô tả ngắn in nghiêng, nội dung bài.
  * - Hình ảnh không gian: các ảnh còn lại xếp hai cột so le (CSS columns, ảnh giữ nguyên tỉ lệ), chú thích Garamond nghiêng dưới ảnh.
  * - Không gian khác: tối đa 3 thẻ (ảnh 4:5, tên, tiêu đề nhỏ) và liên kết về trang danh sách.
@@ -26,7 +27,8 @@ $isha_others   = ( isset( $isha_d['others'] ) && is_array( $isha_d['others'] ) )
 $isha_list_url = ( isset( $isha_d['list_url'] ) && is_string( $isha_d['list_url'] ) ) ? $isha_d['list_url'] : '';
 
 $isha_hero['title_id'] = 'isha-space-title';
-$isha_has_intro        = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_intro['subtitle'] ) || ! empty( $isha_intro['image'] ) );
+$isha_hero['scrub']    = true; // Hero cuộn mở như trang danh sách (1/12/2026); bài không có ảnh nền ngang thì hero.php giữ hero tĩnh.
+$isha_has_intro       = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_intro['subtitle'] ) || ! empty( $isha_intro['image'] ) );
 ?>
 <div class="isha-home isha-about isha-space-page isha-space-page--single">
 	<?php

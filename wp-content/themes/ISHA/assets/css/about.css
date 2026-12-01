@@ -24,7 +24,7 @@ html:has(.isha-about) {
 	isolation: isolate;
 	display: flex;
 	align-items: center;
-	min-height: calc(var(--isha-vh) * 0.84 - var(--header-h));
+	min-height: calc(var(--isha-vh) * 0.93 - var(--header-h));
 	padding-block: clamp(88px, 13vh, 160px) clamp(72px, 11vh, 132px);
 	overflow: hidden;
 	text-align: center;
@@ -259,6 +259,128 @@ html:has(.isha-about) {
 @keyframes isha-about-sun-turn {
 	to {
 		transform: translate(-50%, -50%) rotate(360deg);
+	}
+}
+
+/* --- Hero cuộn mở (trang Không gian ISHA: .isha-about-hero--scrub, 1/12/2026) ---------------------------------------------
+   Cuộn xuống: vòng tròn mặt trời nở ra tới khi tràn khỏi màn hình, lớp phủ ảnh tan từ 0,90 về 0, cụm chữ (nhãn, tiêu đề, vạch, mô tả) trôi
+   xuống góc trái dưới và nhỏ lại. Cả ba chạy theo CÙNG một tiến độ cuộn (about.js, heroScrub) nên tốc độ luôn bằng nhau.
+   - Mặc định (không JS, giảm chuyển động, chế độ gọn): hero tĩnh, lớp phủ 0,90, chữ giữa khung, đọc trọn vẹn. Không còn mục lục trong hero.
+   - Desktop có chuyển động (cùng điều kiện cảnh ghim của hero trang chủ): hero phủ trọn màn hình dưới header; khi about.js sẵn sàng (.is-scrub)
+     section thành track cao 2,25 màn hình, .isha-about-hero__stage dính đỉnh trong lúc tiến độ chạy.
+   - Chỉ animate transform và opacity: about.js ghi thuộc tính riêng `translate`, `scale` (không đè @keyframes nhập cảnh của chữ) và opacity.
+     Cỡ chữ "giảm" bằng scale (đổi font-size mỗi khung sẽ buộc dàn lại chữ).
+   - Lớp tối chân hero (__scrim) hiện dần khi lớp phủ tan: chữ Daylight ở góc dưới vẫn đọc được trên ảnh sáng (không phải hộp nền). */
+.isha-home .isha-about-hero--scrub {
+	--sun-d: min(84vmin, 720px);
+	--sun-op: 0.4;
+	--hero-pad-b: clamp(56px, 9vh, 104px);
+}
+
+.isha-home .isha-about-hero--scrub.isha-about-hero--media {
+	--sun-op: 0.3;
+}
+
+.isha-home .isha-about-hero--scrub .isha-about-hero__veil {
+	opacity: 0.9;
+}
+
+.isha-home .isha-about-hero__scrim {
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(to top, var(--isha-shadow) 0, var(--isha-shadow) 18%, transparent 78%);
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Stage: tĩnh thì chỉ là một hộp flex căn giữa (bố cục y hệt khi chưa bọc); cảnh ghim mới biến nó thành khung dính. */
+.isha-home .isha-about-hero__stage {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	min-width: 0;
+}
+
+/* Mặt trời của biến thể này căn giữa bằng lề âm thay vì translate(-50%, -50%) trong transform: nhờ vậy thuộc tính `scale` do about.js ghi
+   nở ra quanh đúng tâm vòng (scale áp sau transform, quanh tâm hộp). Hai @keyframes riêng không còn translate. */
+.isha-home .isha-about-hero--scrub .isha-about-hero__sun {
+	width: var(--sun-d);
+	height: var(--sun-d);
+	margin: calc(var(--sun-d) / -2) 0 0 calc(var(--sun-d) / -2);
+	opacity: var(--sun-op);
+	transform: none;
+	animation:
+		isha-about-sun-rise 1600ms var(--isha-ease-out) 200ms both,
+		isha-about-sun-spin 48s linear 1800ms infinite;
+}
+
+@keyframes isha-about-sun-rise {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 4%, 0) scale(0.92);
+	}
+}
+
+@keyframes isha-about-sun-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (min-width: 900.02px) and (min-height: 560.02px) and (prefers-reduced-motion: no-preference) {
+	/* Hero phủ trọn màn hình, nằm dưới header (như hero trang chủ); đây cũng là khung đầu của cảnh ghim nên bật .is-scrub không làm nhảy hình. */
+	.isha-home .isha-about-hero--scrub {
+		min-height: var(--isha-vh);
+		margin-top: calc(var(--header-h) * -1);
+		padding-block: var(--header-h) var(--hero-pad-b);
+	}
+
+	.isha-home .isha-about-hero--scrub .isha-about-hero__sun {
+		top: calc(50% + (var(--header-h) - var(--hero-pad-b)) / 2);
+	}
+
+	/* Cảnh ghim: section là track, stage dính đỉnh cao đúng một màn hình. overflow: clip (không phải hidden) để sticky còn hoạt động. */
+	@supports (overflow: clip) {
+		.isha-home .isha-about-hero--scrub.is-scrub {
+			display: block;
+			height: calc(var(--isha-vh) * 2.25);
+			min-height: 0;
+			padding-block: 0;
+			overflow: clip;
+		}
+
+		.isha-home .isha-about-hero--scrub.is-scrub .isha-about-hero__stage {
+			position: sticky;
+			top: 0;
+			isolation: isolate;
+			box-sizing: border-box;
+			height: var(--isha-vh);
+			padding-block: var(--header-h) var(--hero-pad-b);
+			overflow: clip;
+		}
+
+		/* Tiêu đề (bài có tên dài thì xuống hai dòng) và mô tả canh trái, ngắt dòng cân bằng, về hộp vừa khít chữ (about.js gán width): lúc ở
+		   giữa trông như canh giữa, lúc xuống góc trái thì thẳng mép trái với nhãn. */
+		.isha-home .isha-about-hero--scrub.is-scrub :is(.isha-about-hero__title, .isha-about-hero__lead) {
+			text-align: left;
+			text-wrap: balance;
+		}
+	}
+
+	/* Quầng nắng ấm theo stage (::before của section sẽ phủ cả track cao). */
+	@supports (overflow: clip) and (color: color-mix(in srgb, red 50%, blue)) {
+		.isha-home .isha-about-hero--scrub.is-scrub::before {
+			content: none;
+		}
+
+		.isha-home .isha-about-hero--scrub.is-scrub .isha-about-hero__stage::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-image: radial-gradient(ellipse 60% 55% at 50% 48%, color-mix(in srgb, var(--isha-golden) 16%, transparent) 0, transparent 70%);
+			pointer-events: none;
+		}
 	}
 }
 
@@ -598,6 +720,10 @@ html:has(.isha-about) {
 
 	.isha-home .isha-about-hero__sun {
 		width: min(118vw, 560px);
+	}
+
+	.isha-home .isha-about-hero--scrub {
+		--sun-d: min(118vw, 560px);
 	}
 
 	.isha-home .isha-about-hero__index ol {
