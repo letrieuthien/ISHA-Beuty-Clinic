@@ -8,8 +8,9 @@
  * - Giới thiệu (template-parts/about/section.php): ảnh đại diện 4:5 trong khung vàng kim lệch, mô tả ngắn in nghiêng, nội dung bài.
  * - Hình ảnh không gian (2/12/2026): đầu mục (nhãn, tiêu đề, số khung ảnh) trên nền sáng, rồi gallery toàn màn hình kiểu rèm ghim
  *   (mỗi ảnh một tấm cao đúng một màn hình, tấm sau trượt lên phủ tấm trước, ảnh đứng yên theo khung nhìn như nền cố định; viên mô tả
- *   kính nổi và thanh chỉ báo do assets/js/space-gallery.js và assets/css/space-gallery.css). Chú thích lấy từ chú thích của ảnh trong
- *   thư viện Media.
+ *   kính nổi và thanh chỉ mục do assets/js/space-gallery.js và assets/css/space-gallery.css). Chú thích lấy từ chú thích của ảnh trong
+ *   thư viện Media. Thanh chỉ mục: thanh thumbnail dọc bên phải, bấm mở popup kính (cửa sổ mini + danh sách số và tên ảnh; tên ảnh là chú
+ *   thích, thiếu thì lấy mô tả thay thế nếu là câu thật, không thì nhãn chung).
  * - Không gian khác: tối đa 3 thẻ (ảnh 4:5, tên, tiêu đề nhỏ) và liên kết về trang danh sách.
  * Khối nào thiếu dữ liệu thì bỏ hẳn.
  *
@@ -69,9 +70,18 @@ $isha_has_intro       = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_in
 		if ( '' === $isha_img ) {
 			continue;
 		}
+
+		// Tên ảnh cho thanh chỉ mục: chú thích; thiếu thì lấy mô tả thay thế nếu đó là câu thật (có khoảng trắng, không phải tên tệp).
+		$isha_label = (string) $isha_photo['caption'];
+		if ( '' === $isha_label && false !== strpos( trim( (string) $isha_photo['alt'] ), ' ' ) ) {
+			$isha_label = trim( (string) $isha_photo['alt'] );
+		}
+
 		$isha_slides[] = array(
 			'img'      => $isha_img,
+			'id'       => (int) $isha_photo['id'],
 			'caption'  => (string) $isha_photo['caption'],
+			'label'    => $isha_label,
 			'portrait' => ! empty( $isha_photo['portrait'] ),
 		);
 	}
@@ -110,15 +120,83 @@ $isha_has_intro       = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_in
 					<?php endforeach; ?>
 				</ol>
 				<?php if ( $isha_total > 1 ) : ?>
-					<nav class="isha-space-index" aria-label="<?php esc_attr_e( 'Các góc không gian', 'isha' ); ?>">
-						<ol class="isha-space-index__list" role="list">
-							<?php for ( $isha_n = 1; $isha_n <= $isha_total; $isha_n++ ) : ?>
-								<li>
-									<?php /* translators: 1: số thứ tự ảnh, 2: tổng số ảnh. */ ?>
-									<a class="isha-space-index__link" href="#isha-space-slide-<?php echo (int) $isha_n; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Ảnh %1$d / %2$d', 'isha' ), $isha_n, $isha_total ) ); ?>"><span class="isha-space-index__bar" aria-hidden="true"></span></a>
-								</li>
-							<?php endfor; ?>
-						</ol>
+					<?php
+					// Thanh chỉ mục (2/12/2026): thanh dọc rộng ~80px bên phải, mỗi ảnh một thumbnail; bấm thanh mở popup kính bên trái
+					// (cửa sổ mini của ảnh đang chọn, danh sách số + tên ảnh). Thumbnail dùng cỡ 'thumbnail', cửa sổ mini dùng 'medium_large'.
+					// JS chưa sẵn sàng thì cả khối ẩn (xem space-gallery.css); danh sách trong popup vẫn là liên kết neo thường.
+					$isha_fallback = __( 'Góc không gian', 'isha' );
+					?>
+					<nav class="isha-space-index" aria-label="<?php esc_attr_e( 'Các góc không gian', 'isha' ); ?>" style="--n: <?php echo (int) $isha_total; ?>;">
+						<div class="isha-space-index__rail">
+							<svg class="isha-space-index__ring" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+								<circle class="isha-space-index__ring-track" cx="16" cy="16" r="13"></circle>
+								<circle class="isha-space-index__ring-arc" cx="16" cy="16" r="13" pathLength="1"></circle>
+							</svg>
+							<ol class="isha-space-index__list" role="list" aria-hidden="true">
+								<?php foreach ( $isha_slides as $isha_k => $isha_slide ) : ?>
+									<li class="isha-space-index__item" style="--i: <?php echo (int) $isha_k; ?>;">
+										<span class="isha-space-index__thumb">
+											<?php
+											echo isha_home_image( // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape.
+												$isha_slide['id'],
+												array(
+													'size'       => 'thumbnail',
+													'sizes'      => '48px',
+													'class'      => 'isha-space-index__img',
+													'decorative' => true,
+												)
+											);
+											?>
+										</span>
+									</li>
+								<?php endforeach; ?>
+							</ol>
+							<span class="isha-space-index__count" aria-hidden="true">01</span>
+							<button type="button" class="isha-space-index__toggle" aria-expanded="false" aria-controls="isha-space-index-panel" aria-label="<?php esc_attr_e( 'Mở danh sách ảnh không gian', 'isha' ); ?>"></button>
+						</div>
+						<div class="isha-space-index__panel" id="isha-space-index-panel" role="group" aria-label="<?php esc_attr_e( 'Danh sách ảnh không gian', 'isha' ); ?>">
+							<div class="isha-space-index__window" style="--k: 0;" aria-hidden="true">
+								<div class="isha-space-index__strip">
+									<?php foreach ( $isha_slides as $isha_slide ) : ?>
+										<figure class="isha-space-index__shot">
+											<?php
+											echo isha_home_image( // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape.
+												$isha_slide['id'],
+												array(
+													'size'       => 'medium_large',
+													'sizes'      => '360px',
+													'class'      => 'isha-space-index__shot-img',
+													'decorative' => true,
+												)
+											);
+											?>
+											<?php if ( '' !== $isha_slide['label'] ) : ?>
+												<figcaption class="isha-space-index__shot-title"><?php echo esc_html( $isha_slide['label'] ); ?></figcaption>
+											<?php endif; ?>
+										</figure>
+									<?php endforeach; ?>
+								</div>
+								<span class="isha-space-index__wcount"><?php echo esc_html( sprintf( '%02d / %02d', 1, $isha_total ) ); ?></span>
+							</div>
+							<ol class="isha-space-index__rows" role="list">
+								<?php foreach ( $isha_slides as $isha_k => $isha_slide ) : ?>
+									<?php
+									$isha_no    = $isha_k + 1;
+									$isha_named = '' !== $isha_slide['label'];
+									$isha_name  = $isha_named ? $isha_slide['label'] : $isha_fallback;
+									?>
+									<li class="isha-space-index__row-item" style="--i: <?php echo (int) $isha_k; ?>;">
+										<?php /* translators: 1: số thứ tự ảnh, 2: tổng số ảnh, 3: tên ảnh. */ ?>
+										<a class="isha-space-index__row" href="#isha-space-slide-<?php echo (int) $isha_no; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Ảnh %1$d / %2$d: %3$s', 'isha' ), $isha_no, $isha_total, $isha_name ) ); ?>"<?php echo $isha_named ? ' title="' . esc_attr( $isha_name ) . '"' : ''; ?>>
+											<span class="isha-space-index__dot" aria-hidden="true"></span>
+											<span class="isha-space-index__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $isha_no ) ); ?></span>
+											<span class="isha-space-index__name" aria-hidden="true"><?php echo esc_html( $isha_name ); ?></span>
+											<span class="isha-space-index__prog" aria-hidden="true"><i></i></span>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ol>
+						</div>
 					</nav>
 				<?php endif; ?>
 			</div>

@@ -342,3 +342,32 @@ function isha_space_view_transition() {
 	echo '<style id="isha-view-transition">@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}</style>' . "\n";
 }
 add_action( 'wp_head', 'isha_space_view_transition', 2 );
+
+/**
+ * Menu: ở trang chi tiết không gian (single-isha_space), mục menu trỏ tới trang danh sách "Không gian ISHA" được đánh dấu là mục cha
+ * của trang đang xem (`current-menu-ancestor`, `current-menu-parent`), giống cách trang Dịch vụ được tô sáng ở trang nhóm và chi tiết
+ * liệu trình (isha_services_menu_ancestor trong inc/services-hero.php). Nhận cả mục kiểu "Trang" (so ID) lẫn mục "Liên kết tự tạo" (so URL).
+ *
+ * @param string[] $classes Class của mục menu.
+ * @param WP_Post  $item    Mục menu.
+ * @return string[]
+ */
+function isha_space_menu_ancestor( $classes, $item ) {
+	if ( ! is_singular( 'isha_space' ) ) {
+		return $classes;
+	}
+	$list = isha_space_list_page();
+	if ( ! $list ) {
+		return $classes;
+	}
+
+	$match = ( 'post_type' === $item->type && 'page' === $item->object && (int) $list->ID === (int) $item->object_id )
+		|| ( 'custom' === $item->type && untrailingslashit( (string) $item->url ) === untrailingslashit( (string) get_permalink( $list ) ) );
+
+	if ( $match ) {
+		$classes[] = 'current-menu-ancestor';
+		$classes[] = 'current-menu-parent';
+	}
+	return array_values( array_unique( $classes ) );
+}
+add_filter( 'nav_menu_css_class', 'isha_space_menu_ancestor', 10, 2 );

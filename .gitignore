@@ -34,3 +34,6 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# ===== Bằng chứng so sánh khung hình của kỹ năng reanimate =====
+.reanimate/
