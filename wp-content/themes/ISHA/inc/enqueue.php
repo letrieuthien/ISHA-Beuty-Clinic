@@ -43,7 +43,7 @@ function isha_enqueue_assets() {
 		)
 	);
 
-	// Trang Chính sách khách hàng (dựng bằng Elementor, khối isha-lp-*): thân bài dùng Garamond như các trang chính sách khác.
+	// Trang Chính sách khách hàng (template page-chinh-sach-khach-hang.php, không dùng Elementor): bố cục + thân bài Garamond/Montserrat.
 	if ( is_page( 'chinh-sach-khach-hang' ) ) {
 		wp_enqueue_style(
 			'isha-policy-membership',

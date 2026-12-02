@@ -1,13 +1,85 @@
 /* ==========================================================================
-   Trang Chính sách khách hàng (dựng bằng Elementor, khối isha-lp-*)
+   Trang Chính sách khách hàng (page-chinh-sach-khach-hang.php + template-parts/policy-membership.php)
 
+   - Bố cục: tiêu đề giữa trang, phần giới thiệu hai cột (70% chữ / 30% chùm thẻ), tiêu đề thang hạng, rồi thang hạng thẻ của plugin.
+     Khoảng đệm 10px và khoảng cách 80px giữ nguyên số đo của bản dựng Elementor trước đây.
    - Thân bài, danh sách: Montserrat (font của khối isha-lp-text).
    - Tiêu đề H2: Garamond cỡ lớn, cùng kiểu với tiêu đề section ở trang Không gian ISHA (.isha-sec__title trong home.css).
    - Chữ đậm dùng Montserrat 600: site không có kiểu Montserrat 700, trình duyệt sẽ tự làm đậm giả.
+   - Mốc responsive theo theme: 900/901px.
 
    Chỉ áp dụng khi body có class isha-policy-membership (inc/enqueue.php). Tệp đứng sau main.css nên ghi đè các quy tắc cũ.
    ========================================================================== */
 
+/* ---------- Bố cục ---------- */
+.isha-pm__head {
+	display: flex;
+	justify-content: center;
+	padding: 10px;
+}
+.isha-pm__head--ladder,
+.isha-pm__intro {
+	margin-top: 80px;
+}
+.isha-pm__title {
+	margin: 0;
+}
+.isha-pm__head--ladder {
+	flex-direction: column;
+}
+.isha-pm__intro {
+	display: flex;
+	padding: 10px;
+}
+.isha-pm__copy {
+	position: relative;
+	z-index: 1;                 /* chữ luôn nằm trên chùm thẻ */
+	flex: 0 0 70%;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 10px;
+}
+.isha-pm__copy .isha-lp-eyebrow {
+	align-self: flex-start;
+	text-align: left;
+}
+.isha-pm__copy .isha-lp-text {
+	margin: 4px;
+}
+/* Cột phải là nền định vị của chùm thẻ ([isha_lp_card_circle] đặt position: absolute, canh theo cột này). */
+.isha-pm__art {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	padding: 10px;
+}
+.isha-pm__ladder {
+	padding: 10px;
+}
+
+@media (max-width: 900px) {
+	.isha-pm__intro {
+		flex-direction: column;
+	}
+	/* Chùm thẻ đứng trên khối chữ, nằm trong khoảng trống dưới tiêu đề trang. */
+	.isha-pm__art {
+		order: -1;
+		flex: 0 0 auto;
+		width: 100%;
+		height: 300px;
+		padding: 0;
+	}
+	.isha-pm__art .isha-lp-stack {
+		top: 0;
+		right: auto;
+		left: 50%;
+		transform: translateX(-50%);
+		opacity: 1;
+	}
+}
+
+/* ---------- Chữ ---------- */
 body.isha-policy-membership .isha-lp-text,
 body.isha-policy-membership .isha-lp-text p,
 body.isha-policy-membership .isha-lp-text li,
@@ -27,11 +99,9 @@ body.isha-policy-membership .isha-lp-chapter strong {
 	font-weight: 600;
 }
 
-/* Tiêu đề H2: cùng kiểu với .isha-sec__title (Không gian ISHA). Gồm cả tiêu đề Elementor (đặt cỡ chữ inline nên dùng !important, chỉ trong body của trang này) và tiêu đề khối isha-lp-title. */
+/* Tiêu đề H2: cùng kiểu với .isha-sec__title (Không gian ISHA). Dùng !important để thắng .isha-lp-title ở main.css (chỉ trong body của trang này). */
 body.isha-policy-membership h2,
-body.isha-policy-membership h2 .elementor-heading-title,
-body.isha-policy-membership .isha-lp-title,
-body.isha-policy-membership .isha-lp-title .elementor-heading-title {
+body.isha-policy-membership .isha-lp-title {
 	font-family: var(--font-body) !important;
 	font-weight: 500 !important;
 	font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem) !important;

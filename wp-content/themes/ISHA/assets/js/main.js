@@ -1,4 +1,4 @@
-/* ISHA – main.js: header (nổi khi cuộn, drawer di động, menu con, hover từ tính nút Đặt lịch). JS thuần, không thư viện. */
+/* ISHA – main.js: header (nổi khi cuộn, tấm kính menu di động, menu con, hover từ tính nút Đặt lịch). JS thuần, không thư viện. */
 ( function ( win, doc ) {
 	'use strict';
 
@@ -9,11 +9,12 @@
 		return;
 	}
 
-	var LIMIT = 900; // trùng điểm gãy của CSS: lớn hơn 900px là menu ngang, từ 900px trở xuống là drawer
+	var LIMIT = 900; // trùng điểm gãy của CSS: lớn hơn 900px là menu ngang, từ 900px trở xuống là tấm kính menu (drawer)
 	var toggle = header.querySelector( '.menu-toggle' );
 	var nav = doc.getElementById( 'primary-nav' );
 	var drawer = null; // { isOpen(), close() } do initDrawer() gán
 	var submenus = null; // { closeAll(), dismiss() } do initSubmenus() gán
+	var marker = null; // { sync( open ), refresh() } do initMarker() gán (null nếu markup chưa có .nav-marker)
 
 	// Header nổi: .is-scrolled khi cuộn quá 40px. Scroll thụ động + rAF; kiểm cả lúc tải trang vì trình duyệt có thể khôi phục vị trí cuộn.
 	function initScrollState() {
@@ -37,7 +38,170 @@
 		paint();
 	}
 
-	// Drawer menu di động: mở/đóng bằng nút menu, đóng bằng Esc (trả focus về nút), khoá cuộn nền, gỡ khoá khi rộng hơn 900px.
+	// Tấm kính menu di động: mở ra từ nút menu. Đo vị trí nút trong hộp menu (CSS co/giãn mặt kính từ đúng chỗ đó): hộp đóng bằng visibility
+	// nên vẫn có kích thước để đo. Ghi --from-t / -r / -l / -d (trên, phải, trái, cỡ nút) vào #primary-nav.
+	function anchorToToggle() {
+		var t = toggle.getBoundingClientRect();
+		var n = nav.getBoundingClientRect();
+
+		if ( ! n.width ) {
+			return;
+		}
+		nav.style.setProperty( '--from-t', Math.round( t.top - n.top ) + 'px' );
+		nav.style.setProperty( '--from-r', Math.round( n.right - t.right ) + 'px' );
+		nav.style.setProperty( '--from-l', Math.round( t.left - n.left ) + 'px' );
+		nav.style.setProperty( '--from-d', Math.round( t.height ) + 'px' );
+	}
+
+	// Dấu chỉ mục trong tấm kính: sợi sáng + kính lúp đứng ở hàng của trang hiện tại; lướt theo hàng đang chạm (cảm ứng), rê (chuột) hoặc focus
+	// (bàn phím), về lại khi rời. Không trì hoãn việc chuyển trang: chỉ phản hồi lúc chạm, liên kết chạy như thường. Trang không nằm trong menu thì
+	// kính lúp chỉ hiện khi có tương tác.
+	function initMarker() {
+		var mark = nav ? nav.querySelector( '.nav-marker' ) : null;
+		var list = nav ? nav.querySelector( '.primary-menu' ) : null;
+		var scroller = nav ? nav.querySelector( '.main-navigation__scroll' ) : null;
+		var num = mark ? mark.querySelector( '.nav-marker__num' ) : null;
+		var rows;
+		var rest = null; // hàng của trang hiện tại
+		var cur; // hàng đang sáng (undefined: chưa đặt)
+		var settle = 0;
+		var names = [ 'current-menu-item', 'current_page_item', 'current-menu-ancestor', 'current-menu-parent', 'current_page_ancestor' ];
+
+		if ( ! mark || ! list || ! scroller || ! num ) {
+			return null;
+		}
+
+		rows = list.children;
+		nav.classList.add( 'has-marker' );
+
+		function findRest() {
+			var i;
+			var n;
+
+			rest = null;
+			for ( n = 0; n < names.length && ! rest; n++ ) {
+				for ( i = 0; i < rows.length; i++ ) {
+					if ( rows[ i ].classList.contains( names[ n ] ) ) {
+						rest = rows[ i ];
+						break;
+					}
+				}
+			}
+		}
+
+		function rowOf( target ) {
+			var li = target && target.closest ? target.closest( 'li' ) : null;
+
+			// Mục con (li trong .sub-menu) tính cho hàng cha cấp 1.
+			while ( li && li.parentNode !== list ) {
+				li = li.parentNode && li.parentNode.closest ? li.parentNode.closest( 'li' ) : null;
+			}
+			return li && li.parentNode === list ? li : null;
+		}
+
+		// Tâm hàng theo toạ độ của lớp cuộn (offsetTop không bị ảnh hưởng bởi transform của hiệu ứng vào).
+		function setY( li ) {
+			var a = li.querySelector( 'a' );
+
+			mark.style.setProperty( '--mark-y', ( li.offsetTop + ( a ? a.offsetTop + a.offsetHeight / 2 : li.offsetHeight / 2 ) ) + 'px' );
+		}
+
+		function light( li, snap ) {
+			var i;
+			var n;
+
+			if ( li === cur && ! snap ) {
+				return;
+			}
+			cur = li;
+			for ( i = 0; i < rows.length; i++ ) {
+				rows[ i ].classList.toggle( 'is-lit', rows[ i ] === li );
+			}
+			if ( ! li ) {
+				mark.removeAttribute( 'data-on' );
+				return;
+			}
+			n = Array.prototype.indexOf.call( rows, li ) + 1;
+			num.textContent = ( n < 10 ? '0' : '' ) + n;
+			if ( snap ) {
+				mark.classList.add( 'is-snap' );
+				setY( li );
+				void mark.offsetWidth; // chốt vị trí mới ngay, không lướt
+				mark.classList.remove( 'is-snap' );
+			} else {
+				setY( li );
+				mark.classList.add( 'is-moving' );
+				win.clearTimeout( settle );
+				settle = win.setTimeout( function () {
+					mark.classList.remove( 'is-moving' );
+				}, 240 );
+				num.classList.remove( 'is-swap' );
+				void num.offsetWidth;
+				num.classList.add( 'is-swap' );
+			}
+			mark.setAttribute( 'data-on', '' );
+		}
+
+		nav.addEventListener( 'pointerdown', function ( e ) {
+			var li = rowOf( e.target );
+
+			if ( li ) {
+				light( li );
+			}
+		} );
+		nav.addEventListener( 'pointerover', function ( e ) {
+			if ( 'mouse' === e.pointerType ) {
+				light( rowOf( e.target ) || rest );
+			}
+		} );
+		nav.addEventListener( 'pointerleave', function ( e ) {
+			if ( 'mouse' === e.pointerType ) {
+				light( rest );
+			}
+		} );
+		nav.addEventListener( 'pointercancel', function () {
+			light( rest );
+		} );
+		nav.addEventListener( 'focusin', function ( e ) {
+			var li = rowOf( e.target );
+
+			if ( li ) {
+				light( li );
+			}
+		} );
+		nav.addEventListener( 'focusout', function ( e ) {
+			if ( ! nav.contains( e.relatedTarget ) ) {
+				light( rest );
+			}
+		} );
+
+		// Menu con mở/đóng làm các hàng dưới dịch chỗ: đặt lại sau khi chiều cao accordion chạy xong; đổi cỡ màn hình thì đặt lại luôn.
+		nav.addEventListener( 'transitionend', function ( e ) {
+			if ( 'max-height' === e.propertyName && cur ) {
+				setY( cur );
+			}
+		} );
+		win.addEventListener( 'resize', function () {
+			if ( cur ) {
+				setY( cur );
+			}
+		} );
+
+		findRest();
+
+		return {
+			// Mở: về hàng của trang hiện tại ngay (kính lúp còn ẩn), cuộn lên đầu.
+			sync: function ( open ) {
+				if ( open ) {
+					scroller.scrollTop = 0;
+					findRest();
+					light( rest, true );
+				}
+			}
+		};
+	}
+
+	// Drawer menu di động: mở/đóng bằng nút menu, đóng bằng Esc (trả focus về nút) hoặc bấm nền tối, khoá cuộn nền, gỡ khoá khi rộng hơn 900px.
 	function initDrawer() {
 		if ( ! toggle || ! nav ) {
 			return;
@@ -48,9 +212,13 @@
 		}
 
 		function setOpen( open ) {
+			anchorToToggle(); // trước khi đổi trạng thái: mặt kính mở ra / co về đúng chấm kính của nút
 			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			nav.classList.toggle( 'is-open', open );
 			html.classList.toggle( 'isha-nav-open', open );
+			if ( marker ) {
+				marker.sync( open );
+			}
 		}
 
 		// Phần tử có thể focus đang hiện trong header (drawer mở: focus chỉ xoay vòng trong header).
@@ -87,6 +255,13 @@
 			var a = e.target && e.target.closest ? e.target.closest( 'a' ) : null;
 
 			if ( a && isOpen() ) {
+				setOpen( false );
+			}
+		} );
+
+		// Bấm nền tối phía sau tấm kính (::before của header, chỉ nhận chuột khi menu mở; đích của click là chính header): đóng.
+		header.addEventListener( 'click', function ( e ) {
+			if ( e.target === header && isOpen() ) {
 				setOpen( false );
 			}
 		} );
@@ -343,6 +518,7 @@
 	}
 
 	initScrollState();
+	marker = initMarker();
 	initDrawer();
 	initSubmenus();
 	initMagnet();

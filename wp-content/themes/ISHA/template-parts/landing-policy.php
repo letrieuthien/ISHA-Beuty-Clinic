@@ -13,6 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 while ( have_posts() ) :
 	the_post();
+
+	// Trang Chính sách khách hàng được đặt làm trang chủ: dựng bằng template riêng, không lấy the_content() (nội dung trang đã chuyển sang template).
+	if ( is_page( 'chinh-sach-khach-hang' ) ) {
+		get_template_part( 'template-parts/policy-membership' );
+		continue;
+	}
 	?>
 	<section class="section landing-policy">
 		<?php $isha_eyebrow = trim( (string) isha_mod( 'hero_eyebrow' ) ); ?>
