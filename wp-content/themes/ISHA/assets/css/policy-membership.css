@@ -99,8 +99,9 @@ body.isha-policy-membership .isha-lp-chapter strong {
 	font-weight: 600;
 }
 
-/* Tiêu đề H2: cùng kiểu với .isha-sec__title (Không gian ISHA). Dùng !important để thắng .isha-lp-title ở main.css (chỉ trong body của trang này). */
-body.isha-policy-membership h2,
+/* Tiêu đề H2: cùng kiểu với .isha-sec__title (Không gian ISHA). Dùng !important để thắng .isha-lp-title ở main.css (chỉ trong body của trang này).
+   Loại tiêu đề của footer (.site-footer__title): trang này được đặt làm trang chủ, nếu không loại thì rule !important dưới đây phóng tiêu đề footer lên cỡ H2 lớn. */
+body.isha-policy-membership h2:not(.site-footer__title),
 body.isha-policy-membership .isha-lp-title {
 	font-family: var(--font-body) !important;
 	font-weight: 500 !important;

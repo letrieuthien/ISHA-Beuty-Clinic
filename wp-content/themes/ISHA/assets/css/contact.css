@@ -121,6 +121,16 @@ html:has(.isha-contact) {
 }
 
 /* Vùng chạm tối thiểu 44px: đệm dọc cộng margin âm cùng độ lớn, nên bố cục và khoảng cách không đổi. */
+/* Desktop: nhãn Hotline và Theo dõi ISHA căn giữa theo chiều dọc với nội dung cao hơn (số hotline lớn, hàng icon 38px). Bỏ đệm trên 3px
+   của nhãn để tâm nhãn trùng tâm khối nội dung. */
+@media (min-width: 901px) {
+	.isha-home .isha-contact__fact--center dt {
+		display: flex;
+		align-items: center;
+		padding-top: 0;
+	}
+}
+
 .isha-home .isha-contact__fact a {
 	color: inherit;
 	text-decoration: underline;
@@ -159,7 +169,14 @@ html:has(.isha-contact) {
 	list-style: none;
 }
 
-/* Icon mạng xã hội: cùng bộ icon với footer, đặt trong nền tròn tối để nổi trên nền sáng của trang. */
+/* Icon mạng xã hội: cùng bộ icon với footer, đặt trong nền tròn tối để nổi trên nền sáng của trang.
+   Liên kết trong .isha-contact__fact đang nhận đệm dọc 13px và margin âm (rule chữ có gạch chân phía trên), làm nền tròn thành hình bầu dục
+   lệch hàng; reset riêng cho icon. */
+.isha-home .isha-contact__fact .isha-contact__social-link {
+	padding: 0;
+	margin: 0;
+	text-decoration: none;
+}
 .isha-home .isha-contact__social-link {
 	position: relative;
 	display: inline-flex;

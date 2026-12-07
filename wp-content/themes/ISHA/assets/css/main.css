@@ -1534,24 +1534,26 @@ body .isha-lp-section--dark .isha-lp-btn--outline .elementor-button { color: var
 	*, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Điểm nhấn thương hiệu: một tia mặt trời mờ ở góc trên phải và một ở góc dưới trái, chỉ trên trang Chính sách dịch vụ và trang Liên hệ.
-   Nằm sau nội dung (z-index -1), không nhận chuột, mờ đủ nhẹ để không che chữ hay form. */
+/* Điểm nhấn thương hiệu: một tia mặt trời mờ ở góc trên phải (vector-1) và một ở góc dưới trái (vector-4), chỉ trên trang Chính sách dịch vụ và
+   trang Liên hệ. Mỗi hình được dịch đúng một nửa kích thước của chính nó ra khỏi góc, nên luôn cắt 50% ở mọi độ phân giải. Nằm sau nội dung, không nhận chuột. */
 .isha-deco { position: relative; isolation: isolate; overflow: hidden; }
 .isha-deco::before,
 .isha-deco::after { content: ""; position: absolute; z-index: -1; pointer-events: none; aspect-ratio: 1; }
 .isha-deco::before {
-	top: -14%; right: -10%; width: min(460px, 62vw);
+	top: 0; right: 0; width: min(460px, 60vw);
+	transform: translate(50%, -50%);
 	background: url("../images/vector-1.svg") center / contain no-repeat;
 	opacity: 0.16;
 }
 .isha-deco::after {
-	bottom: -8%; left: -12%; width: min(300px, 44vw);
+	bottom: 0; left: 0; width: min(300px, 42vw);
+	transform: translate(-50%, 50%);
 	background: var(--isha-gold);
 	-webkit-mask: url("../images/vector-4.svg") center / contain no-repeat;
 	mask: url("../images/vector-4.svg") center / contain no-repeat;
 	opacity: 0.14;
 }
 @media (max-width: 900px) {
-	.isha-deco::before { top: -10%; right: -20%; width: min(320px, 72vw); opacity: 0.12; }
-	.isha-deco::after { left: -20%; width: 200px; }
+	.isha-deco::before { width: min(320px, 62vw); opacity: 0.12; }
+	.isha-deco::after { width: 200px; }
 }

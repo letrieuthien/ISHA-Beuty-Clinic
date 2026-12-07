@@ -67,7 +67,7 @@ if ( 'booking' === $isha_mode ) {
 						</div>
 					<?php endif; ?>
 					<?php if ( '' !== $isha_info['phone'] ) : ?>
-						<div class="isha-contact__fact">
+						<div class="isha-contact__fact isha-contact__fact--center">
 							<dt><?php esc_html_e( 'Hotline', 'isha' ); ?></dt>
 							<dd><a class="isha-contact__big" href="<?php echo esc_url( $isha_info['tel_url'] ); ?>"><?php echo esc_html( $isha_info['phone'] ); ?></a></dd>
 						</div>
@@ -85,7 +85,7 @@ if ( 'booking' === $isha_mode ) {
 						</div>
 					<?php endif; ?>
 					<?php if ( $isha_info['social'] ) : ?>
-						<div class="isha-contact__fact">
+						<div class="isha-contact__fact isha-contact__fact--center">
 							<dt><?php esc_html_e( 'Theo dõi ISHA', 'isha' ); ?></dt>
 							<dd>
 								<ul class="isha-contact__social">
