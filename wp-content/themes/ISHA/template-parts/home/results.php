@@ -72,13 +72,13 @@ isha_home_section_open( 'results' );
 ?>
 	<div class="isha-wrap">
 		<header class="isha-sec__head">
-			<h2 id="<?php echo esc_attr( isha_home_title_id( 'results' ) ); ?>" class="isha-sec__title"><?php echo esc_html( $isha_title ); ?></h2>
+			<h2 id="<?php echo esc_attr( isha_home_title_id( 'results' ) ); ?>" class="isha-sec__title" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 			<?php if ( '' !== $isha_lead ) : ?>
-				<p class="isha-lead"><?php echo esc_html( $isha_lead ); ?></p>
+				<p class="isha-lead" data-isha-motion="text"><?php echo esc_html( $isha_lead ); ?></p>
 			<?php endif; ?>
 		</header>
 
-		<div class="isha-results__carousel" data-isha-results>
+		<div class="isha-results__carousel" data-isha-results data-isha-motion="image" data-isha-inner="none">
 			<ul class="isha-results__list" role="list">
 				<?php foreach ( $isha_slides as $isha_slide ) : ?>
 					<li class="isha-results__item">
@@ -113,7 +113,7 @@ isha_home_section_open( 'results' );
 		</div>
 
 		<?php if ( '' !== $isha_note ) : ?>
-			<p class="isha-note isha-results__note"><?php echo esc_html( $isha_note ); ?></p>
+			<p class="isha-note isha-results__note" data-isha-motion="text"><?php echo esc_html( $isha_note ); ?></p>
 		<?php endif; ?>
 	</div>
 <?php

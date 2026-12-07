@@ -441,7 +441,7 @@
 	}
 
 	.isha-ring__more {
-		min-height: 36px;
+		min-height: 44px;   /* vùng chạm tối thiểu 44px trên điện thoại */
 		font-size: 0.625rem;
 	}
 }

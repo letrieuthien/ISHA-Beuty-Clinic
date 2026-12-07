@@ -21,7 +21,7 @@ $isha_home    = ! empty( $args['home'] );
 $isha_landing = isha_landing_only(); // Chế độ landing: chỉ in logo.
 $isha_book    = $isha_landing ? '' : esc_url( isha_booking_url() );
 ?>
-<header class="site-header<?php echo $isha_home ? ' site-header--home' : ''; ?>" id="masthead">
+<header class="site-header<?php echo $isha_home ? ' site-header--home' : ''; ?>" id="masthead" data-isha-motion="header">
 	<div class="site-header__inner">
 		<div class="site-branding"><?php isha_logo(); ?></div>
 

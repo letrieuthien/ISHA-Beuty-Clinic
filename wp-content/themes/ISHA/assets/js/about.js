@@ -26,29 +26,6 @@
 		return !! ( win.matchMedia && win.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
 	}
 
-	// Gọi fn một lần khi el vào khung nhìn (lõi chuyển động nếu có, không thì IntersectionObserver; không có cả hai thì gọi ngay).
-	function once( el, fn, motion ) {
-		var io;
-
-		if ( motion ) {
-			motion.inView( el, fn, { once: true, threshold: 0.18 } );
-			return;
-		}
-		if ( ! win.IntersectionObserver ) {
-			fn();
-			return;
-		}
-		io = new win.IntersectionObserver( function ( entries ) {
-			entries.forEach( function ( en ) {
-				if ( en.isIntersecting ) {
-					io.disconnect();
-					fn();
-				}
-			} );
-		}, { threshold: 0.18 } );
-		io.observe( el );
-	}
-
 	// Video nền hero: bản dọc cho điện thoại dọc, mờ dần vào khi phát; tab ẩn thì dừng. Giảm chuyển động hoặc tiết kiệm dữ liệu: giữ ảnh.
 	function heroVideo( root ) {
 		var video = root.querySelector( '.isha-about-hero__video' ), conn = win.navigator.connection, portrait, src;
@@ -87,24 +64,6 @@
 			} else {
 				play();
 			}
-		} );
-	}
-
-	// Section chưa vào khung nhìn lúc tải thì ẩn (.is-pre) rồi hiện dần một lần khi vào; section đã thấy sẵn giữ nguyên.
-	function reveal( root, motion ) {
-		var vh = win.innerHeight || doc.documentElement.clientHeight || 0;
-
-		if ( reduced() ) {
-			return;
-		}
-		all( root, '.isha-about-sec' ).forEach( function ( sec ) {
-			if ( sec.getBoundingClientRect().top < vh * 0.85 ) {
-				return;
-			}
-			sec.classList.add( 'is-pre' );
-			once( sec, function () {
-				sec.classList.remove( 'is-pre' );
-			}, motion );
 		} );
 	}
 
@@ -336,7 +295,6 @@
 			}
 		}
 		try {
-			reveal( root, motion );
 			if ( motion ) {
 				dolly( root, motion );
 			}

@@ -15,6 +15,7 @@
 	var str = cfg.strings || {};
 	var RAIL = 40;            // vạch đọc nằm ở 40% chiều cao khung nhìn (thanh tiến trình)
 	var MIN_ZOOM = 160;       // ảnh rộng dưới 160px (biểu tượng, emoji) không mở hộp xem lớn
+	var COMPACT = '(max-width: 900px), (max-height: 560px)'; // chế độ gọn, đúng mốc của CSS: thanh tiến trình chỉ có ở đây
 
 	// NodeList thành mảng.
 	function all( root, sel ) {
@@ -62,9 +63,14 @@
 	// 1 khi cuối bài chạm vạch đó). scroll passive + requestAnimationFrame.
 	function progress( root, body ) {
 		var bar = root.querySelector( '[data-isha-progress]' ), fill = bar && bar.firstElementChild, queued = false, last = -1;
+			var mq = win.matchMedia ? win.matchMedia( COMPACT ) : null;
 
 		if ( ! bar || ! fill || ! win.requestAnimationFrame ) {
 			return;
+		}
+
+		function active() {
+			return ! mq || mq.matches;
 		}
 
 		function place() {
@@ -83,24 +89,32 @@
 		}
 
 		function request() {
-			if ( ! queued ) {
+			if ( ! queued && active() ) {
 				queued = true;
 				win.requestAnimationFrame( tick );
 			}
 		}
 
-		bar.hidden = false;
-		place();
+		// Hiện hoặc ẩn theo chế độ gọn; khi đang ẩn thì không đo vị trí và không vẽ lại.
+		function sync() {
+			bar.hidden = ! active();
+			if ( active() ) {
+				place();
+				request();
+			}
+		}
+
+		sync();
 		win.addEventListener( 'scroll', request, { passive: true } );
-		win.addEventListener( 'resize', function () {
-			place();
-			request();
-		}, { passive: true } );
-		win.addEventListener( 'load', function () {
-			place();
-			request();
-		} );
-		request();
+		win.addEventListener( 'resize', sync, { passive: true } );
+		win.addEventListener( 'load', sync );
+		if ( mq ) {
+			if ( mq.addEventListener ) {
+				mq.addEventListener( 'change', sync );
+			} else if ( mq.addListener ) {
+				mq.addListener( sync );
+			}
+		}
 	}
 
 	/* ---------------------------------------------------------------------------------------------------- Mục lục */
@@ -129,8 +143,125 @@
 		} );
 	}
 
+	// Mục lục gọn (điện thoại): thẻ details mở và đóng bằng chiều cao rồi mờ nhẹ phần nội dung, không giật. Không có Web Animations hoặc đang
+	// giảm chuyển động thì giữ details gốc của trình duyệt (mở đóng tức thì). Nút trên thanh và mục trong danh sách đều đi qua một hàm.
+	function accordion( det ) {
+		var sum = det.querySelector( 'summary' ), panel = det.querySelector( '[data-isha-toc-m-panel]' ), anim = null, fade = null;
+		var MS = 420;
+
+		if ( ! sum || ! panel || ! det.animate || reduced() ) {
+			return null;
+		}
+
+		function ease() {
+			return win.getComputedStyle( html ).getPropertyValue( '--isha-ease-out' ).trim() || 'ease-out';
+		}
+
+		function stop() {
+			if ( anim ) {
+				anim.cancel();
+				anim = null;
+			}
+			if ( fade ) {
+				fade.cancel();
+				fade = null;
+			}
+		}
+
+		function settle( open ) {
+			anim = null;
+			det.open = open;
+			det.classList.remove( 'is-closing' );
+			det.style.height = '';
+			det.style.overflow = '';
+		}
+
+		function expand() {
+			var from = det.offsetHeight, to;
+
+			stop();
+			det.open = true;
+			det.style.height = '';
+			to = det.offsetHeight;
+			det.style.height = from + 'px';
+			det.style.overflow = 'hidden';
+			anim = det.animate( { height: [ from + 'px', to + 'px' ] }, { duration: MS, easing: ease() } );
+			fade = panel.animate( { opacity: [ 0, 1 ], transform: [ 'translateY(-8px)', 'translateY(0)' ] }, { duration: MS, easing: ease() } );
+			anim.onfinish = function () {
+				settle( true );
+			};
+		}
+
+		function collapse() {
+			var from = det.offsetHeight, cs = win.getComputedStyle( det ), to;
+
+			stop();
+			to = sum.offsetHeight + parseFloat( cs.borderTopWidth ) + parseFloat( cs.borderBottomWidth );
+			det.style.height = from + 'px';
+			det.style.overflow = 'hidden';
+			det.classList.add( 'is-closing' );
+			anim = det.animate( { height: [ from + 'px', to + 'px' ] }, { duration: MS, easing: ease() } );
+			fade = panel.animate( { opacity: [ 1, 0 ] }, { duration: MS * 0.6, easing: ease() } );
+			anim.onfinish = function () {
+				settle( false );
+			};
+		}
+
+		function isOpen() {
+			return det.open && ! det.classList.contains( 'is-closing' );
+		}
+
+		sum.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			if ( isOpen() ) {
+				collapse();
+			} else {
+				expand();
+			}
+		} );
+
+		return {
+			close: function () {
+				if ( isOpen() ) {
+					collapse();
+				}
+			}
+		};
+	}
+
+	// Hiện khi cuộn tới (tin tức, sự kiện): gắn data-isha-motion lên từng khối dưới đầu bài theo thẻ (tiêu đề: heading; ảnh: image; nút và
+	// liên kết: cta; còn lại: text). Hệ GSAP (assets/js/isha-reveal.js) lo việc diễn. Hero có chuyển động riêng khi tải trang nên không tham gia.
+	// Không có JS hoặc giảm chuyển động thì không gắn gì và nội dung hiện tĩnh. Tin tức và Sự kiện dùng chung hàm này, phân biệt bằng data-isha-kind.
+	function motionOf( el ) {
+		var tag = el.tagName;
+
+		if ( /^H[1-6]$/.test( tag ) ) {
+			return 'heading';
+		}
+		if ( /^(IMG|FIGURE|PICTURE|VIDEO)$/.test( tag ) ) {
+			return 'image';
+		}
+		if ( /^(A|BUTTON)$/.test( tag ) || el.classList.contains( 'btn' ) || el.classList.contains( 'isha-btn' ) ) {
+			return 'cta';
+		}
+		return 'text';
+	}
+
+	function reveal( root ) {
+		var kind = root.getAttribute( 'data-isha-kind' );
+
+		if ( reduced() || ( 'article' !== kind && 'event' !== kind ) ) {
+			return;
+		}
+		all( root, '.isha-art__content > *, .isha-art__credit, .isha-art__bridge, .isha-art__toc, .isha-art__toc-m, .isha-art__card, .isha-art__related-intro, .isha-art__related-side, .isha-art__related--news .isha-art__card-item' ).forEach( function ( el ) {
+			if ( ! el.hasAttribute( 'data-isha-motion' ) ) {
+				el.setAttribute( 'data-isha-motion', motionOf( el ) );
+			}
+		} );
+	}
+
 	function toc( root, body ) {
-		var heads = collectHeadings( body ), lists, wrap, mobile, used = {}, links = [], items, active = -1, io;
+		var heads = collectHeadings( body ), lists, wrap, mobile, used = {}, links = [], items, active = -1, io, acc = null;
 
 		wrap = root.querySelector( '[data-isha-toc]' );
 		mobile = root.querySelector( '[data-isha-toc-m]' );
@@ -169,6 +300,7 @@
 		}
 		if ( mobile ) {
 			mobile.hidden = false;
+			acc = accordion( mobile );
 		}
 
 		items = all( root, '[data-isha-toc-link]' );
@@ -181,7 +313,11 @@
 				}
 				e.preventDefault();
 				if ( det ) {
-					det.open = false;
+					if ( acc ) {
+						acc.close();
+					} else {
+						det.open = false;
+					}
 				}
 				h.scrollIntoView( { behavior: reduced() ? 'auto' : 'smooth', block: 'start' } );
 				if ( win.history && win.history.replaceState ) {
@@ -491,6 +627,11 @@
 			copyButton( root );
 		} catch ( err4 ) {
 			report( 'copy', err4 );
+		}
+		try {
+			reveal( root );
+		} catch ( err5 ) {
+			report( 'reveal', err5 );
 		}
 	}
 

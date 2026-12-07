@@ -39,7 +39,8 @@ $isha_step    = 0; // Thứ tự xuất hiện: độ trễ hoạt ảnh của t
 	<div class="container">
 
 		<header class="section__header isha-bento-page__head">
-			<h1 class="section__title"><?php the_title(); ?></h1>
+			<h1 class="section__title" data-isha-motion="heading"><?php the_title(); ?></h1>
+			<span class="isha-bento-page__rule" aria-hidden="true" data-isha-motion="line" data-isha-origin="center"></span>
 			<?php if ( '' !== trim( get_the_content() ) ) : ?>
 				<div class="entry-content container--narrow isha-bento-page__lead"><?php the_content(); ?></div>
 			<?php endif; ?>
@@ -100,7 +101,7 @@ $isha_step    = 0; // Thứ tự xuất hiện: độ trễ hoạt ảnh của t
 
 				<?php /* 3. Cùng tác giả: tối đa 3 ô, không trùng bài với nhóm chuyên mục ở trên. */ ?>
 				<?php if ( $isha_count_a > 0 ) : ?>
-					<h2 class="isha-bento__label isha-bento__label--author" style="--i:<?php echo (int) $isha_step; ?>"<?php echo $isha_step >= 3 ? ' data-reveal="scroll"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- chuỗi cố định. ?>>
+					<h2 class="isha-bento__label isha-bento__label--author" style="--i:<?php echo (int) $isha_step; ?>"<?php echo $isha_step >= 3 ? ' data-isha-motion="eyebrow"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- chuỗi cố định. ?>>
 						<span class="isha-bento__label-text"><?php esc_html_e( 'Cùng tác giả', 'isha' ); ?></span>
 						<?php if ( '' !== $isha_view['author_label'] ) : ?>
 							<span class="isha-bento__label-name"><?php echo esc_html( $isha_view['author_label'] ); ?></span>

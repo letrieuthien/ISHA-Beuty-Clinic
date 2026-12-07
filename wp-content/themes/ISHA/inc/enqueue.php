@@ -122,6 +122,7 @@ function isha_preload_fonts() {
 	$fonts = array(
 		'/assets/fonts/GaramondPremrPro/GaramondPremrPro-Disp.woff2' => 'font/woff2',
 		'/assets/fonts/Montserrat/Montserrat-SemiBold.woff2'        => 'font/woff2',
+			'/assets/fonts/Montserrat/Montserrat-Regular.woff2'         => 'font/woff2',   // chữ đoạn văn (body): thiếu preload thì đoạn văn đổi font sau khi hiện, gây CLS khi giảm chuyển động
 	);
 	foreach ( $fonts as $path => $type ) {
 		printf(

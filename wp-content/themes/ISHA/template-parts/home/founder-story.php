@@ -136,16 +136,16 @@ isha_home_section_open( 'founder-story' );
 ?>
 	<div class="isha-founder">
 		<div class="isha-founder__body">
-			<h2 id="<?php echo esc_attr( isha_home_title_id( 'founder-story' ) ); ?>" class="isha-sec__title isha-founder__title"><?php echo esc_html( $isha_title ); ?></h2>
+			<h2 id="<?php echo esc_attr( isha_home_title_id( 'founder-story' ) ); ?>" class="isha-sec__title isha-founder__title" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 
 			<?php if ( '' !== $isha_quote ) : ?>
 				<blockquote class="isha-founder__quote">
-					<p class="isha-accent isha-founder__quote-text"><span aria-hidden="true">&ldquo;</span><?php echo esc_html( $isha_quote ); ?><span aria-hidden="true">&rdquo;</span></p>
+					<p class="isha-accent isha-founder__quote-text" data-isha-motion="heading"><span aria-hidden="true">&ldquo;</span><?php echo esc_html( $isha_quote ); ?><span aria-hidden="true">&rdquo;</span></p>
 				</blockquote>
 			<?php endif; ?>
 
 			<?php if ( '' !== trim( $isha_story ) ) : ?>
-				<div class="isha-founder__story" id="isha-founder-text">
+				<div class="isha-founder__story" id="isha-founder-text" data-isha-motion="text">
 					<?php isha_home_p( $isha_story, 'isha-text' ); ?>
 				</div>
 				<?php // Nút hiện ra khi JS thấy nội dung dài hơn vùng thu gọn (readmore.js); không JS thì cả bài hiển thị đầy đủ. ?>
@@ -243,7 +243,7 @@ isha_home_section_open( 'founder-story' );
 			: '<button type="button" class="isha-btn isha-btn--primary isha-founder__cta isha-sheen" data-isha-booking="">';
 		$isha_cta_close = '' !== esc_url( $isha_booking_url ) ? '</a>' : '</button>';
 		?>
-		<div class="isha-founder__action">
+		<div class="isha-founder__action" data-isha-motion="cta">
 			<?php echo $isha_cta_open; // phpcs:ignore WordPress.Security.EscapeOutput -- dựng ở trên, URL đã qua esc_url. ?>
 				<?php esc_html_e( 'Đặt lịch tư vấn riêng cùng Bác sĩ', 'isha' ); ?>
 			<?php echo $isha_cta_close; // phpcs:ignore WordPress.Security.EscapeOutput -- thẻ đóng cố định. ?>

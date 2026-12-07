@@ -27,16 +27,16 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 </main><!-- #content -->
 
 <footer class="site-footer" id="colophon">
-	<span class="site-footer__mark" aria-hidden="true">ISHA</span>
+	<span class="site-footer__ridge" aria-hidden="true"></span>
 
 	<div class="container site-footer__inner">
 		<?php if ( isha_footer_invite_visible() ) : ?>
 		<section class="site-footer__invite" aria-labelledby="isha-footer-invite">
 			<div class="site-footer__invite-text">
-				<p class="site-footer__eyebrow" lang="en">Private consultation</p>
-				<h2 class="site-footer__invite-title" id="isha-footer-invite"><?php echo esc_html( isha_mod( 'footer_invite' ) ); ?></h2>
+				<p class="site-footer__eyebrow" lang="en" data-isha-motion="eyebrow">Private consultation</p>
+				<h2 class="site-footer__invite-title" id="isha-footer-invite" data-isha-motion="heading"><?php echo esc_html( isha_mod( 'footer_invite' ) ); ?></h2>
 			</div>
-			<a class="site-footer__cta isha-sheen" href="<?php echo esc_url( isha_booking_url() ); ?>" data-isha-booking="">
+			<a class="site-footer__cta isha-sheen" data-isha-motion="cta" href="<?php echo esc_url( isha_booking_url() ); ?>" data-isha-booking="">
 				<span><?php esc_html_e( 'Đặt lịch tư vấn riêng', 'isha' ); ?></span>
 				<span class="site-footer__cta-arrow" aria-hidden="true">➜</span>
 			</a>
@@ -44,7 +44,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 		<?php endif; ?>
 
 		<div class="site-footer__grid<?php echo $isha_landing ? ' site-footer__grid--single' : ''; ?>">
-			<div class="site-footer__col site-footer__col--brand">
+			<div class="site-footer__col site-footer__col--brand" data-isha-motion="card">
 				<div class="site-footer__logo"><?php isha_logo(); ?></div>
 				<?php if ( $isha_about ) : ?>
 					<p class="site-footer__about"><?php echo esc_html( $isha_about ); ?></p>
@@ -53,7 +53,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 			</div>
 
 			<?php if ( ! $isha_landing ) : ?>
-			<div class="site-footer__col site-footer__col--contact">
+			<div class="site-footer__col site-footer__col--contact" data-isha-motion="card">
 				<h2 class="site-footer__title"><?php esc_html_e( 'Liên hệ', 'isha' ); ?></h2>
 				<ul class="site-footer__list">
 					<?php if ( $isha_phone ) : ?>
@@ -83,7 +83,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 				</ul>
 			</div>
 
-			<div class="site-footer__col site-footer__col--hours">
+			<div class="site-footer__col site-footer__col--hours" data-isha-motion="card">
 				<h2 class="site-footer__title"><?php esc_html_e( 'Giờ làm việc', 'isha' ); ?></h2>
 				<?php if ( $isha_hours ) : ?>
 				<ul class="site-footer__hours">
@@ -101,7 +101,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 				<?php endif; ?>
 			</div>
 
-			<div class="site-footer__col site-footer__col--explore">
+			<div class="site-footer__col site-footer__col--explore" data-isha-motion="card">
 				<h2 class="site-footer__title"><?php esc_html_e( 'Khám phá', 'isha' ); ?></h2>
 				<nav class="footer-nav" aria-label="<?php esc_attr_e( 'Khám phá', 'isha' ); ?>">
 					<?php
@@ -135,7 +135,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 
 	<div class="site-footer__bottom<?php echo $isha_landing ? ' site-footer__bottom--single' : ''; ?>">
 		<div class="container site-footer__bottom-inner">
-			<p class="site-footer__copy">
+			<p class="site-footer__copy" data-isha-motion="text">
 				<?php
 				if ( $isha_credit ) {
 					echo esc_html( $isha_credit );
@@ -149,7 +149,7 @@ $isha_legal   = $isha_landing ? array() : isha_footer_legal_links();
 				?>
 			</p>
 			<?php if ( $isha_legal ) : ?>
-			<div class="site-footer__legal">
+			<div class="site-footer__legal" data-isha-motion="text">
 				<nav aria-label="<?php esc_attr_e( 'Chính sách', 'isha' ); ?>">
 					<ul class="site-footer__legal-list">
 						<?php foreach ( $isha_legal as $isha_link ) : ?>

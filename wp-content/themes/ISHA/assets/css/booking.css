@@ -149,6 +149,8 @@
 	color: var(--lux-ink);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
+	padding-block: 13px;   /* vùng chạm ≥ 44px; margin âm bù lại, dòng chữ không đổi */
+	margin-block: -13px;
 }
 
 .isha-form-lux__consent .isha-form-lux__err {

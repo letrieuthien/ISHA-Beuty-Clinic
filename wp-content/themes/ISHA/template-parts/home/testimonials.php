@@ -67,14 +67,14 @@ isha_home_section_open( 'testimonials' );
 	<div class="isha-wrap">
 		<header class="isha-sec__head isha-testimonials__head">
 			<?php if ( '' !== $isha_eyebrow ) : ?>
-				<p class="isha-label isha-testimonials__eyebrow"><?php echo esc_html( $isha_eyebrow ); ?></p>
+				<p class="isha-label isha-testimonials__eyebrow" data-isha-motion="eyebrow"><?php echo esc_html( $isha_eyebrow ); ?></p>
 			<?php endif; ?>
-			<h2 class="isha-sec__title" id="<?php echo esc_attr( isha_home_title_id( 'testimonials' ) ); ?>"><?php echo esc_html( $isha_title ); ?></h2>
-			<p class="isha-testimonials__note"><?php esc_html_e( 'Kết quả mỗi người một khác', 'isha' ); ?></p>
+			<h2 class="isha-sec__title" id="<?php echo esc_attr( isha_home_title_id( 'testimonials' ) ); ?>" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
+			<p class="isha-testimonials__note" data-isha-motion="text"><?php esc_html_e( 'Kết quả mỗi người một khác', 'isha' ); ?></p>
 		</header>
 	</div>
 
-	<div class="isha-testimonials__stage" data-isha-tm role="group" tabindex="0" aria-label="<?php echo esc_attr__( 'Lời kể khách hàng', 'isha' ); ?>">
+	<div class="isha-testimonials__stage" data-isha-tm data-isha-motion="block" role="group" tabindex="0" aria-label="<?php echo esc_attr__( 'Lời kể khách hàng', 'isha' ); ?>">
 		<?php foreach ( $isha_rows as $isha_k => $isha_row ) : ?>
 			<div class="isha-testimonials__row<?php echo 1 === $isha_k ? ' isha-testimonials__row--rev' : ''; ?>" data-isha-tm-row>
 				<div class="isha-testimonials__track">

@@ -27,7 +27,7 @@ $isha_hero['scrub'] = true;
 		?>
 		<section class="isha-sec isha-about-sec isha-about-sec--text" data-tone="day" aria-label="<?php esc_attr_e( 'Không gian ISHA', 'isha' ); ?>">
 			<div class="isha-wrap isha-about-sec__grid">
-				<p class="isha-lead isha-space-page__empty"><?php esc_html_e( 'Hình ảnh không gian đang được cập nhật. Mời bạn ghé thăm ISHA để tự mình cảm nhận.', 'isha' ); ?></p>
+				<p class="isha-lead isha-space-page__empty" data-isha-motion="text"><?php esc_html_e( 'Hình ảnh không gian đang được cập nhật. Mời bạn ghé thăm ISHA để tự mình cảm nhận.', 'isha' ); ?></p>
 			</div>
 		</section>
 		<?php

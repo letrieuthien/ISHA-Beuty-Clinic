@@ -199,7 +199,7 @@ function isha_space_list_data( $page_id ) {
  *   danh sách.
  * - intro: section giới thiệu (ảnh đại diện 4:5, mô tả ngắn in nghiêng, nội dung bài).
  * - gallery: ảnh của bài trừ ảnh đã dùng ở intro (id, caption, alt, shape, portrait).
- * - others: tối đa 3 không gian kế tiếp theo thứ tự hiển thị (vòng về đầu danh sách).
+ * - other: không gian kế tiếp theo thứ tự hiển thị (vòng về đầu danh sách), null khi chỉ có một bài.
  *
  * @param WP_Post $post Bài.
  * @return array
@@ -239,19 +239,17 @@ function isha_space_single_data( $post ) {
 		);
 	}
 
-	// Không gian khác: các bài sau bài này theo thứ tự hiển thị, hết danh sách thì vòng về đầu.
+	// Không gian khác: đúng một bài, là bài kế tiếp theo thứ tự hiển thị (hết danh sách thì vòng về đầu). Khách chỉ có hai khu vực nên
+	// mục này chỉ có một thành phần.
 	$all   = isha_space_posts();
 	$ids   = wp_list_pluck( $all, 'ID' );
 	$at    = array_search( $post->ID, $ids, true );
 	$order = false === $at ? $all : array_merge( array_slice( $all, (int) $at + 1 ), array_slice( $all, 0, (int) $at ) );
 
-	$others = array();
-	foreach ( $order as $other ) {
-		if ( (int) $other->ID === (int) $post->ID ) {
-			continue;
-		}
-		$others[] = isha_space_item( $other );
-		if ( count( $others ) >= 3 ) {
+	$other = null;
+	foreach ( $order as $candidate ) {
+		if ( (int) $candidate->ID !== (int) $post->ID ) {
+			$other = isha_space_item( $candidate );
 			break;
 		}
 	}
@@ -276,8 +274,7 @@ function isha_space_single_data( $post ) {
 			'image'    => $cover,
 		),
 		'gallery'  => $gallery,
-		'others'   => $others,
-		'list_url' => $list_url,
+		'other'    => $other,
 	);
 }
 

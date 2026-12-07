@@ -1815,7 +1815,43 @@
 				api.change = function ( fn ) {
 					cbs.push( fn );
 				};
+				api.over = over;   // chế độ chồng lên hero đang bật (cho khối chữ đầu section: xem cue "space" bên dưới)
 				return api;
+			}() );
+
+			// Chữ đầu section (tiêu đề, dòng kẻ, lời dẫn, nút; data-isha-cue="space" trong template) phát cue "space" cho isha-reveal.js:
+			// chồng lên hero thì khi rèm bắt đầu mở (--curtain rời 0: đọc trạng thái thật của rèm, vì sự kiện mở của veil không luôn phát, xem set());
+			// chế độ thường thì khi khối vào khung nhìn.
+			( function () {
+				// Mốc quan sát là tiêu đề (h2), không phải .isha-space__head: ở chế độ gọn đầu có display: contents, không có hình để quan sát.
+				var title = stage.querySelector( '.isha-space__title' ), watch = null;
+
+				function cue() {
+					try {
+						doc.dispatchEvent( new win.CustomEvent( 'isha:reveal-cue', { detail: { name: 'space' } } ) );
+					} catch ( err ) {}
+				}
+				if ( win.MutationObserver ) {
+					watch = new win.MutationObserver( function () {
+						if ( parseFloat( stage.style.getPropertyValue( '--curtain' ) ) > 0 ) {
+							watch.disconnect();
+							cue();
+						}
+					} );
+					watch.observe( stage, { attributes: true, attributeFilter: [ 'style' ] } );
+				}
+				veil.change( function ( open ) {   // dự phòng khi trình duyệt không có MutationObserver
+					if ( open && ! watch ) {
+						cue();
+					}
+				} );
+				if ( title ) {
+					motion.inView( title, function () {
+						if ( ! veil.over() ) {
+							cue();
+						}
+					}, { once: true, threshold: 0.2 } );
+				}
 			}() );
 
 			if ( ! enhanced() || n < 2 ) {
@@ -1943,22 +1979,7 @@
 	// Sự kiện: không còn băng chuyền (từ 19/11/2026 là danh sách tạp chí); hành vi nằm ở script module assets/js/events-list/main.js.
 /* <<< events */
 /* >>> articles */
-	// Tin tức (20/11/2026): tiêu đề, bài nổi bật rồi hàng 3 bài phụ hiện dần (opacity, dịch 24px, so le 120ms ở CSS) khi section vào khung
-	// nhìn. .is-pre chỉ đặt khi chuyển động bật và không giảm chuyển động, nên không JS hoặc lõi lỗi thì nội dung hiện sẵn.
-	register( 'articles', function ( root, ctx ) {
-		if ( ! enhanced() || reduced() || ! root.querySelector( '[data-isha-reveal]' ) ) {
-			return;
-		}
-		root.classList.add( 'is-pre' );
-		ctx.motion.inView( root, function () {
-			root.classList.remove( 'is-pre' );
-		}, { once: true, threshold: 0.1 } );
-		onMode( 'reduced', function ( on ) {
-			if ( on ) {
-				root.classList.remove( 'is-pre' );
-			}
-		} );
-	} );
+	// Tin tức: không còn cảnh riêng. Tiêu đề, bài nổi bật và hàng bài phụ hiện khi cuộn nhờ hệ GSAP (isha-reveal.js, data-isha-motion ở articles.php).
 /* <<< articles */
 /* >>> testimonials */
 	// Lời kể (docs/home-architecture.md mục 24). Máy tính: mỗi dãy nhân bản danh sách của nó (aria-hidden, data-marquee-clone; không inert vì
@@ -2333,37 +2354,7 @@
 	}() );
 /* <<< partners */
 
-	/* >>> reveal */
-	( function () {
-		function initRevealAnimations() {
-			if ( ! win.IntersectionObserver ) {
-				return;
-			}
-
-			var elements = doc.querySelectorAll( '[data-reveal]' );
-			if ( ! elements.length ) {
-				return;
-			}
-
-			var observer = new win.IntersectionObserver( function ( entries ) {
-				entries.forEach( function ( entry ) {
-					if ( entry.isIntersecting ) {
-						entry.target.classList.add( 'reveal-animate' );
-						observer.unobserve( entry.target );
-					}
-				} );
-			}, {
-				threshold: 0.35
-			} );
-
-			elements.forEach( function ( el ) {
-				observer.observe( el );
-			} );
-		}
-
-		ready( initRevealAnimations );
-	}() );
-	/* <<< reveal */
+	/* Hiện khi cuộn: assets/js/isha-reveal.js (GSAP, data-isha-motion). Khối reveal cũ ([data-reveal] -> .reveal-animate) đã gỡ. */
 
 	ready( function () {
 		if ( scenesOn ) {

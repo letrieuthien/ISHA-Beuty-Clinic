@@ -20,11 +20,6 @@
 		}
 	}
 
-	// Giảm chuyển động đang bật?
-	function reduced() {
-		return !! ( win.matchMedia && win.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
-	}
-
 	// Khung ảnh mở đầu tiến chậm (1 tới 1,12) theo cuộn; giảm chuyển động thì giữ nguyên.
 	function dolly( root, motion ) {
 		var open = root.querySelector( '.isha-svc__open' ), img = open && open.querySelector( '.isha-svc__img' ), p0 = -1;
@@ -50,22 +45,6 @@
 				open.classList.remove( 'is-live' );
 			}
 		} );
-	}
-
-	// Các bước hiện lần lượt (so le theo --i) khi danh sách vào khung nhìn.
-	function steps( root, motion ) {
-		var list = root.querySelector( '.isha-svc__steps' );
-
-		if ( ! list || reduced() ) {
-			return;
-		}
-		all( list, '.isha-svc__step' ).forEach( function ( li, k ) {
-			li.style.setProperty( '--i', String( Math.min( k, 5 ) ) );
-		} );
-		list.classList.add( 'is-pre' );
-		motion.inView( list, function () {
-			list.classList.remove( 'is-pre' );
-		}, { once: true, threshold: 0.15 } );
 	}
 
 	// Xem lớn ảnh trong dialog: Esc đóng, mũi tên đổi ảnh, trả focus về ảnh đã mở.
@@ -198,6 +177,10 @@
 		function setOpen( ch, on ) {
 			ch.classList.toggle( 'is-open', on );
 			ch._btn.setAttribute( 'aria-expanded', on ? 'true' : 'false' );
+			// Panel đổi chiều cao trong 320 ms (grid-template-rows): đo lại vị trí trigger của hệ hiện khi cuộn sau khi đổi xong, để các khối bên dưới không lệch.
+			if ( win.ISHA && win.ISHA.reveal ) {
+				win.setTimeout( win.ISHA.reveal.refresh, 340 );
+			}
 		}
 
 		// Sắp lại h2 theo chế độ: gọn = nút bọc số, chữ, dấu +; desktop = số và chữ trực tiếp trong h2, mở hết.
@@ -260,7 +243,6 @@
 		if ( motion ) {
 			try {
 				dolly( root, motion );
-				steps( root, motion );
 			} catch ( err2 ) {
 				report( 'motion', err2 );
 			}

@@ -145,10 +145,10 @@ isha_home_section_open( 'partners' );
 ?>
 	<div class="isha-wrap isha-partners__stage">
 		<header class="isha-sec__head isha-partners__head">
-			<h2 class="isha-sec__title" id="<?php echo esc_attr( isha_home_title_id( 'partners' ) ); ?>"><?php echo esc_html( $isha_title ); ?></h2>
+			<h2 class="isha-sec__title" id="<?php echo esc_attr( isha_home_title_id( 'partners' ) ); ?>" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 		</header>
 
-		<div class="isha-partners__orbit"<?php echo '' !== $isha_cap ? ' style="--pt-cap: ' . esc_attr( $isha_cap ) . '%;"' : ''; ?>>
+		<div class="isha-partners__orbit" data-isha-motion="orbit"<?php echo '' !== $isha_cap ? ' style="--pt-cap: ' . esc_attr( $isha_cap ) . '%;"' : ''; ?>>
 			<span class="isha-partners__vector" aria-hidden="true"></span>
 			<ul class="isha-partners__grid" role="list">
 				<?php foreach ( $isha_cells as $isha_cell ) : ?>

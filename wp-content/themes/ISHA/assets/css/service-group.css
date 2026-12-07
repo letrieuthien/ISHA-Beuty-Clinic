@@ -347,8 +347,8 @@
    touch-action: pan-y để vuốt dọc vẫn cuộn trang, vuốt ngang thì kéo lằn chia (service-group.js). Không JS: chia đôi tĩnh, nút kéo ẩn. Viền khung: xem khối "Khung mạ vàng" ngay dưới. */
 /* Khung mạ vàng kiểu Luxury Cinematic (dùng chung cho khung ở "Giới thiệu dịch vụ" và "Hiệu quả liệu trình").
    - Viền dày 5px (điện thoại 4px), trong suốt; nền ba lớp: lớp trong cùng (padding-box) là --tone-ph cho vùng ảnh; hai lớp border-box chỉ
-     lộ ra ở phần viền: dưới là kim loại vàng Antique Gold (linear-gradient các dải sáng tối xen kẽ #BF953F → #FCF6BA → #B38728 → #FBF5B7
-     → #AA771C, giả lập độ bóng), trên là tia sáng (conic-gradient trong suốt, một vệt sáng chính và một vệt phụ mờ ở phía đối diện).
+     lộ ra ở phần viền: dưới là kim loại vàng Antique Gold (linear-gradient các dải sáng tối xen kẽ kim loại (--isha-metal → --isha-metal-light → --isha-metal-warm → --isha-metal-light)
+     → --isha-metal-deep, giả lập độ bóng), trên là tia sáng (conic-gradient trong suốt, một vệt sáng chính và một vệt phụ mờ ở phía đối diện).
    - Shimmering Edge: góc bắt đầu của tia sáng (--sg-sweep, khai báo bằng @property để nội suy) quay một vòng trong 4 giây, nên vệt sáng lướt
      dọc mép viền. Không dùng pseudo-element xoay: khung có overflow: hidden (cắt ảnh theo góc bo) nên con của nó không vẽ được lên viền;
      vẽ thẳng trên nền border-box thì không cần mask và nhẹ hơn. Chỉ chạy khi khung trong khung nhìn (.is-inview); giảm chuyển động hoặc trình
@@ -391,7 +391,7 @@
 			rgba(255, 252, 235, 0) 350deg,
 			rgba(255, 252, 235, 0) 360deg
 		) border-box,
-		linear-gradient(135deg, #bf953f 0%, #fcf6ba 22%, #b38728 45%, #fbf5b7 70%, #aa771c 100%) border-box;
+		linear-gradient(135deg, var(--isha-metal) 0%, var(--isha-metal-light) 22%, var(--isha-metal-warm) 45%, var(--isha-metal-light) 70%, var(--isha-metal-deep) 100%) border-box;
 	scroll-margin-top: calc(var(--header-h) + var(--wp-admin--admin-bar--height, 0px) + var(--sg-gap-y, 24px));
 	touch-action: pan-y;
 	-webkit-user-select: none;
@@ -472,7 +472,7 @@
 	position: absolute;
 	top: clamp(12px, 1.6vw, 20px);
 	padding: 3px 14px 4px;
-	border: 1px solid rgba(252, 246, 186, 0.38);
+	border: 1px solid color-mix(in srgb, var(--isha-metal-light) 38%, transparent);
 	border-radius: 999px;
 	background-color: rgba(28, 27, 25, 0.24);
 	-webkit-backdrop-filter: blur(8px) saturate(140%);
@@ -511,13 +511,13 @@
 	z-index: 1;
 	width: 1px;
 	margin-left: -0.5px;
-	background: linear-gradient(180deg, transparent 0%, #fcf6ba 22%, #bf953f 50%, #fcf6ba 78%, transparent 100%);
-	box-shadow: 0 0 10px rgba(252, 246, 186, 0.45), 0 0 2px rgba(191, 149, 63, 0.6);
+	background: linear-gradient(180deg, transparent 0%, var(--isha-metal-light) 22%, var(--isha-metal) 50%, var(--isha-metal-light) 78%, transparent 100%);
+	box-shadow: 0 0 10px color-mix(in srgb, var(--isha-metal-light) 45%, transparent), 0 0 2px color-mix(in srgb, var(--isha-metal) 60%, transparent);
 	pointer-events: none;
 }
 
 /* Sunburst Handle: tròn 44px trên mặt kính mờ (nền trắng 12% + backdrop-filter blur(8px)), viền vàng nhạt 1px, họa tiết tia nắng Light Gloom
-   (SVG trong compare.php, gradient #FCF6BA → #BF953F). Nhịp thở ánh kim (::before): vòng viền vàng mảnh lan tỏa rồi tan biến, 3,2 giây một lần,
+   (SVG trong compare.php, gradient champagne #EADCBC → kim loại #B59466). Nhịp thở ánh kim (::before): vòng viền vàng mảnh lan tỏa rồi tan biến, 3,2 giây một lần,
    chỉ khi nghỉ (không rê chuột trên khung, không kéo) và khung trong khung nhìn. Magnetic: service-group.js ghi --mx/--my để nút hút nhẹ
    về con trỏ trước khi nhấn giữ. touch-action: none để kéo nút bằng tay không cuộn trang (cả khung cũng kéo được). */
 .isha-home .isha-sg-ba__handle {
@@ -534,7 +534,7 @@
 	width: 44px;
 	height: 44px;
 	margin: -22px 0 0 -22px;
-	border: 1px solid rgba(252, 246, 186, 0.55);
+	border: 1px solid color-mix(in srgb, var(--isha-metal-light) 55%, transparent);
 	border-radius: 50%;
 	/* Kính mờ hơi khói (Shadow 30% trên lớp trắng mỏng) để tia nắng vàng vẫn nổi trên vùng da sáng. */
 	background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), rgba(28, 27, 25, 0.3);
@@ -552,7 +552,7 @@
 	display: block;
 	width: 30px;
 	height: 30px;
-	filter: drop-shadow(0 0 3px rgba(252, 246, 186, 0.45));
+	filter: drop-shadow(0 0 3px color-mix(in srgb, var(--isha-metal-light) 45%, transparent));
 	transition: transform 900ms var(--isha-ease-out);
 }
 
@@ -564,7 +564,7 @@
 	content: "";
 	position: absolute;
 	inset: -1px;
-	border: 1px solid rgba(252, 246, 186, 0.7);
+	border: 1px solid rgba(252, 246, 186, 0.7); border: 1px solid color-mix(in srgb, var(--isha-glint) 70%, transparent);
 	border-radius: 50%;
 	opacity: 0;
 	pointer-events: none;
@@ -601,8 +601,8 @@
 
 @media (hover: hover) and (pointer: fine) {
 	.isha-home .isha-sg-ba.is-live:hover .isha-sg-ba__handle {
-		border-color: rgba(252, 246, 186, 0.85);
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 22px rgba(252, 246, 186, 0.3), 0 6px 22px rgba(28, 27, 25, 0.3);
+		border-color: color-mix(in srgb, var(--isha-metal-light) 85%, transparent);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 22px color-mix(in srgb, var(--isha-metal-light) 30%, transparent), 0 6px 22px rgba(28, 27, 25, 0.3);
 	}
 
 	.isha-home .isha-sg-ba.is-live:hover .isha-sg-ba__handle::before {
@@ -629,7 +629,7 @@
 
 @media (hover: hover) and (pointer: fine) {
 	.isha-home .isha-sg-ba.is-pointer-focus.is-live:hover .isha-sg-ba__handle:focus {
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 22px rgba(252, 246, 186, 0.3), 0 6px 22px rgba(28, 27, 25, 0.3);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 22px color-mix(in srgb, var(--isha-metal-light) 30%, transparent), 0 6px 22px rgba(28, 27, 25, 0.3);
 	}
 }
 
@@ -651,7 +651,7 @@
 	height: 1px;
 	margin: 0 10px;
 	vertical-align: middle;
-	background: linear-gradient(90deg, #bf953f, #fcf6ba 50%, #bf953f);
+	background: linear-gradient(90deg, var(--isha-metal), var(--isha-metal-light) 50%, var(--isha-metal));
 	transform-origin: 50% 50%;
 }
 

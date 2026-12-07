@@ -72,7 +72,7 @@ $isha_card_title  = isset( $isha_card_titles[ $isha_state ] ) ? $isha_card_title
 // Tên rất dài (trên 70 ký tự): hạ cỡ chữ để tiêu đề không chiếm quá nhiều dòng.
 $isha_title_class = mb_strlen( (string) $isha_d['title'] ) > 70 ? ' isha-art__title--long' : '';
 ?>
-<div class="isha-home isha-art isha-art--event<?php echo $isha_builder ? ' isha-art--builder' : ''; ?>" data-isha-art>
+<div class="isha-home isha-art isha-art--event<?php echo $isha_builder ? ' isha-art--builder' : ''; ?>" data-isha-art data-isha-kind="event">
 	<article id="post-<?php echo esc_attr( (string) $isha_id ); ?>" class="isha-art__article">
 
 		<section id="hero" class="isha-sec isha-art__open" data-tone="night" aria-labelledby="isha-art-title">

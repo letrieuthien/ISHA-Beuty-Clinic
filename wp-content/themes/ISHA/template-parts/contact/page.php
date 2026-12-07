@@ -38,7 +38,7 @@ if ( 'booking' === $isha_mode ) {
 }
 ?>
 <div class="isha-home isha-contact isha-contact--<?php echo esc_attr( $isha_mode ); ?>">
-	<section class="isha-sec isha-contact__open" data-tone="day" aria-labelledby="isha-contact-title">
+	<section class="isha-sec isha-contact__open<?php echo 'contact' === $isha_mode ? ' isha-deco' : ''; ?>" data-tone="day" aria-labelledby="isha-contact-title">
 		<div class="isha-wrap isha-contact__grid">
 			<div class="isha-contact__info">
 				<p class="isha-label isha-contact__eyebrow"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
@@ -145,8 +145,8 @@ if ( 'booking' === $isha_mode ) {
 	<?php if ( '' !== $isha_info['map_url'] ) : ?>
 		<section class="isha-sec isha-contact__map" data-tone="day-warm" aria-labelledby="isha-contact-map-title">
 			<div class="isha-wrap">
-				<h2 id="isha-contact-map-title" class="isha-sec__title isha-contact__map-title"><?php esc_html_e( 'Đường đến ISHA', 'isha' ); ?></h2>
-				<figure class="isha-contact__map-figure">
+				<h2 id="isha-contact-map-title" class="isha-sec__title isha-contact__map-title" data-isha-motion="heading"><?php esc_html_e( 'Đường đến ISHA', 'isha' ); ?></h2>
+				<figure class="isha-contact__map-figure" data-isha-motion="image" data-isha-inner="none">
 					<div class="isha-contact__map-frame">
 						<iframe src="<?php echo esc_url( $isha_info['map_url'] ); ?>" title="<?php esc_attr_e( 'Bản đồ vị trí ISHA Beauty Clinic', 'isha' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 					</div>

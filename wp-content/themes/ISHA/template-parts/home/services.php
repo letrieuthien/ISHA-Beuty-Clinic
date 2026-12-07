@@ -93,13 +93,13 @@ isha_home_section_open( 'services' );
 
 	<div class="isha-wheel__inner">
 		<header class="isha-wheel__head">
-			<h2 id="<?php echo esc_attr( isha_home_title_id( 'services' ) ); ?>" class="isha-sec__title isha-wheel__eyebrow"><?php echo esc_html( $isha_title ); ?></h2>
+			<h2 id="<?php echo esc_attr( isha_home_title_id( 'services' ) ); ?>" class="isha-sec__title isha-wheel__eyebrow" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 			<?php if ( '' !== $isha_lead ) : ?>
-				<p class="isha-wheel__lead"><?php echo esc_html( $isha_lead ); ?></p>
+				<p class="isha-wheel__lead" data-isha-motion="text"><?php echo esc_html( $isha_lead ); ?></p>
 			<?php endif; ?>
 			<?php if ( $isha_n_groups > 1 ) : ?>
 				<nav class="isha-wheel__tabs" aria-label="<?php esc_attr_e( 'Nhóm dịch vụ tiêu biểu', 'isha' ); ?>">
-					<ul role="list">
+					<ul role="list" data-isha-motion="list">
 						<?php foreach ( $isha_groups as $isha_k => $isha_group ) : ?>
 							<li>
 								<a class="isha-wheel__tab" href="<?php echo esc_url( '' !== $isha_group['url'] ? $isha_group['url'] : '#' . isha_home_title_id( 'services' ) ); ?>" data-k="<?php echo esc_attr( (string) $isha_k ); ?>"<?php echo 0 === $isha_k ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $isha_group['name'] ); ?></a>
@@ -128,7 +128,7 @@ isha_home_section_open( 'services' );
 					</div>
 				<?php endforeach; ?>
 			</div>
-						<div class="isha-wheel__actions">
+						<div class="isha-wheel__actions" data-isha-motion="cta">
 				<a class="isha-btn isha-btn--primary isha-wheel__more-link" href="<?php echo esc_url( $isha_groups[0]['url'] ); ?>"<?php echo '' === $isha_groups[0]['url'] ? ' hidden' : ''; ?>><?php esc_html_e( 'Khám phá nhóm', 'isha' ); ?></a>
 				<?php if ( '' !== $isha_all_url ) : ?>
 					<a class="isha-btn isha-btn--ghost isha-wheel__all" href="<?php echo esc_url( $isha_all_url ); ?>"><?php echo esc_html( $isha_all_text ); ?></a>

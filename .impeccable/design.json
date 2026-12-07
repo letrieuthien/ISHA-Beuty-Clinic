@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T22:31:00Z",
+  "title": "Design System: ISHA Beauty Clinic",
+  "extensions": {
+    "colorMeta": {
+      "shadow": {
+        "role": "neutral",
+        "displayName": "Soft Dark",
+        "canonical": "oklch(19.1% 0.000 89.9)",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
+      },
+      "daylight": {
+        "role": "neutral",
+        "displayName": "Daylight",
+        "canonical": "oklch(93.2% 0.005 134.9)",
+        "tonalRamp": ["#0b0b0a", "#242524", "#414240", "#60625f", "#818380", "#a4a5a3", "#c8c9c8", "#eeeeee"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(95.9% 0.010 87.5)",
+        "tonalRamp": ["#0c0b09", "#272521", "#44423c", "#63615b", "#85827c", "#a7a5a0", "#cac9c6", "#efeeed"]
+      },
+      "skin": {
+        "role": "secondary",
+        "displayName": "Skin",
+        "canonical": "oklch(83.4% 0.040 72.3)",
+        "tonalRamp": ["#100a04", "#2e2314", "#4f3f2a", "#6f5e48", "#917f69", "#b2a290", "#d1c7bc", "#f1eeea"]
+      },
+      "skin-soft": {
+        "role": "secondary",
+        "displayName": "Skin Soft",
+        "canonical": "oklch(88.9% 0.029 74.3)",
+        "tonalRamp": ["#0e0a06", "#2b2419", "#4b4031", "#6b5f4f", "#8d8070", "#aea396", "#cec8c0", "#f0eeeb"]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Antique Gold",
+        "canonical": "oklch(54.6% 0.082 71.6)",
+        "tonalRamp": ["#130900", "#352002", "#5b3a04", "#7e5927", "#a17a49", "#bf9f78", "#d9c6af", "#f4ede6"]
+      },
+      "gold-ink": {
+        "role": "primary",
+        "displayName": "Gold Ink",
+        "canonical": "oklch(45.8% 0.069 72.5)",
+        "tonalRamp": ["#130901", "#342003", "#583b12", "#795b33", "#9c7c53", "#bba080", "#d7c6b3", "#f3eee7"]
+      },
+      "gold-hover": {
+        "role": "primary",
+        "displayName": "Gold Hover",
+        "canonical": "oklch(47.1% 0.075 69.8)",
+        "tonalRamp": ["#140800", "#361f00", "#5b3a0b", "#7d592e", "#a07a4f", "#be9f7c", "#d9c6b1", "#f3ede7"]
+      },
+      "gold-text": {
+        "role": "primary",
+        "displayName": "Gold Text (on dark)",
+        "canonical": "oklch(73.9% 0.087 78.0)",
+        "tonalRamp": ["#120900", "#332101", "#583c03", "#7c5a1f", "#9f7c42", "#bda073", "#d8c6ac", "#f3eee5"]
+      },
+      "glint": {
+        "role": "tertiary",
+        "displayName": "Glint (motion only)",
+        "canonical": "oklch(96.4% 0.077 102.9)",
+        "tonalRamp": ["#0e0c00", "#2a2602", "#4a4305", "#69632b", "#8b844c", "#aca77b", "#cdcbb0", "#f0efe7"]
+      },
+      "metal-light": {
+        "role": "tertiary",
+        "displayName": "Champagne Metal",
+        "canonical": "oklch(89.8% 0.045 87.2)",
+        "tonalRamp": ["#0f0b03", "#2c2411", "#4c4125", "#6c6044", "#8e8164", "#afa48c", "#cfc9ba", "#f0eeea"]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Chữ khổng lồ, cảnh hero. Garamond Premier Pro bản Display." },
+      "headline": { "displayName": "Headline", "purpose": "Tiêu đề section (.isha-sec__title), Garamond 500." },
+      "body": { "displayName": "Body", "purpose": "Đoạn văn và nút; Montserrat. Đoạn văn (.isha-text) line-height 1.7." },
+      "label": { "displayName": "Label", "purpose": "Nhãn và eyebrow (.isha-label), Garamond 500, không viết hoa." }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(28, 27, 25, 0.06), 0 8px 24px rgba(28, 27, 25, 0.06)",
+        "purpose": "Thẻ nổi nhẹ trên nền sáng. Dùng màu Shadow cũ, chưa đổi sang #141414."
+      }
+    ],
+    "glass": [
+      {
+        "name": "glass-header",
+        "value": "background: color-mix(in srgb, #141414 74%, transparent); backdrop-filter: blur(22px) saturate(160%)",
+        "fallback": "Không có blur: nền 92% Shadow.",
+        "purpose": "Header khi đã cuộn. Chỉ bật blur khi cần; đầu trang dùng gradient không blur."
+      }
+    ],
+    "motion": [
+      { "name": "ease-cine", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Easing chính: header nổi, vào cảnh, thanh trượt." },
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Phản hồi chạm, hover nhỏ, reveal." },
+      { "name": "ease-btn", "value": "cubic-bezier(0.25, 0.1, 0.25, 1)", "purpose": "Chỉ đổi màu nút. Ease-out quá gắt với nút." },
+      { "name": "dur-press", "value": "120ms", "purpose": "Nhấn nút (scale 0.98)." },
+      { "name": "dur-ui", "value": "200ms", "purpose": "UI nhỏ." },
+      { "name": "dur-ui-lg", "value": "300ms", "purpose": "UI lớn." },
+      { "name": "dur-btn", "value": "400ms", "purpose": "Nút đổi màu." },
+      { "name": "dur-header", "value": "420ms", "purpose": "Header đầu trang và nổi." },
+      { "name": "dur-cine", "value": "1100ms", "purpose": "Chuyển cảnh điện ảnh." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "(max-width: 900px), (max-height: 560px)" },
+      { "name": "desktop", "value": "(min-width: 901px) and (min-height: 561px)" },
+      { "name": "pointer-fine", "value": "(hover: hover) and (pointer: fine)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Nút hành động chính: nền Antique Gold phẳng, chữ trắng. Hover sang Gold Hover.",
+      "html": "<button class=\"ds-btn-primary\">Đặt lịch</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 32px; font-family: var(--font-heading); font-weight: 600; font-size: var(--isha-fs-label); letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; text-decoration: none; color: var(--isha-white); background-color: var(--isha-gold); border: 1px solid var(--isha-gold); border-radius: var(--radius); transition: background-color var(--isha-dur-btn) var(--isha-ease-btn), color var(--isha-dur-btn) var(--isha-ease-btn), border-color var(--isha-dur-btn) var(--isha-ease-btn), transform var(--isha-dur-press) var(--isha-ease-out); } @media (hover: hover) and (pointer: fine) { .ds-btn-primary:hover { background-color: var(--isha-gold-hover); border-color: var(--isha-gold-hover); } } .ds-btn-primary:focus-visible { outline: 2px solid var(--isha-gold); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Nút hành động phụ: nền trong suốt, viền vàng mảnh, chữ Shadow. Trên nền tối đổi chữ sang Daylight.",
+      "html": "<button class=\"ds-btn-ghost\">Xem thêm</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 32px; font-family: var(--font-heading); font-weight: 600; font-size: var(--isha-fs-label); letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; text-decoration: none; color: var(--isha-shadow); background-color: transparent; border: 1px solid var(--isha-gold); border-radius: var(--radius); transition: background-color var(--isha-dur-btn) var(--isha-ease-btn), color var(--isha-dur-btn) var(--isha-ease-btn), border-color var(--isha-dur-btn) var(--isha-ease-btn); } @media (hover: hover) and (pointer: fine) { .ds-btn-ghost:hover { background-color: var(--isha-gold); color: var(--isha-white); } } .ds-btn-ghost:focus-visible { outline: 2px solid var(--isha-gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Label",
+      "kind": "custom",
+      "description": "Nhãn và eyebrow trên nền sáng: Garamond 500, không viết hoa, chữ vàng đậm (Gold Ink). Trên nền tối dùng --isha-gold-text.",
+      "html": "<p class=\"ds-label\">Đọc tiếp</p>",
+      "css": ".ds-label { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--isha-fs-tag); letter-spacing: 0.08em; line-height: 1.4; color: var(--isha-gold-ink); }"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "description": "Tiêu đề section: Garamond 500, cỡ co giãn theo màn hình, cân dòng.",
+      "html": "<h2 class=\"ds-title\">Bài viết liên quan</h2>",
+      "css": ".ds-title { margin: 0; font-family: var(--font-body); font-weight: 500; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); line-height: 1.12; letter-spacing: 0; text-wrap: balance; overflow-wrap: anywhere; color: var(--isha-shadow); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "“Bình Minh Lặng” (The Quiet Dawn)",
+    "overview": "ISHA là phòng khám da liễu thẩm mỹ, định vị theo Quiet Luxury: ít màu, nhiều khoảng trống, chữ có trọng lượng. Nền tối Shadow (#141414) và nền sáng Daylight hoặc Paper xen kẽ theo tông của từng section. Vàng Antique Gold chỉ đóng vai nét, viền, đường kẻ và nút chính, không tô nền lớn.\n\nMặt trời là chủ đề chính của thương hiệu. Section nào đã có mặt trời thì giữ; khi quá nổi thì làm chìm bằng độ mờ hoặc nét, không xoá. Hiệu ứng luôn ở mức tĩnh: nội dung đọc được trọn vẹn khi tắt JS, khi rê chuột không có, hoặc khi người dùng bật giảm chuyển động. Chuyển động chỉ thêm lên trên, trong `html.isha-motion-on` hoặc `prefers-reduced-motion: no-preference`.\n\nBrief của chủ dự án (ngày 4/12/2026) còn ghi “Zen, Á Đông, định vị Bác sĩ, ưu tiên khách xem trên Mobile”. Các cụm này không có trong code; cần chủ dự án xác nhận trước khi dùng làm định hướng.",
+    "keyCharacteristics": [
+      "Nền tối Shadow và nền sáng Paper hoặc Daylight xen kẽ theo 11 tông data-tone.",
+      "Antique Gold là nét và nút chính; chữ vàng nhỏ đổi tông theo nền.",
+      "Garamond cho tiêu đề và nhãn, Montserrat cho đoạn văn và nút.",
+      "Mặt trời là motif xuyên suốt, tia SVG gọn (16 tia sau tối ưu 25/11/2026).",
+      "Chuyển động tĩnh mặc định; hover chỉ với chuột thật."
+    ],
+    "rules": [
+      {
+        "name": "The Serif Speaks, Sans Acts Rule",
+        "body": "Garamond nói: tiêu đề, nhãn, lead, ghi chú. Montserrat làm việc: đoạn văn và nút. Không đảo ngược hai vai trò này.",
+        "section": "typography"
+      },
+      {
+        "name": "The Gold Is A Line Rule",
+        "body": "Vàng cổ là nét, viền, đường kẻ và nút chính, không phải nền lớn. Chữ vàng nhỏ trên nền tối dùng --isha-gold-text; trên nền sáng dùng Gold Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glint Moves Rule",
+        "body": "Ánh kim --isha-glint chỉ dùng cho chuyển động: vòng nhịp thở, hạt bụi, vệt quét. Viền, vạch và gradient tĩnh dùng --isha-metal-*.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token Only Rule",
+        "body": "Mọi màu lấy từ :root của main.css và đồng bộ với theme.json. Không viết mã màu mới trong CSS, theme hay template.",
+        "section": "colors"
+      },
+      {
+        "name": "The Glass Only When Needed Rule",
+        "body": "Blur chỉ bật khi cần: header khi đã cuộn, menu khi đang mở. Đầu trang dùng gradient, không blur. Không chồng blur lên khung đã nằm trên nền mờ.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do dùng token có sẵn trong :root của main.css và theme.json. Mọi màu mới phải được duyệt và kiểm tương phản trước.",
+      "Do dùng .isha-btn--primary cho hành động chính và .isha-btn--ghost cho hành động phụ. Không tạo class nút mới.",
+      "Do đặt mọi hover trong @media (hover: hover) and (pointer: fine).",
+      "Do lấy mốc 900/901px và 560/561px cho bố cục. Bỏ qua mốc 768px và 1024px trong brief.",
+      "Do dùng Gold Ink (#6f5129) cho chữ vàng nhỏ trên nền sáng, và --isha-gold-text (#c9a46a) trên nền tối.",
+      "Do đặt chuyển động trong html.isha-motion-on hoặc prefers-reduced-motion: no-preference. Dùng --isha-ease-cine cho chuyển động và --isha-ease-btn cho đổi màu nút.",
+      "Do giữ mặt trời ở các section đã có. Khi quá nổi, làm chìm bằng độ mờ hoặc nét."
+    ],
+    "donts": [
+      "Don't dùng #8e6837 cho chữ nhỏ: 3,67:1 trên Shadow.",
+      "Don't tự tạo mã màu trong CSS. Dùng --isha-gold-text thay cho hex #c9a46a. Không dùng #fcf6ba cho viền hay vạch tĩnh; chỉ dùng --isha-glint cho chuyển động.",
+      "Don't đặt backdrop-filter hoặc hộp nền sau chữ đè lên ảnh.",
+      "Don't dùng Garamond cho đoạn văn dài hoặc chữ nhỏ dưới khoảng 17px, vì chỉ có bản Display.",
+      "Don't viết hoa chữ Garamond. Chữ hoa chỉ dùng cho nút Montserrat.",
+      "Don't đặt cam kết y khoa cố định trong template, ví dụ “kiểm duyệt bởi bác sĩ”. Dùng dữ kiện thật của bài: tác giả, chủ đề, ngày.",
+      "Don't để nội dung phụ thuộc hiệu ứng. Nội dung phải đọc được khi tắt JS hoặc khi giảm chuyển động."
+    ]
+  }
+}

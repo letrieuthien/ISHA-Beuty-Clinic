@@ -29,7 +29,7 @@ while ( have_posts() ) :
 					echo '<noscript>' . ISHA_Core_Shortcodes::policy_cards( get_the_ID() ) . '</noscript>'; // phpcs:ignore WordPress.Security.EscapeOutput -- đã escape trong policy_cards().
 				}
 				?>
-				<div class="entry-content isha-ps-details__content"><?php the_content(); ?></div>
+				<div class="entry-content isha-ps-details__content" data-isha-motion="block"><?php the_content(); ?></div>
 
 				<p class="text-center policy-single__back">
 					<a class="btn btn--outline" href="<?php echo esc_url( isha_policies_url() ); ?>"><?php esc_html_e( '← Tất cả chính sách', 'isha' ); ?></a>

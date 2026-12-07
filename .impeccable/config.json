@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-03T22:38:09.920Z",
+        "reason": "Font thương hiệu theo brief của chủ dự án (4/12/2026): DESIGN.md mục Typography yêu cầu giữ Montserrat cho đoạn văn và nút; font tự host main.css:8-10. Không phải mặc định AI."
+      }
+    ]
+  }
+}

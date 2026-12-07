@@ -110,10 +110,7 @@ function isha_home_section_open( $section, $extra_class = '' ) {
 	if ( '' !== (string) $info['tone'] ) {
 		$html .= ' data-tone="' . esc_attr( $info['tone'] ) . '"';
 	}
-	// Thêm data-reveal cho sections không phải hero và articles (articles có hệ thống animation riêng).
-	if ( 'hero' !== $id && 'articles' !== $id ) {
-		$html .= ' data-reveal';
-	}
+	// Hiện khi cuộn do hệ GSAP (isha-reveal.js) lo theo từng phần tử gắn data-isha-motion trong template; section không còn tự mờ vào nguyên khối.
 	$html .= ' aria-labelledby="' . esc_attr( isha_home_title_id( $id ) ) . '">';
 
 	echo $html . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- mọi giá trị đã qua esc_attr ở trên.

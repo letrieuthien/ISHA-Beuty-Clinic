@@ -30,10 +30,10 @@ if ( ! $isha_groups ) {
 <section class="isha-svc-groups" aria-labelledby="isha-svc-groups-title">
 	<div class="container isha-svc-groups__inner">
 		<header class="isha-svc-groups__head">
-			<h2 id="isha-svc-groups-title" class="isha-svc-groups__title"><?php esc_html_e( 'Các nhóm dịch vụ', 'isha' ); ?></h2>
-			<p class="isha-svc-groups__lead"><?php esc_html_e( 'Mỗi nhóm là một hành trình chăm sóc riêng, cùng một chuẩn mực y khoa.', 'isha' ); ?></p>
+			<h2 id="isha-svc-groups-title" class="isha-svc-groups__title" data-isha-motion="heading"><?php esc_html_e( 'Các nhóm dịch vụ', 'isha' ); ?></h2>
+			<p class="isha-svc-groups__lead" data-isha-motion="text"><?php esc_html_e( 'Mỗi nhóm là một hành trình chăm sóc riêng, cùng một chuẩn mực y khoa.', 'isha' ); ?></p>
 		</header>
-		<ul class="isha-svc-groups__list" role="list">
+		<ul class="isha-svc-groups__list" role="list" data-isha-motion="list">
 			<?php foreach ( $isha_groups as $isha_n => $isha_group ) : ?>
 				<?php
 				$isha_count = isset( $isha_group['count'] ) ? (int) $isha_group['count'] : 0;

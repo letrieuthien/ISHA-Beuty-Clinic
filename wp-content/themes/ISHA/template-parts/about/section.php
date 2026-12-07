@@ -68,7 +68,7 @@ $isha_aria = '' !== $isha_title ? 'aria-labelledby="' . esc_attr( $isha_heading_
 <section<?php echo '' !== $isha_anchor ? ' id="' . esc_attr( $isha_anchor ) . '"' : ''; ?> class="isha-sec isha-about-sec isha-about-sec--<?php echo esc_attr( $isha_layout ); ?>" data-tone="<?php echo esc_attr( '' !== $isha_tone ? $isha_tone : 'day' ); ?>" <?php echo $isha_aria; // phpcs:ignore WordPress.Security.EscapeOutput -- thuộc tính đã escape ở trên. ?>>
 	<div class="isha-wrap isha-about-sec__grid">
 		<?php if ( '' !== $isha_img ) : ?>
-			<figure class="isha-about-sec__media">
+			<figure class="isha-about-sec__media" data-isha-motion="image" data-isha-inner="none">
 				<div class="isha-about-sec__frame isha-r-45">
 					<?php echo $isha_img; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
 				</div>
@@ -77,10 +77,10 @@ $isha_aria = '' !== $isha_title ? 'aria-labelledby="' . esc_attr( $isha_heading_
 
 		<div class="isha-about-sec__body">
 			<?php if ( $isha_number > 0 ) : ?>
-				<p class="isha-about-sec__index" aria-hidden="true"><?php echo esc_html( str_pad( (string) $isha_number, 2, '0', STR_PAD_LEFT ) ); ?></p>
+				<p class="isha-about-sec__index" aria-hidden="true" data-isha-motion="eyebrow"><?php echo esc_html( str_pad( (string) $isha_number, 2, '0', STR_PAD_LEFT ) ); ?></p>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_title ) : ?>
-				<h2 id="<?php echo esc_attr( $isha_heading_id ); ?>" class="isha-sec__title isha-about-sec__title">
+				<h2 id="<?php echo esc_attr( $isha_heading_id ); ?>" class="isha-sec__title isha-about-sec__title" data-isha-motion="heading">
 					<?php if ( '' !== $isha_title_u ) : ?>
 						<a class="isha-about-sec__title-link" href="<?php echo esc_url( $isha_title_u ); ?>"><?php echo esc_html( $isha_title ); ?></a>
 					<?php else : ?>
@@ -89,10 +89,10 @@ $isha_aria = '' !== $isha_title ? 'aria-labelledby="' . esc_attr( $isha_heading_
 				</h2>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_subtitle ) : ?>
-				<p class="isha-about-sec__subtitle"><?php echo esc_html( $isha_subtitle ); ?></p>
+				<p class="isha-about-sec__subtitle" data-isha-motion="text"><?php echo esc_html( $isha_subtitle ); ?></p>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_content ) : ?>
-				<div class="isha-about-sec__content">
+				<div class="isha-about-sec__content" data-isha-motion="block">
 					<?php
 					if ( $isha_filtered ) {
 						echo $isha_content; // phpcs:ignore WordPress.Security.EscapeOutput -- đã qua bộ lọc the_content của WordPress.
@@ -103,7 +103,7 @@ $isha_aria = '' !== $isha_title ? 'aria-labelledby="' . esc_attr( $isha_heading_
 				</div>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_link_url && '' !== $isha_link_lb ) : ?>
-				<p class="isha-about-sec__action"><a class="isha-link" href="<?php echo esc_url( $isha_link_url ); ?>"><?php echo esc_html( $isha_link_lb ); ?><?php if ( '' !== $isha_link_sr ) : ?><span class="screen-reader-text">: <?php echo esc_html( $isha_link_sr ); ?></span><?php endif; ?></a></p>
+				<p class="isha-about-sec__action" data-isha-motion="cta"><a class="isha-link" href="<?php echo esc_url( $isha_link_url ); ?>"><?php echo esc_html( $isha_link_lb ); ?><?php if ( '' !== $isha_link_sr ) : ?><span class="screen-reader-text">: <?php echo esc_html( $isha_link_sr ); ?></span><?php endif; ?></a></p>
 			<?php endif; ?>
 		</div>
 	</div>

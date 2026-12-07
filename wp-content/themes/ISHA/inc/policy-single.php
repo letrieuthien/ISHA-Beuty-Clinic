@@ -135,3 +135,33 @@ function isha_policy_screen_data( $post_id ) {
 		'book_url' => isha_landing_only() ? '' : isha_booking_url(),
 	);
 }
+
+/**
+ * Trang danh sách Chính sách khách hàng (slug chinh-sach-khach-hang), đã xuất bản. Nhớ trong request.
+ *
+ * @return WP_Post|false
+ */
+function isha_policy_list_page() {
+	static $memo = null;
+	if ( null === $memo ) {
+		$page = get_page_by_path( 'chinh-sach-khach-hang', OBJECT, 'page' );
+		$memo = ( $page instanceof WP_Post && 'publish' === $page->post_status ) ? $page : false;
+	}
+	return $memo;
+}
+
+/**
+ * Menu: ở trang chi tiết Chính sách (isha_policy), mục "Chính sách" trên header được đánh dấu là mục cha của trang đang xem
+ * (current-menu-ancestor, current-menu-parent). WordPress chỉ tô sáng trang danh sách, không tô sáng bài chi tiết.
+ *
+ * @param string[] $classes Class của mục menu.
+ * @param WP_Post  $item    Mục menu.
+ * @return string[]
+ */
+function isha_policy_menu_ancestor( $classes, $item ) {
+	if ( ! is_singular( 'isha_policy' ) ) {
+		return $classes;
+	}
+	return isha_nav_mark_ancestor( $classes, $item, isha_policy_list_page() );
+}
+add_filter( 'nav_menu_css_class', 'isha_policy_menu_ancestor', 10, 2 );

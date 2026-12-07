@@ -120,11 +120,14 @@ html:has(.isha-contact) {
 	color: var(--tone-fg);
 }
 
+/* Vùng chạm tối thiểu 44px: đệm dọc cộng margin âm cùng độ lớn, nên bố cục và khoảng cách không đổi. */
 .isha-home .isha-contact__fact a {
 	color: inherit;
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.25em;
+	padding-block: 13px;
+	margin-block: -13px;
 }
 
 .isha-home .isha-contact__big {
@@ -137,6 +140,8 @@ html:has(.isha-contact) {
 
 .isha-home .isha-contact__link {
 	display: inline-block;
+	padding-block: 13px;   /* vùng chạm ≥ 44px; margin âm bù lại, bố cục không đổi */
+	margin-block: -13px;
 	margin-left: 8px;
 	font-weight: 600;
 	font-size: 0.75rem;
@@ -156,6 +161,7 @@ html:has(.isha-contact) {
 
 /* Icon mạng xã hội: cùng bộ icon với footer, đặt trong nền tròn tối để nổi trên nền sáng của trang. */
 .isha-home .isha-contact__social-link {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -166,15 +172,27 @@ html:has(.isha-contact) {
 	transition: background-color 0.3s ease;
 }
 
+/* Vùng chạm 44px quanh nền tròn 38px: lớp trong suốt, hình tròn không đổi. */
+.isha-home .isha-contact__social-link::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
+}
+
 .isha-home .isha-contact__social-link img {
 	display: block;
 	width: 18px;
 	height: 18px;
 }
 
-.isha-home .isha-contact__social-link:hover,
 .isha-home .isha-contact__social-link:focus-visible {
 	background-color: var(--isha-gold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.isha-home .isha-contact__social-link:hover {
+		background-color: var(--isha-gold);
+	}
 }
 
 .isha-home .isha-contact__actions {

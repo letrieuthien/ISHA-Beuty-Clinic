@@ -35,8 +35,8 @@ if ( '' === $isha_image ) {
 	$isha_classes[] = 'is-noimg';
 }
 
-// Ô nằm dưới màn hình đầu hiện theo cuộn (CSS scroll-driven animation); ô còn lại hiện dần ngay khi tải trang.
-$isha_reveal = $isha_index >= 3 ? ' data-reveal="scroll"' : '';
+// Ô nằm dưới màn hình đầu hiện khi vào khung nhìn (isha-reveal.js, lô "card"); ô còn lại hiện ngay khi tải trang.
+$isha_reveal = $isha_index >= 3 ? ' data-isha-motion="card"' : '';
 ?>
 <article id="isha-bento-<?php echo (int) $isha_card['id']; ?>" class="<?php echo esc_attr( implode( ' ', $isha_classes ) ); ?>" style="--i:<?php echo (int) $isha_index; ?>"<?php echo $isha_reveal; // phpcs:ignore WordPress.Security.EscapeOutput -- chuỗi cố định. ?>>
 	<div class="isha-bento__media" aria-hidden="true">

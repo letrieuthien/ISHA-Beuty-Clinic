@@ -1,0 +1,60 @@
+/**
+ * Hệ "hiện khi cuộn" (assets/js/isha-reveal.js, GSAP). Hợp đồng ở inc/reveal.php.
+ *
+ * Tĩnh là mặc định: nội dung đọc trọn vẹn khi không có JS, khi giảm chuyển động, khi thư viện lỗi (isha-reveal-fail) và khi in.
+ * Trạng thái ẩn dưới đây CHỈ áp khi cổng <head> đã thêm html.isha-reveal-on, chưa có isha-reveal-fail và người dùng không bật giảm
+ * chuyển động. Giấu bằng visibility (không đổi bố cục, không CLS); JS đặt trạng thái đầu cho từng phần tử rồi thêm data-isha-ready
+ * thì phần tử mới hiện (opacity 0 do GSAP giữ), nên không có khung hình nào nháy nội dung rồi mới ẩn.
+ * Chỉ dùng token của main.css; không có màu mới.
+ */
+
+/* Lớp mặt nạ của SplitText (mỗi dòng tiêu đề nằm trong một mặt nạ overflow: clip). Vùng cắt nới thêm một đoạn để không cắt dấu mũ tiếng
+   Việt (Ẩ, Ệ, Ỗ), nét chân (g, p, y) của Garamond Premier Pro và nét nghiêng. overflow-clip-margin chỉ nới vùng cắt, không đổi bố cục:
+   hộp tiêu đề giữ nguyên kích thước và vị trí từ lúc tách dòng tới lúc revert (không dịch bố cục, không CLS). */
+.isha-line-mask {
+	overflow-clip-margin: var(--isha-mask-pad, 0.08em);
+}
+
+/* Trình duyệt chưa có overflow-clip-margin: nới bằng đệm, bù bằng margin âm. Margin âm của hai mặt nạ liền kề gộp thành một (lấy giá trị
+   âm nhất), nên khoảng giữa các dòng cần bù gấp đôi, không thì tiêu đề n dòng cao dư (n - 1) x đệm lúc hiện rồi co lại khi revert. */
+@supports not (overflow-clip-margin: 1px) {
+	.isha-line-mask {
+		padding-block: var(--isha-mask-pad, 0.08em);
+		margin-block: calc(-1 * var(--isha-mask-pad, 0.08em));
+		padding-inline: 0.06em;
+		margin-inline: -0.06em;
+	}
+
+	.isha-line-mask + .isha-line-mask {
+		margin-block-start: calc(-2 * var(--isha-mask-pad, 0.08em));
+	}
+}
+
+/* Mỗi dòng đã đo xong thì không xuống dòng lại (text-wrap: balance của tiêu đề có thể bẻ khác lúc đo). */
+.isha-line {
+	text-wrap: nowrap;
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Phần tử gắn data-isha-motion ẩn tới khi JS chuẩn bị xong (data-isha-ready) hoặc đã hiện xong (data-isha-done). */
+	html.isha-reveal-on:not(.isha-reveal-fail) [data-isha-motion]:not([data-isha-ready]):not([data-isha-done]):not([data-isha-motion="header"]) {
+		visibility: hidden;
+	}
+
+	/* Header: bản thân thanh kính luôn hiện (cố định, có nền kính); chỉ giấu các cụm bên trong tới khi JS đặt trạng thái đầu. */
+	html.isha-reveal-on:not(.isha-reveal-fail) [data-isha-motion="header"]:not([data-isha-ready]):not([data-isha-done]) :is(.site-branding, .site-header__tools, .primary-menu > li) {
+		visibility: hidden;
+	}
+}
+
+@media print {
+	[data-isha-motion],
+	[data-isha-motion] > *,
+	.isha-line {
+		visibility: visible !important;
+		opacity: 1 !important;
+		transform: none !important;
+		clip-path: none !important;
+	}
+}

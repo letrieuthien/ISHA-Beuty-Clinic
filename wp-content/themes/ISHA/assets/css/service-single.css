@@ -172,6 +172,17 @@ html:has(.isha-svc__viewer[open]) {
 	animation-delay: 640ms;
 }
 
+/* Màn chờ "Cánh cửa" đang hiện (html.isha-preloader-on): giữ các animation mở đầu ở trạng thái đầu (đang giấu), để chúng chạy sau khi cửa mở
+   thay vì chạy xong sau lưng cửa. Lớp được gỡ khi cửa mở xong; có chốt 5 giây trong cổng <head> nên trang không bị kẹt nếu JS lỗi. */
+html.isha-preloader-on .isha-home .isha-svc__name,
+html.isha-preloader-on .isha-home .isha-svc__crumbs,
+html.isha-preloader-on .isha-home .isha-svc__lead,
+html.isha-preloader-on .isha-home .isha-svc__facts--strip,
+html.isha-preloader-on .isha-home .isha-svc__hero-cta,
+html.isha-preloader-on .isha-home .isha-svc__frame::after {
+	animation-play-state: paused;
+}
+
 @keyframes isha-svc-rise {
 	from {
 		transform: translate3d(0, 115%, 0);
@@ -880,12 +891,6 @@ html:has(.isha-svc__viewer[open]) {
 	.isha-home .isha-svc__step:hover::before {
 		background-color: var(--tone-accent);
 	}
-}
-
-/* service-single.js thêm .is-pre khi chuyển động bật (và không giảm chuyển động); gỡ khi danh sách vào khung nhìn. */
-.isha-home .isha-svc__steps.is-pre .isha-svc__step {
-	opacity: 0;
-	transform: translate3d(0, 14px, 0);
 }
 
 /* --- Ảnh liệu trình: lưới tĩnh + liên kết mở hộp xem lớn --------------------------------------- */

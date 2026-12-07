@@ -3360,8 +3360,8 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	}
 }
 
-/* Từ 768px: bộ lọc nằm bên phải tiêu đề, căn đáy, xuống dòng thay vì cuộn. */
-@media (min-width: 768px) {
+/* Từ 900px và cao trên 560px (mốc theme): bộ lọc nằm bên phải tiêu đề, căn đáy, xuống dòng thay vì cuộn. */
+@media (min-width: 900.02px) and (min-height: 560.02px) {
 	.isha-home .isha-events__head {
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: end;
@@ -3378,8 +3378,8 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	}
 }
 
-/* Chế độ chia đôi: có con trỏ hover (chuột, bàn di) và rộng từ 768px. Cảm ứng ở mọi cỡ giữ chế độ thẻ vì không có hover để đổi ảnh. */
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+/* Chế độ chia đôi: có con trỏ hover (chuột, bàn di), rộng trên 900px và cao trên 560px (mốc theme). Cảm ứng ở mọi cỡ giữ chế độ thẻ vì không có hover để đổi ảnh. */
+@media (min-width: 900.02px) and (min-height: 560.02px) and (hover: hover) and (pointer: fine) {
 	/* Hai cột: khung ảnh và nút "Xem tất cả sự kiện" xếp dọc ở cột trái (nút dưới khung ảnh, góc trái), danh sách chiếm cả hai hàng cột phải. */
 	.isha-home .isha-events__layout {
 		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
@@ -3552,7 +3552,7 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
      sáng (0,72 / 0,85) để nhường bài nổi bật, rê vào thì về nguyên bản; chỉ ở desktop có chuột thật.
    - Chế độ gọn: bài nổi bật xếp dọc (ảnh trên, chữ dưới); 3 bài phụ là hàng vuốt ngang, mỗi thẻ rộng 82vw (tối đa 360px) để lộ mép thẻ
      sau, ảnh giữ nguyên màu; liên kết "Xem tất cả" xuống cuối section.
-   - Giảm chuyển động: main.css đã tắt transition và animation; ảnh không phóng, không hiện chữ dần (home.js không đặt .is-pre).
+   - Giảm chuyển động: main.css đã tắt transition và animation; ảnh không phóng; hệ hiện khi cuộn (isha-reveal.js) không chạy, nội dung hiện sẵn.
    - Tối ưu chiều cao (20/11/2026, yêu cầu người dùng): cột ảnh bài nổi bật còn ~47% (từ 55%) và đổi 16:10 → 16:9; 3 ảnh phụ cũng 16:9
      (từ 4:3); gộp chuyên mục + ngày của 3 bài phụ thành một dòng, bỏ vạch ngắn dưới chuyên mục; giảm padding-block section và các
      khoảng margin dọc (header → bài nổi bật, quanh đường kẻ phân cách) để xem được toàn section mà không cần zoom out trình duyệt.
@@ -3922,25 +3922,7 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	}
 }
 
-/* Hiện chữ dần khi vào khung nhìn (home.js đặt .is-pre khi chuyển động bật và gỡ khi section vào khung). Không JS: hiện sẵn. */
-.isha-home .isha-articles [data-isha-reveal] {
-	transition:
-		opacity 900ms var(--isha-ease-cine) calc(var(--ar-i, 0) * 120ms),
-		transform 900ms var(--isha-ease-cine) calc(var(--ar-i, 0) * 120ms);
-}
-
-.isha-home .isha-articles__feature {
-	--ar-i: 1;
-}
-
-.isha-home .isha-articles__row {
-	--ar-i: 2;
-}
-
-.isha-home .isha-articles.is-pre [data-isha-reveal] {
-	opacity: 0;
-	transform: translateY(24px);
-}
+/* Hiện khi vào khung nhìn: hệ GSAP (isha-reveal.js, data-isha-motion trong template articles.php). Cơ chế cũ .is-pre + [data-isha-reveal] đã gỡ. */
 
 /* Chế độ gọn ------------------------------------------------------------------- */
 @media (max-width: 900px), (max-height: 560px) {
@@ -5374,7 +5356,9 @@ html.isha-lb-open {
 	font-weight: 500;
 }
 
+/* Hộp tiêu đề có bề rộng cố định: hộp ôm nội dung sẽ hẹp lại khi SplitText giữ mỗi dòng không xuống hàng rồi nở ra khi revert (CLS 0,018). */
 .isha-home .isha-home-cta__title {
+	width: min(12em, 100%);
 	max-width: 12em;
 	overflow-wrap: anywhere;
 	color: var(--tone-fg);
@@ -5780,31 +5764,8 @@ html.isha-lb-open {
 }
 /* <<< compact */
 
-/* Scroll-triggered reveal animation cho sections ---------------------------------------------------
-   Trạng thái ẩn chỉ áp khi hiệu ứng thật sự chạy được: có JS (thứ thêm .reveal-animate) và không giảm chuyển động (main.css đặt
-   animation: none !important nên .reveal-animate không thể đưa opacity về 1). Không có JS hoặc giảm chuyển động thì section hiện tĩnh.
-   Trình duyệt chưa hiểu (scripting: enabled) coi như không khớp: section hiện luôn, không hiệu ứng. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-	.isha-home [data-reveal] {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-}
-
-.isha-home [data-reveal].reveal-animate {
-	animation: revealIn 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
-}
-
-@keyframes revealIn {
-	from {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
+/* Hiện khi cuộn: do hệ GSAP lo (assets/css/isha-reveal.css, assets/js/isha-reveal.js, thuộc tính data-isha-motion trong template).
+   Cơ chế cũ [data-reveal] + .reveal-animate (mờ vào nguyên khối từng section, 900ms) đã gỡ. */
 
 /* Desktop: kéo slider bằng chuột như vuốt trên điện thoại (home.js drag()): con trỏ bàn tay, không chọn chữ, không kéo ảnh. */
 @media (hover: hover) and (pointer: fine) {

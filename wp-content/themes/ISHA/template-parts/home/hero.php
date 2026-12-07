@@ -165,17 +165,17 @@ get_template_part( 'template-parts/home/intro', null, $isha_hero );
 			<div class="isha-hero__top">
 				<?php isha_home_wordmark( array( 'class' => 'isha-hero__wordmark', 'ids' => false ) ); ?>
 				<?php if ( '' !== $isha_tagline ) : ?>
-					<p class="isha-hero__tagline"<?php echo '' !== $isha_tag_lang ? ' lang="' . esc_attr( $isha_tag_lang ) . '"' : ''; ?>><?php echo esc_html( $isha_tagline ); ?></p>
+					<p class="isha-hero__tagline" data-isha-motion="eyebrow"<?php echo '' !== $isha_tag_lang ? ' lang="' . esc_attr( $isha_tag_lang ) . '"' : ''; ?>><?php echo esc_html( $isha_tagline ); ?></p>
 				<?php endif; ?>
 			</div>
 
-			<h1 id="<?php echo esc_attr( isha_home_title_id( 'hero' ) ); ?>" class="isha-hero__title"><?php echo esc_html( $isha_heading ); ?></h1>
+			<h1 id="<?php echo esc_attr( isha_home_title_id( 'hero' ) ); ?>" class="isha-hero__title" data-isha-motion="heading" data-isha-delay="0.15"><?php echo esc_html( $isha_heading ); ?></h1>
 
 			<div class="isha-hero__bottom">
 				<?php if ( '' !== $isha_desc ) : ?>
-					<p class="isha-hero__desc"><?php echo esc_html( $isha_desc ); ?></p>
+					<p class="isha-hero__desc" data-isha-motion="text"><?php echo esc_html( $isha_desc ); ?></p>
 				<?php endif; ?>
-				<?php isha_home_button( $isha_btn, $isha_book_url, 'primary', array( 'class' => 'isha-hero__cta isha-sheen' ) ); ?>
+				<?php isha_home_button( $isha_btn, $isha_book_url, 'primary', array( 'class' => 'isha-hero__cta isha-sheen', 'data-isha-motion' => 'cta' ) ); ?>
 			</div>
 
 			<div class="isha-hero__sun" data-isha-hero-sun aria-hidden="true">

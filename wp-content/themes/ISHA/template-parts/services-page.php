@@ -36,7 +36,7 @@ if ( $isha_sp_post && ( $isha_sp_builder || $isha_sp_preview || '' !== trim( (st
 		<div id="isha-services-content" class="section isha-services-page__content">
 			<div class="container">
 				<article id="post-<?php echo esc_attr( (string) $isha_sp_post->ID ); ?>" <?php post_class( 'entry', $isha_sp_post ); ?>>
-					<div class="entry-content">
+					<div class="entry-content" data-isha-motion="block">
 						<?php
 						the_content();
 						wp_link_pages();

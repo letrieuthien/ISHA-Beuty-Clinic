@@ -157,7 +157,7 @@ $isha_title_class = mb_strlen( $isha_title ) > 44 ? ' isha-svc__title--long' : '
 
 							<?php if ( '' !== $isha_content ) : ?>
 								<section class="isha-svc__block isha-svc__intro-text" aria-label="<?php esc_attr_e( 'Giới thiệu liệu trình', 'isha' ); ?>">
-									<div class="isha-svc__content">
+									<div class="isha-svc__content" data-isha-motion="block">
 										<?php echo $isha_content; // phpcs:ignore WordPress.Security.EscapeOutput -- đã qua bộ lọc the_content của WordPress. ?>
 									</div>
 								</section>
@@ -165,8 +165,8 @@ $isha_title_class = mb_strlen( $isha_title ) > 44 ? ' isha-svc__title--long' : '
 
 							<?php if ( $isha_steps ) : ?>
 								<section class="isha-svc__block isha-svc__steps-block" aria-labelledby="isha-svc-steps-title">
-									<h2 id="isha-svc-steps-title" class="isha-sec__title isha-svc__h2"><?php esc_html_e( 'Các bước liệu trình', 'isha' ); ?></h2>
-									<ol class="isha-svc__steps" role="list">
+									<h2 id="isha-svc-steps-title" class="isha-sec__title isha-svc__h2" data-isha-motion="heading"><?php esc_html_e( 'Các bước liệu trình', 'isha' ); ?></h2>
+									<ol class="isha-svc__steps" role="list" data-isha-motion="list">
 										<?php foreach ( $isha_steps as $isha_n => $isha_step ) : ?>
 											<li class="isha-svc__step">
 												<span class="isha-svc__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $isha_n + 1 ) ); ?></span>
@@ -179,8 +179,8 @@ $isha_title_class = mb_strlen( $isha_title ) > 44 ? ' isha-svc__title--long' : '
 
 							<?php if ( $isha_gallery ) : ?>
 								<section class="isha-svc__block isha-svc__gallery" aria-labelledby="isha-svc-gallery-title">
-									<h2 id="isha-svc-gallery-title" class="isha-sec__title isha-svc__h2"><?php esc_html_e( 'Hình ảnh liệu trình', 'isha' ); ?></h2>
-									<ul class="isha-svc__grid" role="list" data-count="<?php echo esc_attr( (string) $isha_total ); ?>">
+									<h2 id="isha-svc-gallery-title" class="isha-sec__title isha-svc__h2" data-isha-motion="heading"><?php esc_html_e( 'Hình ảnh liệu trình', 'isha' ); ?></h2>
+									<ul class="isha-svc__grid" role="list" data-isha-motion="list" data-count="<?php echo esc_attr( (string) $isha_total ); ?>">
 										<?php foreach ( $isha_gallery as $isha_k => $isha_shot ) : ?>
 											<?php
 											$isha_alt = isset( $isha_shot['alt'] ) ? (string) $isha_shot['alt'] : '';
@@ -231,8 +231,8 @@ $isha_title_class = mb_strlen( $isha_title ) > 44 ? ' isha-svc__title--long' : '
 					<?php endif; ?>
 
 					<aside class="isha-svc__card" data-tone="night" aria-labelledby="isha-svc-card-title">
-						<p class="isha-label isha-svc__card-eyebrow"><?php esc_html_e( 'Thông tin liệu trình', 'isha' ); ?></p>
-						<h2 id="isha-svc-card-title" class="isha-svc__card-title"><?php echo esc_html( $isha_title ); ?></h2>
+						<p class="isha-label isha-svc__card-eyebrow" data-isha-motion="eyebrow"><?php esc_html_e( 'Thông tin liệu trình', 'isha' ); ?></p>
+						<h2 id="isha-svc-card-title" class="isha-svc__card-title" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 						<?php if ( '' !== $isha_dur ) : ?>
 							<dl class="isha-svc__facts isha-svc__facts--card">
 								<div class="isha-svc__fact">
@@ -241,7 +241,7 @@ $isha_title_class = mb_strlen( $isha_title ) > 44 ? ' isha-svc__title--long' : '
 								</div>
 							</dl>
 						<?php endif; ?>
-						<ul class="isha-svc__pledges" role="list">
+						<ul class="isha-svc__pledges" role="list" data-isha-motion="list">
 							<li>
 								<svg class="isha-svc__pledge-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>
 								<span><?php esc_html_e( 'Thăm khám & phác đồ cá nhân hóa cùng Bác sĩ', 'isha' ); ?></span>

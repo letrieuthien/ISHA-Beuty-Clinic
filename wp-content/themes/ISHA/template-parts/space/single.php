@@ -11,7 +11,7 @@
  *   kính nổi và thanh chỉ mục do assets/js/space-gallery.js và assets/css/space-gallery.css). Chú thích lấy từ chú thích của ảnh trong
  *   thư viện Media. Thanh chỉ mục: thanh thumbnail dọc bên phải, bấm mở popup kính (cửa sổ mini + danh sách số và tên ảnh; tên ảnh là chú
  *   thích, thiếu thì lấy mô tả thay thế nếu là câu thật, không thì nhãn chung).
- * - Không gian khác: tối đa 3 thẻ (ảnh 4:5, tên, tiêu đề nhỏ) và liên kết về trang danh sách.
+ * - Không gian khác (3/12/2026): đúng một khu vực kế tiếp (nhãn, tên, mô tả ngắn, nút "Xem chi tiết không gian"), ảnh tràn ra mép phải.
  * Khối nào thiếu dữ liệu thì bỏ hẳn.
  *
  * Dữ liệu: `$args` = isha_space_single_data( WP_Post ).
@@ -27,8 +27,7 @@ $isha_d        = ( isset( $args ) && is_array( $args ) ) ? $args : array();
 $isha_hero     = ( isset( $isha_d['hero'] ) && is_array( $isha_d['hero'] ) ) ? $isha_d['hero'] : array();
 $isha_intro    = ( isset( $isha_d['intro'] ) && is_array( $isha_d['intro'] ) ) ? $isha_d['intro'] : array();
 $isha_gallery  = ( isset( $isha_d['gallery'] ) && is_array( $isha_d['gallery'] ) ) ? $isha_d['gallery'] : array();
-$isha_others   = ( isset( $isha_d['others'] ) && is_array( $isha_d['others'] ) ) ? $isha_d['others'] : array();
-$isha_list_url = ( isset( $isha_d['list_url'] ) && is_string( $isha_d['list_url'] ) ) ? $isha_d['list_url'] : '';
+$isha_other    = ( isset( $isha_d['other'] ) && is_array( $isha_d['other'] ) ) ? $isha_d['other'] : array();
 
 $isha_hero['title_id'] = 'isha-space-title';
 $isha_hero['scrub']    = true; // Hero cuộn mở như trang danh sách (1/12/2026); bài không có ảnh nền ngang thì hero.php giữ hero tĩnh.
@@ -91,9 +90,9 @@ $isha_has_intro       = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_in
 		<section class="isha-sec isha-space-gallery" data-tone="day-warm" aria-labelledby="isha-space-gallery-title">
 			<div class="isha-wrap">
 				<header class="isha-sec__head isha-space-gallery__head">
-					<p class="isha-label"><?php esc_html_e( 'Không gian chi tiết', 'isha' ); ?></p>
+					<p class="isha-label" data-isha-motion="eyebrow"><?php esc_html_e( 'Không gian chi tiết', 'isha' ); ?></p>
 					<span class="isha-about-hero__rule isha-space-gallery__rule" aria-hidden="true"></span>
-					<h2 id="isha-space-gallery-title" class="isha-sec__title"><?php esc_html_e( 'Hình ảnh không gian', 'isha' ); ?></h2>
+					<h2 id="isha-space-gallery-title" class="isha-sec__title" data-isha-motion="heading"><?php esc_html_e( 'Hình ảnh không gian', 'isha' ); ?></h2>
 				</header>
 			</div>
 			<div class="isha-space-stage" data-isha-space-stage>
@@ -203,44 +202,41 @@ $isha_has_intro       = ( ! empty( $isha_intro['content'] ) || ! empty( $isha_in
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $isha_others ) : ?>
-		<section class="isha-sec isha-space-more" data-tone="afternoon" aria-labelledby="isha-space-more-title">
-			<div class="isha-wrap">
-				<header class="isha-sec__head">
-					<h2 id="isha-space-more-title" class="isha-sec__title"><?php esc_html_e( 'Không gian khác', 'isha' ); ?></h2>
-				</header>
-				<ul class="isha-space-more__list" role="list">
-					<?php foreach ( $isha_others as $isha_other ) : ?>
-						<?php
-						$isha_other_img = isha_home_image(
-							(int) $isha_other['image'],
-							array(
-								'size'       => 'isha-frame',
-								'sizes'      => '(max-width: 700px) 80vw, 30vw',
-								'class'      => 'isha-space-more__img',
-								'decorative' => true,
-							)
-						);
-						?>
-						<li class="isha-space-more__item">
-							<a class="isha-space-more__card" href="<?php echo esc_url( (string) $isha_other['url'] ); ?>">
-								<span class="isha-space-more__frame isha-r-45">
-									<?php
-									if ( '' !== $isha_other_img ) {
-										echo $isha_other_img; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape.
-									}
-									?>
-								</span>
-								<span class="isha-space-more__name"><?php echo esc_html( (string) $isha_other['title'] ); ?></span>
-								<?php if ( '' !== (string) $isha_other['subtitle'] ) : ?>
-									<span class="isha-space-more__sub"><?php echo esc_html( (string) $isha_other['subtitle'] ); ?></span>
-								<?php endif; ?>
-							</a>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-				<?php if ( '' !== $isha_list_url ) : ?>
-					<p class="isha-space-more__all"><a class="isha-link" href="<?php echo esc_url( $isha_list_url ); ?>"><?php esc_html_e( 'Xem tất cả không gian', 'isha' ); ?></a></p>
+	<?php
+	// Không gian khác (3/12/2026): đúng một khu vực kế tiếp. Ảnh tràn ra mép phải màn hình. Ảnh là liên kết phụ, không vào thứ tự Tab
+	// (nút "Xem chi tiết không gian" là liên kết chính). Thiếu ảnh thì khối chỉ còn chữ.
+	$isha_other_img  = '';
+	$isha_other_url  = '';
+	$isha_other_desc = '';
+	if ( ! empty( $isha_other ) ) {
+		$isha_other_img  = isha_home_image(
+			(int) $isha_other['image'],
+			array(
+				'size'       => 'isha-hero',
+				'sizes'      => '(max-width: 900px) 100vw, 60vw',
+				'class'      => 'isha-space-more__img',
+				'decorative' => true,
+			)
+		);
+		$isha_other_url  = (string) $isha_other['url'];
+		$isha_other_desc = '' !== (string) $isha_other['summary'] ? (string) $isha_other['summary'] : (string) $isha_other['subtitle'];
+	}
+	?>
+	<?php if ( ! empty( $isha_other ) ) : ?>
+		<section class="isha-sec isha-space-more<?php echo '' === $isha_other_img ? ' isha-space-more--text' : ''; ?>" data-tone="afternoon" aria-labelledby="isha-space-more-eyebrow isha-space-more-title">
+			<div class="isha-space-more__grid">
+				<div class="isha-space-more__body">
+					<p id="isha-space-more-eyebrow" class="isha-label isha-space-more__eyebrow" data-isha-motion="eyebrow"><?php esc_html_e( 'Khám phá không gian khác', 'isha' ); ?></p>
+					<h2 id="isha-space-more-title" class="isha-space-more__title" data-isha-motion="heading"><?php echo esc_html( (string) $isha_other['title'] ); ?></h2>
+					<?php if ( '' !== $isha_other_desc ) : ?>
+						<p class="isha-space-more__desc" data-isha-motion="text"><?php echo esc_html( $isha_other_desc ); ?></p>
+					<?php endif; ?>
+					<p class="isha-space-more__action" data-isha-motion="cta"><a class="isha-btn isha-btn--ghost" href="<?php echo esc_url( $isha_other_url ); ?>"><?php esc_html_e( 'Xem chi tiết không gian', 'isha' ); ?></a></p>
+				</div>
+				<?php if ( '' !== $isha_other_img ) : ?>
+					<a class="isha-space-more__media" href="<?php echo esc_url( $isha_other_url ); ?>" tabindex="-1" aria-hidden="true" data-isha-motion="image" data-isha-inner="none">
+						<?php echo $isha_other_img; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
+					</a>
 				<?php endif; ?>
 			</div>
 		</section>

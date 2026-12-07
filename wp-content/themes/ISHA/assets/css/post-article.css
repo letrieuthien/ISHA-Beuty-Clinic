@@ -61,6 +61,13 @@ html:has(.isha-art__viewer[open]) {
 	display: none;
 }
 
+/* Màn hình lớn (ngoài chế độ gọn, đúng phần bù của mốc 900px / 560px): không có thanh tiến trình. post-article.js cũng không đo ở đó. */
+@media (min-width: 901px) and (min-height: 561px) {
+	.isha-home .isha-art__progress {
+		display: none;
+	}
+}
+
 .isha-home .isha-art__progress > span {
 	display: block;
 	height: 100%;
@@ -522,6 +529,11 @@ html:has(.isha-art__viewer[open]) {
 
 .isha-home .isha-art__toc-m[open] .isha-art__toc-m-icon::after {
 	transform: rotate(0deg);
+}
+
+/* Đang thu lại (JS thêm .is-closing): chevron quay ngay từ đầu, không đợi hết chuyển động. */
+.isha-home .isha-art__toc-m.is-closing .isha-art__toc-m-icon::after {
+	transform: rotate(90deg);
 }
 
 .isha-home .isha-art__toc-m .isha-art__toc-list {
@@ -1114,6 +1126,144 @@ html:has(.isha-art__viewer[open]) {
 	}
 }
 
+/* Bài viết liên quan của tin tức (modifier --news; khối sự kiện giữ nguyên): khối phải đầu mục gồm lead và nút chính của theme; thẻ có
+   tóm tắt, dòng chuyên mục · ngày (chấm tròn), và dòng "Đọc bài" có đường kẻ vàng mảnh. Rê chuột vào thẻ: vạch vàng chạy ngang đè lên đường kẻ. */
+/* Đầu mục dùng cùng lưới ba cột với hàng thẻ: khối phải bắt đầu đúng mép trái của thẻ thứ ba. */
+.isha-home .isha-art__related--news .isha-art__related-head {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: end;
+	column-gap: clamp(24px, 3vw, 40px);
+	row-gap: 12px;
+}
+
+.isha-home .isha-art__related--news .isha-art__related-intro {
+	grid-column: 1 / span 2;
+}
+
+.isha-home .isha-art__related-side {
+	display: grid;
+	justify-items: start;
+	gap: 20px;
+}
+
+.isha-home .isha-art__related-lead {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 1.6;
+	text-wrap: balance;
+	color: color-mix(in srgb, var(--tone-fg) 78%, transparent);
+}
+
+.isha-home .isha-art__related--news .isha-art__tile {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.isha-home .isha-art__tile-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+}
+
+.isha-home .isha-art__tile-cat {
+	font-size: 0.9375rem;
+	color: var(--tone-ink);
+}
+
+/* Dấu chấm tròn ngăn chuyên mục và ngày (thay cho dấu thoi). */
+.isha-home .isha-art__tile-dot {
+	flex: none;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: var(--tone-accent);
+}
+
+.isha-home .isha-art__tile-date {
+	color: color-mix(in srgb, var(--tone-fg) 70%, transparent);
+}
+
+.isha-home .isha-art__tile-excerpt {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 0.9375rem;
+	line-height: 1.65;
+	color: color-mix(in srgb, var(--tone-fg) 78%, transparent);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Dòng "Đọc bài": đường kẻ dưới là --art-gold-rule; vạch vàng nằm đè lên đúng vị trí đường kẻ (bottom: -1px). Dòng đẩy xuống đáy thẻ để các thẻ cùng hàng thẳng nhau. */
+.isha-home .isha-art__tile-more {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: auto;
+	padding-block: 14px 12px;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	font-size: 0.9375rem;
+	letter-spacing: 0.02em;
+	line-height: 1.5;
+	color: var(--tone-ink);
+	border-bottom: 1px solid var(--art-gold-rule);
+}
+
+.isha-home .isha-art__tile-more::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 1px;
+	background-color: var(--isha-gold);
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-art__tile-more::after {
+		transition: transform 600ms var(--isha-ease-out);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.isha-home .isha-art__tile:hover .isha-art__tile-more::after {
+		transform: scaleX(1);
+	}
+
+	.isha-home .isha-art__tile:hover .isha-art__tile-more .isha-art__arrow {
+		transform: translateX(4px);
+	}
+
+	/* Tin tức: không gạch chân tiêu đề khi rê chuột (khối sự kiện giữ nguyên). */
+	.isha-home .isha-art__related--news .isha-art__tile:hover .isha-art__tile-title a {
+		text-decoration: none;
+	}
+}
+
+/* Tin tức: viền vàng 1px cố định quanh ảnh bài viết. Lớp ::before (vệt quét khi rê chuột) nằm trên, z-index 2. */
+.isha-home .isha-art__related--news .isha-art__tile-media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border: 1px solid var(--isha-gold);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+/* Hiện khi cuộn tới (tin tức, sự kiện): post-article.js gắn data-isha-motion lên từng khối dưới đầu bài; hệ GSAP (isha-reveal.js/css) diễn.
+   Cơ chế cũ (data-art-reveal, 0,35s ease-in-out, .is-revealed) và nhịp riêng của cảnh kết đã gỡ. */
+
 /* Cảnh kết của trang chủ ([isha_home_cta]) in sau bài: đường kẻ mảnh ở cạnh dưới để tách nhịp trước khi nối vào chân trang cùng nền night. */
 body:has(.isha-art) .isha-home-cta {
 	border-bottom: 1px solid var(--art-gold-rule, color-mix(in srgb, var(--isha-gold) 22%, transparent));
@@ -1295,6 +1445,20 @@ body:has(.isha-art) .isha-home-cta {
 
 	.isha-home .isha-art__bridge {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Tin tức: đầu mục xếp một cột; mũi tên của "Đọc bài" nằm sát chữ thay vì dạt về mép thẻ. */
+	.isha-home .isha-art__related--news .isha-art__related-head {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.isha-home .isha-art__related--news .isha-art__related-intro {
+		grid-column: auto;
+	}
+
+	.isha-home .isha-art__related--news .isha-art__tile-more {
+		justify-content: flex-start;
+		gap: 0;
 	}
 
 	/* Thẻ liên quan: hàng vuốt ngang bắt điểm dừng, mỗi thẻ rộng khoảng 82% màn hình để lộ mép bài kế tiếp. */

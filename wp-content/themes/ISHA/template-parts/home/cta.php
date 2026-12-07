@@ -94,7 +94,7 @@ if ( $isha_logo_id > 0 && wp_attachment_is_image( $isha_logo_id ) ) {
 isha_home_section_open( 'cta', $isha_has_media ? 'isha-home-cta--media' : '' );
 ?>
 	<?php if ( $isha_has_media ) : ?>
-		<div class="isha-home-cta__media" aria-hidden="true">
+		<div class="isha-home-cta__media" aria-hidden="true" data-isha-parallax="5">
 			<?php echo $isha_bg_image; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
 			<?php if ( '' !== $isha_video_url ) : ?>
 				<video class="isha-home-cta__video" muted playsinline loop preload="none" data-src="<?php echo esc_url( $isha_video_url ); ?>" data-type="<?php echo esc_attr( $isha_video_mime ); ?>" hidden></video>
@@ -109,23 +109,23 @@ isha_home_section_open( 'cta', $isha_has_media ? 'isha-home-cta--media' : '' );
 			<?php isha_home_wordmark( array( 'class' => 'isha-home-cta__wordmark', 'ids' => false ) ); ?>
 		<?php endif; ?>
 
-		<h2 class="isha-accent isha-home-cta__title" id="<?php echo esc_attr( isha_home_title_id( 'cta' ) ); ?>"><?php echo esc_html( $isha_title ); ?></h2>
+		<h2 class="isha-accent isha-home-cta__title" id="<?php echo esc_attr( isha_home_title_id( 'cta' ) ); ?>" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 
 		<?php if ( '' !== $isha_desc ) : ?>
-			<div class="isha-home-cta__desc">
+			<div class="isha-home-cta__desc" data-isha-motion="text">
 				<?php isha_home_p( $isha_desc, 'isha-lead isha-home-cta__text' ); ?>
 			</div>
 		<?php endif; ?>
 
 		<?php if ( $isha_has_actions ) : ?>
-			<div class="isha-home-cta__actions">
+			<div class="isha-home-cta__actions" data-isha-motion="cta">
 				<?php isha_home_button( __( 'Đặt lịch tư vấn riêng', 'isha' ), $isha_booking, 'primary', array( 'class' => 'isha-sheen' ) ); ?>
 				<?php isha_home_button( __( 'Nhắn Zalo', 'isha' ), $isha_zalo, 'ghost', array( 'target' => '_blank', 'rel' => 'noopener noreferrer' ) ); ?>
 			</div>
 		<?php endif; ?>
 
 		<?php if ( '' !== esc_url( $isha_tel_url ) ) : ?>
-			<a class="isha-home-cta__hotline" href="<?php echo esc_url( $isha_tel_url ); ?>">
+			<a class="isha-home-cta__hotline" data-isha-motion="text" href="<?php echo esc_url( $isha_tel_url ); ?>">
 				<span class="isha-label isha-home-cta__hotline-label"><?php esc_html_e( 'Gọi hotline', 'isha' ); ?></span>
 				<?php if ( '' !== $isha_phone ) : ?>
 					<span class="isha-home-cta__number"><?php echo esc_html( $isha_phone ); ?></span>

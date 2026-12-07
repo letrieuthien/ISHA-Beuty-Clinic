@@ -18,7 +18,7 @@ while ( have_posts() ) :
 	the_post();
 	isha_page_banner();
 	?>
-	<section class="section">
+	<section class="section isha-deco">
 		<div class="container">
 			<?php if ( get_the_content() ) : ?>
 				<div class="entry-content container--narrow policies-intro"><?php the_content(); ?></div>

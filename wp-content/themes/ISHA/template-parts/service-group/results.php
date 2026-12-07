@@ -41,7 +41,7 @@ $isha_sg_total = count( $isha_sg_items );
 <section id="hieu-qua-lieu-trinh" class="isha-sec isha-sg-results<?php echo $isha_sg_total > 1 ? '' : ' isha-sg-results--solo'; ?><?php echo $isha_sg_aside ? ' isha-sg-results--aside' : ''; ?>" data-tone="dusk" aria-labelledby="isha-sg-results-title">
 	<div class="isha-wrap">
 		<div class="isha-sec__head isha-sg-results__head">
-			<h2 id="isha-sg-results-title" class="isha-sec__title isha-sg-results__title"><?php esc_html_e( 'Hiệu quả liệu trình', 'isha' ); ?></h2>
+			<h2 id="isha-sg-results-title" class="isha-sec__title isha-sg-results__title" data-isha-motion="heading"><?php esc_html_e( 'Hiệu quả liệu trình', 'isha' ); ?></h2>
 			<?php isha_home_p( $isha_sg_desc, 'isha-lead isha-sg-results__lead' ); ?>
 		</div>
 

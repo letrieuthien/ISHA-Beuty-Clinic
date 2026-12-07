@@ -41,7 +41,7 @@ if ( $isha_sg_count ) {
 <section id="gioi-thieu-dich-vu" class="<?php echo esc_attr( $isha_sg_classes ); ?>" data-tone="day" aria-labelledby="isha-sg-intro-title">
 	<div class="isha-wrap isha-sg-intro__grid">
 		<div class="isha-sg-intro__aside">
-			<h2 id="isha-sg-intro-title" class="isha-sec__title isha-sg-intro__title"><?php esc_html_e( 'Giới thiệu dịch vụ', 'isha' ); ?></h2>
+			<h2 id="isha-sg-intro-title" class="isha-sec__title isha-sg-intro__title" data-isha-motion="heading"><?php esc_html_e( 'Giới thiệu dịch vụ', 'isha' ); ?></h2>
 		</div>
 
 		<?php if ( '' !== $isha_sg_lead ) : ?>

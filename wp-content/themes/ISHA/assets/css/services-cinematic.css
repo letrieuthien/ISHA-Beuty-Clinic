@@ -217,8 +217,8 @@
 	outline-color: var(--isha-gold-ink);
 }
 
-/* Desktop: tiêu đề trên cùng bên trái (đặc tả v3 mục 5.4), canh theo lề nội dung của trang. */
-@media (min-width: 768px) {
+/* Desktop (trên 900px và cao trên 560px, mốc theme): tiêu đề trên cùng bên trái (đặc tả v3 mục 5.4), canh theo lề nội dung của trang. */
+@media (min-width: 900.02px) and (min-height: 560.02px) {
 	.isha-home .isha-svc.is-enhanced .isha-svc__head {
 		justify-items: start;
 		text-align: left;

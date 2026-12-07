@@ -128,9 +128,9 @@ isha_home_section_open( 'events' );
 	<div class="isha-wrap">
 		<header class="isha-sec__head isha-events__head">
 			<div class="isha-events__intro">
-				<h2 id="<?php echo esc_attr( isha_home_title_id( 'events' ) ); ?>" class="isha-sec__title"><?php echo esc_html( $isha_title ); ?></h2>
+				<h2 id="<?php echo esc_attr( isha_home_title_id( 'events' ) ); ?>" class="isha-sec__title" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 				<?php if ( '' !== $isha_lead ) : ?>
-					<p class="isha-lead"><?php echo esc_html( $isha_lead ); ?></p>
+					<p class="isha-lead" data-isha-motion="text"><?php echo esc_html( $isha_lead ); ?></p>
 				<?php endif; ?>
 			</div>
 			<?php if ( $isha_types ) : ?>
@@ -144,7 +144,7 @@ isha_home_section_open( 'events' );
 		</header>
 
 		<div class="isha-events__layout" data-isha-events<?php echo $isha_types ? ' data-status="' . esc_attr__( 'Đang hiển thị %d sự kiện', 'isha' ) . '"' : ''; ?>>
-			<div class="isha-events__stage" aria-hidden="true">
+			<div class="isha-events__stage" aria-hidden="true" data-isha-motion="image" data-isha-inner="none">
 				<div class="isha-events__frame">
 					<?php foreach ( $isha_events as $isha_event ) : ?>
 						<?php
@@ -175,7 +175,7 @@ isha_home_section_open( 'events' );
 			</div>
 
 			<div class="isha-events__side">
-				<ul class="isha-events__list" role="list">
+				<ul class="isha-events__list" role="list" data-isha-motion="list">
 					<?php foreach ( $isha_events as $isha_event ) : ?>
 						<?php
 						// Giờ và địa điểm: một dòng "18:00 – 20:00 · Địa điểm"; thiếu phần nào bỏ phần đó.
@@ -235,7 +235,7 @@ isha_home_section_open( 'events' );
 
 			<?php if ( '' !== $isha_archive ) : ?>
 				<?php // Nút nằm ngoài cột danh sách: desktop chia đôi thì đứng dưới khung ảnh, góc trái; thẻ dọc thì đứng sau danh sách. ?>
-				<p class="isha-events__all"><?php isha_home_button( $isha_all, $isha_archive, 'primary' ); ?></p>
+				<p class="isha-events__all" data-isha-motion="cta"><?php isha_home_button( $isha_all, $isha_archive, 'primary' ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>

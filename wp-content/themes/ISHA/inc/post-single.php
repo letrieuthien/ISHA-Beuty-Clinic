@@ -271,13 +271,15 @@ function isha_post_single_event_cover_id( $post ) {
 
 /**
  * Một thẻ của khối bài liên quan: ảnh ngang 16:10 (sự kiện: ảnh đại diện, chưa có thì ảnh dọc), nhãn, tiêu đề, dòng phụ; sự kiện kèm trạng thái
- * (`state`: upcoming | ongoing | past | '') cho nhãn trạng thái trên ảnh.
+ * (`state`: upcoming | ongoing | past | '') cho nhãn trạng thái trên ảnh. Tin tức có thêm `excerpt` (tóm tắt ngắn, lấy từ cùng nguồn với
+ * tóm tắt đầu bài; rỗng với sự kiện).
  *
  * @param WP_Post $post Bài.
- * @return array{id:int,title:string,url:string,image:int,label:string,meta:string,state:string}
+ * @return array{id:int,title:string,url:string,image:int,label:string,meta:string,state:string,excerpt:string}
  */
 function isha_post_single_card( $post ) {
-	$state = '';
+	$state   = '';
+	$excerpt = '';
 	if ( 'isha_event' === $post->post_type ) {
 		$event = isha_post_single_event( $post->ID );
 		$term  = isha_post_single_term( $post, 'isha_event_type' );
@@ -285,18 +287,20 @@ function isha_post_single_card( $post ) {
 		$state = $event['state'];
 		$image = isha_post_single_event_cover_id( $post );
 	} else {
-		$term  = isha_post_single_term( $post, 'isha_article_cat' );
-		$meta  = get_the_date( 'd/m/Y', $post );
-		$image = isha_post_single_cover_id( $post );
+		$term    = isha_post_single_term( $post, 'isha_article_cat' );
+		$meta    = get_the_date( 'd/m/Y', $post );
+		$image   = isha_post_single_cover_id( $post );
+		$excerpt = function_exists( 'isha_editorial_summary' ) ? wp_trim_words( isha_editorial_summary( $post ), 22, '…' ) : '';
 	}
 	return array(
-		'id'    => (int) $post->ID,
-		'title' => wp_strip_all_tags( get_the_title( $post ) ),
-		'url'   => (string) get_permalink( $post ),
-		'image' => $image,
-		'label' => $term['name'],
-		'meta'  => (string) $meta,
-		'state' => $state,
+		'id'      => (int) $post->ID,
+		'title'   => wp_strip_all_tags( get_the_title( $post ) ),
+		'url'     => (string) get_permalink( $post ),
+		'image'   => $image,
+		'label'   => $term['name'],
+		'meta'    => (string) $meta,
+		'state'   => $state,
+		'excerpt' => (string) $excerpt,
 	);
 }
 
@@ -498,3 +502,33 @@ function isha_post_single_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'isha_post_single_assets', 20 );
+
+/**
+ * Trang danh sách Sự kiện (slug danh-sach-su-kien, mẫu page-danh-sach-su-kien.php), đã xuất bản. Nhớ trong request.
+ *
+ * @return WP_Post|false
+ */
+function isha_event_list_page() {
+	static $memo = null;
+	if ( null === $memo ) {
+		$page = get_page_by_path( 'danh-sach-su-kien', OBJECT, 'page' );
+		$memo = ( $page instanceof WP_Post && 'publish' === $page->post_status ) ? $page : false;
+	}
+	return $memo;
+}
+
+/**
+ * Menu: ở trang chi tiết Sự kiện (single-isha_event), mục "Sự kiện" trên header được đánh dấu là mục cha của trang đang xem
+ * (current-menu-ancestor, current-menu-parent), giống Dịch vụ và Không gian. WordPress chỉ tô sáng trang danh sách, không tô sáng bài chi tiết.
+ *
+ * @param string[] $classes Class của mục menu.
+ * @param WP_Post  $item    Mục menu.
+ * @return string[]
+ */
+function isha_event_menu_ancestor( $classes, $item ) {
+	if ( ! is_singular( 'isha_event' ) ) {
+		return $classes;
+	}
+	return isha_nav_mark_ancestor( $classes, $item, isha_event_list_page() );
+}
+add_filter( 'nav_menu_css_class', 'isha_event_menu_ancestor', 10, 2 );

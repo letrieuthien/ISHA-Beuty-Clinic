@@ -69,14 +69,15 @@ $isha_at   = array_search( 'space', $isha_ids, true );
 $isha_next = ( false !== $isha_at && isset( $isha_ids[ $isha_at + 1 ] ) ) ? sanitize_key( (string) $isha_ids[ $isha_at + 1 ] ) : '';
 ?>
 	<div class="isha-space__stage" data-isha-space>
-		<header class="isha-space__head">
-			<h2 id="<?php echo esc_attr( isha_home_title_id( 'space' ) ); ?>" class="isha-sec__title isha-space__title"><?php echo esc_html( $isha_title ); ?></h2>
-			<span class="isha-space__rule" aria-hidden="true"></span>
+		<?php // Chữ đầu section hiện theo cue "space" (home.js phát khi rèm mở, hoặc khi khối vào khung nhìn ở chế độ thường); data-isha-delay: đợi rèm kéo tới giữa. ?>
+		<header class="isha-space__head" data-isha-delay="0.35">
+			<h2 id="<?php echo esc_attr( isha_home_title_id( 'space' ) ); ?>" class="isha-sec__title isha-space__title" data-isha-motion="heading" data-isha-cue="space"><?php echo esc_html( $isha_title ); ?></h2>
+			<span class="isha-space__rule" aria-hidden="true" data-isha-motion="line" data-isha-origin="left" data-isha-cue="space"></span>
 			<?php if ( '' !== $isha_lead ) : ?>
-				<p class="isha-space__lead"><?php echo esc_html( $isha_lead ); ?></p>
+				<p class="isha-space__lead" data-isha-motion="text" data-isha-cue="space"><?php echo esc_html( $isha_lead ); ?></p>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_all && '' !== $isha_all_lb ) : ?>
-				<p class="isha-space__cta"><?php isha_home_button( $isha_all_lb, $isha_all, 'primary' ); ?></p>
+				<p class="isha-space__cta" data-isha-motion="cta" data-isha-cue="space"><?php isha_home_button( $isha_all_lb, $isha_all, 'primary' ); ?></p>
 			<?php endif; ?>
 		</header>
 

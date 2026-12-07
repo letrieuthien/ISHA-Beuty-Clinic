@@ -3,7 +3,7 @@
    Một stylesheet dùng chung cho hai trang; markup: template-parts/editorial/list.php và tile.php; dữ liệu: inc/editorial-list.php.
    Chỉ dùng biến thương hiệu ở :root của main.css (không có mã màu mới) và các class chung sẵn có (.container, .section,
    .section__header, .section__title, .btn, .pagination, .page-numbers, .entry-content). Không có JavaScript: tab chuyên mục và phân
-   trang là liên kết thường, hover và hoạt ảnh xuất hiện đều bằng CSS (transition, @keyframes, scroll-driven animation).
+   trang là liên kết thường, hover bằng CSS (transition), hoạt ảnh nhãn bằng @keyframes; ô và tiêu đề hiện khi cuộn bằng hệ GSAP chung (isha-reveal.js).
 
    Cấu trúc ô (class cấu trúc): hero (ảnh tràn + mảng tối), stack (ảnh lớn trên), side (ảnh trái), cover (ảnh tràn, chữ đè lên),
    strip (dải ảnh mỏng trên). Mỗi nhóm 3 bài dùng 3 cấu trúc khác nhau.
@@ -175,7 +175,7 @@
 .isha-bento__tile--strip .isha-bento__summary { -webkit-line-clamp: 2; line-clamp: 2; }
 
 /* Hover (chỉ thiết bị có chuột): ô nhấc nhẹ, ảnh phóng chậm, tiêu đề đổi màu / gạch chân */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.isha-bento__tile:hover { translate: 0 -4px; }
 	.isha-bento__tile:hover .isha-bento__img { scale: 1.06; }
 	.isha-bento__tile:hover .isha-bento__link { color: var(--isha-gold-ink); }
@@ -196,16 +196,27 @@
 	animation: isha-bento-rise 760ms var(--isha-ease-out) backwards;
 	animation-delay: calc(var(--i, 0) * 80ms);
 }
-/* Trình duyệt hỗ trợ scroll-driven animation: các ô nằm dưới màn hình đầu (data-reveal="scroll") hiện khi cuộn tới.
-   fill-mode forwards (không dùng backwards): ô còn ngoài khung nhìn ở trạng thái bình thường (nên in ấn, chụp toàn trang, công cụ
-   đọc trang vẫn thấy đủ nội dung) và chỉ bắt đầu từ trạng thái ẩn đúng lúc mép ô chạm khung nhìn, nên người cuộn vẫn thấy hiện dần. */
-@supports (animation-timeline: view()) {
-	.isha-bento [data-reveal="scroll"] {
-		animation-delay: 0s;
-		animation-fill-mode: forwards;
-		animation-timeline: view();
-		animation-range: entry 0% entry 45%;
-	}
+/* Hiện khi vào khung nhìn: hệ GSAP chung (assets/js/isha-reveal.js). Ô dưới màn hình đầu có data-isha-motion="card" (lô so le 0,12 giây),
+   nhãn có "eyebrow", tiêu đề có "heading". Nhãn đã có data-isha-motion thì bỏ hoạt ảnh nhãn ở trên để hai cơ chế không tranh nhau
+   opacity/transform. Không JS hoặc giảm chuyển động: nội dung hiện tĩnh. */
+.isha-bento__label[data-isha-motion] {
+	animation: none;
+}
+
+/* Đường kẻ dưới tiêu đề trang (màu --isha-gold, #8e6837): phần tử riêng để hiện cùng tiêu đề (data-isha-motion="line"), thay ::after
+   của .section__title. Khoảng cách giữ như cũ: 14px trên, 2px kẻ, 18px dưới. */
+.isha-bento-page .section__title {
+	padding-bottom: 0;
+}
+.isha-bento-page .section__title::after {
+	content: none;
+}
+.isha-bento-page__rule {
+	display: block;
+	width: 48px;
+	height: 2px;
+	margin: 14px auto 18px;
+	background: var(--isha-gold);
 }
 
 /* Tablet 641–1099px: lưới 2 cột. Hero và nhãn chiếm cả hàng; ô đầu của nhóm lẻ (3 hoặc 1 bài) chiếm cả hàng. -------- */

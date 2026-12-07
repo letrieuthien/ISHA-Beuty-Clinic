@@ -27,7 +27,7 @@ if ( ! $isha_cmp_items ) {
 $isha_cmp_valuetext = __( '%1$d%% ảnh trước, %2$d%% ảnh sau', 'isha' );
 
 // Icon FOCUS-MINDFUL của nút kéo (assets/images/vector-1.svg, đọc qua isha_service_group_handle_icon()), tô gradient vàng kim
-// #FCF6BA → #BF953F theo toạ độ viewBox (userSpaceOnUse: tia ngang/dọc có khung bao rộng 0 nên gradient theo khung bao sẽ không tô được).
+// #EADCBC → #B59466 theo toạ độ viewBox (userSpaceOnUse: tia ngang/dọc có khung bao rộng 0 nên gradient theo khung bao sẽ không tô được).
 // Tệp thiếu thì dùng họa tiết tia nắng dự phòng 16 tia.
 $isha_cmp_grad = $isha_cmp_id . '-ray';
 $isha_cmp_icon = function_exists( 'isha_service_group_handle_icon' ) ? isha_service_group_handle_icon() : array( 'viewbox' => '', 'lines' => '' );
@@ -58,9 +58,9 @@ $isha_cmp_vb = array_map( 'floatval', preg_split( '/\s+/', $isha_cmp_icon['viewb
 		<svg class="isha-sg-ba__sun" viewBox="<?php echo esc_attr( $isha_cmp_icon['viewbox'] ); ?>" aria-hidden="true" focusable="false">
 			<defs>
 				<linearGradient id="<?php echo esc_attr( $isha_cmp_grad ); ?>" gradientUnits="userSpaceOnUse" x1="<?php echo esc_attr( (string) $isha_cmp_vb[0] ); ?>" y1="<?php echo esc_attr( (string) $isha_cmp_vb[1] ); ?>" x2="<?php echo esc_attr( (string) ( $isha_cmp_vb[0] + $isha_cmp_vb[2] ) ); ?>" y2="<?php echo esc_attr( (string) ( $isha_cmp_vb[1] + $isha_cmp_vb[3] ) ); ?>">
-					<stop offset="0" stop-color="#FCF6BA"/>
+					<stop offset="0" stop-color="#EADCBC"/>
 					<stop offset="0.55" stop-color="#E6C77A"/>
-					<stop offset="1" stop-color="#BF953F"/>
+					<stop offset="1" stop-color="#B59466"/>
 				</linearGradient>
 			</defs>
 			<g class="isha-sg-ba__rays" stroke="url(#<?php echo esc_attr( $isha_cmp_grad ); ?>)" stroke-linecap="round" fill="none"><?php echo $isha_cmp_icon['lines']; // phpcs:ignore WordPress.Security.EscapeOutput -- chỉ gồm <line> với toạ độ số do sprintf %f dựng. ?></g>

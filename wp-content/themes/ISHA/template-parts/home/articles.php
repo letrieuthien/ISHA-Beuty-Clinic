@@ -114,45 +114,45 @@ if ( '' === $isha_feat_media ) {
 
 isha_home_section_open( 'articles' );
 ?>
-	<header class="isha-articles__head" data-isha-reveal>
+	<header class="isha-articles__head">
 		<?php if ( '' !== $isha_eyebrow ) : ?>
-			<p class="isha-label isha-articles__eyebrow"><?php echo esc_html( $isha_eyebrow ); ?></p>
+			<p class="isha-label isha-articles__eyebrow" data-isha-motion="eyebrow"><?php echo esc_html( $isha_eyebrow ); ?></p>
 		<?php endif; ?>
-		<h2 id="<?php echo esc_attr( isha_home_title_id( 'articles' ) ); ?>" class="isha-sec__title isha-articles__heading"><?php echo esc_html( $isha_title ); ?></h2>
+		<h2 id="<?php echo esc_attr( isha_home_title_id( 'articles' ) ); ?>" class="isha-sec__title isha-articles__heading" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 	</header>
 
 	<?php if ( '' !== $isha_archive ) : ?>
-		<p class="isha-articles__all" data-isha-reveal>
+		<p class="isha-articles__all" data-isha-motion="cta">
 			<a class="isha-btn isha-btn--ghost isha-articles__more" href="<?php echo esc_url( $isha_archive ); ?>"><span><?php echo esc_html( $isha_all ); ?></span><?php echo $isha_arrow; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG tĩnh. ?></a>
 		</p>
 	<?php endif; ?>
 
-	<article class="isha-articles__feature" data-isha-reveal>
-		<div class="isha-articles__frame isha-articles__frame--wide" aria-hidden="true">
+	<article class="isha-articles__feature">
+		<div class="isha-articles__frame isha-articles__frame--wide" aria-hidden="true" data-isha-motion="image">
 			<?php echo $isha_feat_media; // phpcs:ignore WordPress.Security.EscapeOutput -- ảnh do isha_home_image() và khối giữ chỗ do isha_home_placeholder() dựng, đã escape. ?>
 		</div>
 
 		<div class="isha-articles__body">
 			<?php if ( '' !== $isha_feat['category'] ) : ?>
-				<p class="isha-label isha-articles__cat"><?php echo esc_html( $isha_feat['category'] ); ?></p>
+				<p class="isha-label isha-articles__cat" data-isha-motion="eyebrow"><?php echo esc_html( $isha_feat['category'] ); ?></p>
 			<?php endif; ?>
-			<h3 class="isha-articles__title isha-articles__title--lead"><?php echo esc_html( $isha_feat['title'] ); ?></h3>
+			<h3 class="isha-articles__title isha-articles__title--lead" data-isha-motion="heading"><?php echo esc_html( $isha_feat['title'] ); ?></h3>
 			<?php if ( '' !== $isha_feat['excerpt'] ) : ?>
-				<p class="isha-text isha-articles__excerpt"><?php echo esc_html( $isha_feat['excerpt'] ); ?></p>
+				<p class="isha-text isha-articles__excerpt" data-isha-motion="text"><?php echo esc_html( $isha_feat['excerpt'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_feat['date'] ) : ?>
-				<p class="isha-label isha-articles__date"><?php echo esc_html( $isha_feat['date'] ); ?></p>
+				<p class="isha-label isha-articles__date" data-isha-motion="eyebrow"><?php echo esc_html( $isha_feat['date'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( '' !== $isha_feat['url'] ) : ?>
-				<a class="isha-btn isha-btn--primary isha-articles__cta" href="<?php echo esc_url( $isha_feat['url'] ); ?>"><span><?php esc_html_e( 'Đọc bài viết', 'isha' ); ?></span><span class="isha-sr">: <?php echo esc_html( $isha_feat['title'] ); ?></span><?php echo $isha_arrow; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG tĩnh. ?></a>
+				<a class="isha-btn isha-btn--primary isha-articles__cta" data-isha-motion="cta" href="<?php echo esc_url( $isha_feat['url'] ); ?>"><span><?php esc_html_e( 'Đọc bài viết', 'isha' ); ?></span><span class="isha-sr">: <?php echo esc_html( $isha_feat['title'] ); ?></span><?php echo $isha_arrow; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG tĩnh. ?></a>
 			<?php endif; ?>
 		</div>
 	</article>
 
 	<?php if ( $isha_list ) : ?>
-		<div class="isha-articles__rule" aria-hidden="true"></div>
+		<div class="isha-articles__rule" aria-hidden="true" data-isha-motion="line"></div>
 
-		<div class="isha-row isha-articles__row" data-isha-row data-isha-reveal>
+		<div class="isha-row isha-articles__row" data-isha-row>
 			<ul class="isha-row__track isha-articles__track" role="list" tabindex="0" aria-label="<?php echo esc_attr__( 'Tin tức khác', 'isha' ); ?>">
 				<?php foreach ( $isha_list as $isha_item ) : ?>
 					<?php
@@ -170,7 +170,7 @@ isha_home_section_open( 'articles' );
 					}
 					?>
 					<li class="isha-row__item isha-articles__item">
-						<article class="isha-articles__card">
+						<article class="isha-articles__card" data-isha-motion="card">
 							<div class="isha-articles__frame isha-articles__frame--card" aria-hidden="true">
 								<?php echo $isha_thumb; // phpcs:ignore WordPress.Security.EscapeOutput -- như trên. ?>
 							</div>

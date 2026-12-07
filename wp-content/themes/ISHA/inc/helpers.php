@@ -202,3 +202,36 @@ function isha_do_shortcode( $tag, $atts = array() ) {
 	}
 	return do_shortcode( '[' . $tag . ' ' . implode( ' ', $parts ) . ']' );
 }
+
+/**
+ * Mục menu có trỏ tới trang này không: so ID (mục kiểu "Trang") hoặc URL (mục "Liên kết tự tạo").
+ *
+ * @param WP_Post $item Mục menu (nav_menu_css_class).
+ * @param WP_Post $page Trang đích; false nếu chưa có trang.
+ * @return bool
+ */
+function isha_nav_item_points_to_page( $item, $page ) {
+	if ( ! $page instanceof WP_Post ) {
+		return false;
+	}
+	if ( 'post_type' === $item->type && 'page' === $item->object ) {
+		return (int) $page->ID === (int) $item->object_id;
+	}
+	return 'custom' === $item->type && untrailingslashit( (string) $item->url ) === untrailingslashit( (string) get_permalink( $page ) );
+}
+
+/**
+ * Thêm class mục cha của trang đang xem (current-menu-ancestor, current-menu-parent) cho mục menu trỏ tới trang đích.
+ *
+ * @param string[] $classes Class của mục menu.
+ * @param WP_Post  $item    Mục menu.
+ * @param WP_Post  $page    Trang đích; false nếu chưa có trang.
+ * @return string[]
+ */
+function isha_nav_mark_ancestor( $classes, $item, $page ) {
+	if ( isha_nav_item_points_to_page( $item, $page ) ) {
+		$classes[] = 'current-menu-ancestor';
+		$classes[] = 'current-menu-parent';
+	}
+	return array_values( array_unique( $classes ) );
+}

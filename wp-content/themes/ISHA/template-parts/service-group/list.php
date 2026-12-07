@@ -30,10 +30,10 @@ $isha_sg_cols = ( $isha_sg_n >= 2 && $isha_sg_n <= 4 ) ? $isha_sg_n : 3;
 <section id="lieu-trinh" class="isha-sec isha-sg-list" data-tone="day" aria-labelledby="isha-sg-list-title">
 	<div class="isha-wrap">
 		<div class="isha-sec__head isha-sg-list__head">
-			<h2 id="isha-sg-list-title" class="isha-sec__title"><?php esc_html_e( 'Các liệu trình trong nhóm', 'isha' ); ?></h2>
+			<h2 id="isha-sg-list-title" class="isha-sec__title" data-isha-motion="heading"><?php esc_html_e( 'Các liệu trình trong nhóm', 'isha' ); ?></h2>
 		</div>
 
-		<ul class="isha-sg-list__grid" style="--cols: <?php echo esc_attr( (string) $isha_sg_cols ); ?>" data-count="<?php echo esc_attr( (string) $isha_sg_n ); ?>">
+		<ul class="isha-sg-list__grid" data-isha-motion="list" style="--cols: <?php echo esc_attr( (string) $isha_sg_cols ); ?>" data-count="<?php echo esc_attr( (string) $isha_sg_n ); ?>">
 			<?php foreach ( $isha_sg_list as $isha_sg_k => $isha_sg_it ) : ?>
 				<?php $isha_sg_tid = 'isha-sg-item-' . (int) $isha_sg_it['id']; ?>
 				<li class="isha-sg-list__item">

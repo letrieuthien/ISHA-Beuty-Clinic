@@ -40,7 +40,7 @@ $isha_author  = (string) $isha_d['author'];
 // Tên rất dài (trên 70 ký tự): hạ cỡ chữ để tiêu đề không chiếm quá nhiều dòng.
 $isha_title_class = mb_strlen( (string) $isha_d['title'] ) > 70 ? ' isha-art__title--long' : '';
 ?>
-<div class="isha-home isha-art<?php echo $isha_builder ? ' isha-art--builder' : ''; ?>" data-isha-art>
+<div class="isha-home isha-art<?php echo $isha_builder ? ' isha-art--builder' : ''; ?>" data-isha-art data-isha-kind="article">
 	<div class="isha-art__progress" data-isha-progress aria-hidden="true" hidden><span></span></div>
 
 	<article id="post-<?php echo esc_attr( (string) $isha_id ); ?>" class="isha-art__article">
@@ -115,7 +115,9 @@ $isha_title_class = mb_strlen( (string) $isha_d['title'] ) > 70 ? ' isha-art__ti
 								<span class="isha-art__toc-m-title"><?php esc_html_e( 'Nội dung bài viết', 'isha' ); ?></span>
 								<span class="isha-art__toc-m-icon" aria-hidden="true"></span>
 							</summary>
-							<ol class="isha-art__toc-list" role="list"></ol>
+							<div class="isha-art__toc-m-panel" data-isha-toc-m-panel>
+								<ol class="isha-art__toc-list" role="list"></ol>
+							</div>
 						</details>
 					<?php endif; ?>
 
@@ -226,21 +228,25 @@ $isha_title_class = mb_strlen( (string) $isha_d['title'] ) > 70 ? ' isha-art__ti
 		</div>
 
 		<?php if ( $isha_d['related'] ) : ?>
-			<section class="isha-sec isha-art__related" data-tone="day-warm" aria-labelledby="isha-art-related-title">
+			<section class="isha-sec isha-art__related isha-art__related--news" data-tone="day-warm" aria-labelledby="isha-art-related-title">
 				<div class="isha-wrap">
 					<div class="isha-art__related-head">
-						<div>
+						<div class="isha-art__related-intro">
 							<p class="isha-label isha-art__related-eyebrow"><?php esc_html_e( 'Đọc tiếp', 'isha' ); ?></p>
 							<h2 id="isha-art-related-title" class="isha-sec__title isha-art__related-title"><?php esc_html_e( 'Bài viết liên quan', 'isha' ); ?></h2>
 						</div>
-						<?php if ( '' !== $isha_d['list']['url'] ) : ?>
-							<a class="isha-link" href="<?php echo esc_url( $isha_d['list']['url'] ); ?>"><?php esc_html_e( 'Xem tất cả tin tức', 'isha' ); ?><span class="isha-art__arrow" aria-hidden="true"></span></a>
-						<?php endif; ?>
+						<div class="isha-art__related-side">
+							<p class="isha-art__related-lead"><?php esc_html_e( 'Những bài viết cùng chủ đề và các cập nhật mới nhất từ chúng tôi.', 'isha' ); ?></p>
+							<?php if ( '' !== $isha_d['list']['url'] ) : ?>
+								<a class="isha-btn isha-btn--primary" href="<?php echo esc_url( $isha_d['list']['url'] ); ?>"><?php esc_html_e( 'Xem tất cả tin tức', 'isha' ); ?></a>
+							<?php endif; ?>
+						</div>
 					</div>
 					<ul class="isha-art__cards" role="list">
 						<?php foreach ( $isha_d['related'] as $isha_card ) : ?>
 							<?php
-							$isha_card_meta = trim( $isha_card['label'] . ( '' !== $isha_card['label'] && '' !== $isha_card['meta'] ? ' · ' : '' ) . $isha_card['meta'] );
+							$isha_card_has_cat  = '' !== $isha_card['label'];
+							$isha_card_has_date = '' !== $isha_card['meta'];
 							?>
 							<li class="isha-art__card-item">
 								<article class="isha-art__tile">
@@ -258,10 +264,24 @@ $isha_title_class = mb_strlen( (string) $isha_d['title'] ) > 70 ? ' isha-art__ti
 										);
 										?>
 									</div>
-									<?php if ( '' !== $isha_card_meta ) : ?>
-										<p class="isha-art__tile-meta"><?php echo esc_html( $isha_card_meta ); ?></p>
+									<?php if ( $isha_card_has_cat || $isha_card_has_date ) : ?>
+										<p class="isha-art__tile-meta isha-art__tile-line">
+											<?php if ( $isha_card_has_cat ) : ?>
+												<span class="isha-art__tile-cat"><?php echo esc_html( $isha_card['label'] ); ?></span>
+											<?php endif; ?>
+											<?php if ( $isha_card_has_cat && $isha_card_has_date ) : ?>
+												<span class="isha-art__tile-dot" aria-hidden="true"></span>
+											<?php endif; ?>
+											<?php if ( $isha_card_has_date ) : ?>
+												<span class="isha-art__tile-date"><?php echo esc_html( $isha_card['meta'] ); ?></span>
+											<?php endif; ?>
+										</p>
 									<?php endif; ?>
 									<h3 class="isha-art__tile-title"><a href="<?php echo esc_url( $isha_card['url'] ); ?>"><?php echo esc_html( $isha_card['title'] ); ?></a></h3>
+									<?php if ( '' !== $isha_card['excerpt'] ) : ?>
+										<p class="isha-art__tile-excerpt"><?php echo esc_html( $isha_card['excerpt'] ); ?></p>
+									<?php endif; ?>
+									<span class="isha-art__tile-more" aria-hidden="true"><span><?php esc_html_e( 'Đọc bài', 'isha' ); ?></span><span class="isha-art__arrow"></span></span>
 								</article>
 							</li>
 						<?php endforeach; ?>

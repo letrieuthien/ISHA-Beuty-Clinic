@@ -4,7 +4,7 @@
    Hai trang dùng phong cách trang Giới thiệu (about.css: hero, section kiểu "Câu chuyện nhà sáng lập"). Tệp này chỉ có phần riêng:
    - Dòng thông báo khi chưa có bài.
    - Hình ảnh không gian (bài chi tiết): từ 2/12/2026 là gallery toàn màn hình, nằm ở space-gallery.css (tệp riêng, nạp sau tệp này).
-   - Không gian khác: tối đa 3 thẻ (ảnh 4:5, tên Garamond, tiêu đề nhỏ nghiêng), rê chuột ảnh phóng nhẹ và khung vàng hiện ra.
+   - Không gian khác (3/12/2026): một khu vực kế tiếp, ảnh tràn mép phải, vừa khít một màn hình; rê chuột ảnh phóng nhẹ.
    ========================================================================== */
 
 .isha-home .isha-space-page__empty {
@@ -12,109 +12,144 @@
 	text-align: center;
 }
 
-/* --- Không gian khác ------------------------------------------------------- */
+/* --- Không gian khác (3/12/2026) -------------------------------------------------------------------------------------
+   Khách chốt hai khu vực, nên mục này chỉ có một không gian: nhãn "Khám phá không gian khác" (có chấm vàng), tên không gian (Garamond),
+   mô tả ngắn, nút "Xem chi tiết không gian" (.isha-btn--ghost). Ảnh tràn ra mép phải màn hình: lề trái của cột chữ thẳng hàng với
+   .isha-wrap (--isha-row-pad), lề phải bằng 0. Nền giữ tông afternoon của trang.
+   - Desktop (từ 901px và cao từ 561px): section vừa khít một khung nhìn, nội dung canh giữa dọc.
+   - Chế độ gọn: xếp chồng, chữ trước rồi ảnh tràn phải; chiều cao theo nội dung.
+   - Hiện dần: isha-reveal.js (data-isha-motion trong template-parts/space/single.php): chữ trôi lên lần lượt, ảnh mở từ dưới lên.
+   - Rê chuột vào ảnh: phóng nhẹ 1,05 (chỉ thiết bị có chuột, và khi không giảm chuyển động). */
 .isha-home .isha-space-more {
-	padding-block: clamp(88px, 10vw, 152px);
+	padding-block: clamp(56px, 8vh, 112px);
+	overflow: hidden;
 }
 
-.isha-home .isha-space-more__list {
+.isha-home .isha-space-more__grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: clamp(28px, 4vw, 64px);
-	margin: 0;
-	padding: 0;
-	list-style: none;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	align-items: center;
+	gap: clamp(40px, 6vw, 96px);
+	padding-inline-start: var(--isha-row-pad);
 }
 
-.isha-home .isha-space-more__item {
+.isha-home .isha-space-more--text .isha-space-more__grid {
+	grid-template-columns: minmax(0, 36rem);
+}
+
+.isha-home .isha-space-more__body {
+	display: grid;
+	justify-items: start;
+	gap: clamp(16px, 2.6vh, 28px);
 	min-width: 0;
 }
 
-.isha-home .isha-space-more__card {
-	display: grid;
+/* Nhãn: chữ Garamond của theme (.isha-label) với chấm vàng nhỏ phía trước. */
+.isha-home .isha-space-more__eyebrow {
+	display: inline-flex;
+	align-items: center;
 	gap: 12px;
-	color: inherit;
-	text-decoration: none;
+	letter-spacing: 0.04em;
 }
 
-/* Khung vàng kim mảnh ôm sát ảnh, hiện ra khi rê chuột hoặc focus (như khung lệch của section Founder nhưng không lệch). */
-.isha-home .isha-space-more__frame {
-	position: relative;
-	display: block;
-	overflow: hidden;
-	margin-bottom: 12px;
-	background-color: var(--tone-ph);
-	border-radius: var(--radius);
-}
-
-.isha-home .isha-space-more__frame::after {
+.isha-home .isha-space-more__eyebrow::before {
 	content: "";
-	position: absolute;
-	inset: 10px;
-	border: 1px solid var(--tone-accent);
-	border-image: var(--metal-light) 1;
-	opacity: 0;
-	transition: opacity 600ms var(--isha-ease-out), inset 600ms var(--isha-ease-out);
-	pointer-events: none;
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--tone-accent);
 }
 
-.isha-home .isha-space-more__frame > .isha-img {
-	position: absolute;
-	inset: 0;
-	transition: transform 1200ms var(--isha-ease-out);
-}
-
-.isha-home .isha-space-more__name {
+.isha-home .isha-space-more__title {
+	margin: 0;
 	font-family: var(--font-body);
 	font-weight: 500;
-	font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
-	line-height: 1.2;
+	font-size: var(--isha-fs-accent);
+	line-height: 1.05;
 	text-wrap: balance;
 	overflow-wrap: anywhere;
 	color: var(--tone-fg);
 }
 
-.isha-home .isha-space-more__sub {
-	font-family: var(--font-body);
-	font-style: italic;
-	font-size: var(--isha-fs-body);
-	line-height: 1.5;
+.isha-home .isha-space-more__desc {
+	max-width: 30em;
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: 1.0625rem;
+	line-height: 1.75;
 	text-wrap: pretty;
 	color: var(--tone-soft);
 }
 
-.isha-home .isha-space-more__all {
-	margin: clamp(40px, 5vw, 64px) 0 0;
+.isha-home .isha-space-more__action {
+	margin: 8px 0 0;
 }
 
-.isha-home .isha-space-more__card:focus-visible {
-	outline: 2px solid var(--tone-accent);
-	outline-offset: 6px;
+/* Ảnh: khung kín tới mép phải, cao theo khung nhìn (từ 280px đến 620px). Ảnh lấp đầy khung và cắt giữa. */
+.isha-home .isha-space-more__media {
+	position: relative;
+	display: block;
+	height: clamp(280px, 62vh, 620px);
+	min-width: 0;
+	overflow: hidden;
+	background-color: var(--tone-ph);
 }
 
-.isha-home .isha-space-more__card:focus-visible .isha-space-more__frame::after {
-	opacity: 1;
+.isha-home .isha-space-more__img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
-@media (hover: hover) {
-	.isha-home .isha-space-more__card:hover .isha-space-more__frame::after {
-		inset: 14px;
-		opacity: 1;
+/* Khung nhìn desktop: section vừa khít một màn hình (100svh, xem --isha-vh). */
+@media (min-width: 901px) and (min-height: 561px) {
+	.isha-home .isha-space-more {
+		display: grid;
+		align-content: center;
+		height: var(--isha-vh);
+	}
+}
+
+/* --- Chuyển động: chỉ khi người dùng không yêu cầu giảm chuyển động -------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-space-more__body > * {
+		transition:
+			opacity 900ms var(--isha-ease-out),
+			transform 1000ms var(--isha-ease-cine);
 	}
 
-	.isha-home .isha-space-more__card:hover .isha-img {
-		transform: scale(1.04);
+	.isha-home .isha-space-more__body > :nth-child(2) { transition-delay: 110ms; }
+	.isha-home .isha-space-more__body > :nth-child(3) { transition-delay: 220ms; }
+	.isha-home .isha-space-more__body > :nth-child(4) { transition-delay: 330ms; }
+
+	/* clip-path inset(0) là điểm cuối nội suy được cho hiệu ứng mở ảnh (từ none thì trình duyệt không chuyển dần). */
+	.isha-home .isha-space-more__media {
+		clip-path: inset(0 0 0 0);
+		transition: clip-path 1300ms var(--isha-ease-cine);
+	}
+
+	.isha-home .isha-space-more__img {
+		transition: transform 1400ms var(--isha-ease-cine);
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.isha-home .isha-space-more__frame > .isha-img,
-	.isha-home .isha-space-more__frame::after {
-		transition: none;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.isha-home .isha-space-more__media:hover .isha-space-more__img {
+		transform: scale(1.05);
 	}
+}
 
-	.isha-home .isha-space-more__card:hover .isha-img {
-		transform: none;
+/* Nút "Xem chi tiết không gian" (ghost) khi rê chuột đổi sang màu primary của theme: nền Gold, chữ trắng (như .isha-btn--primary). */
+@media (hover: hover) and (pointer: fine) {
+	.isha-home .isha-space-more__action .isha-btn--ghost:hover {
+		color: var(--isha-white);
+		background-color: var(--isha-gold);
+		border-color: var(--isha-gold);
 	}
 }
 
@@ -124,15 +159,20 @@
 		padding-block: clamp(72px, 16vw, 112px);
 	}
 
-	.isha-home .isha-space-more__list {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (max-width: 700px) {
-	.isha-home .isha-space-more__list {
+	/* Ảnh tràn đều hai mép màn hình; lề chữ nằm ở khối chữ, không ở lưới. */
+	.isha-home .isha-space-more__grid {
 		grid-template-columns: minmax(0, 1fr);
-		max-width: 420px;
+		gap: clamp(40px, 9vw, 56px);
+		padding-inline: 0;
+	}
+
+	.isha-home .isha-space-more__body {
+		padding-inline: var(--isha-gutter);
+	}
+
+	.isha-home .isha-space-more__media {
+		width: 100%;
+		height: clamp(240px, 64vw, 440px);
 	}
 }
 
@@ -162,10 +202,3 @@
 	animation-duration: 450ms;
 }
 
-/* --- Tương phản cao và in --------------------------------------------------- */
-@media (forced-colors: active) {
-	.isha-home .isha-space-more__frame::after {
-		border-image: none;
-		border-color: CanvasText;
-	}
-}
