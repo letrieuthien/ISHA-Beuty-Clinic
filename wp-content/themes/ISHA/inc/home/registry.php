@@ -1,6 +1,6 @@
 <?php
 /**
- * Registry của trang chủ điện ảnh: 11 section theo thứ tự trên trang (tái cấu trúc 17/11/2026, docs/home-architecture.md mục 15).
+ * Registry của trang chủ điện ảnh: 10 section theo thứ tự trên trang (tái cấu trúc 17/11/2026, docs/home-architecture.md mục 15).
  *
  * Mỗi section có: tag (shortcode), template (template part), tone (tông nền theo giờ trong ngày, đặt vào `data-tone`),
  * class (class của thẻ <section>) và scene (id cảnh, đặt vào `data-isha-scene`). Hợp đồng ở docs/home-architecture.md, mục 5.3.
@@ -52,7 +52,6 @@ function isha_home_sections_base() {
 			'events'        => 'paper',
 			'articles'      => 'noir', // 20/11/2026: Tin tức cũng là "phòng chiếu" tối (Dark Cinematic Editorial Grid), cùng DNA với Founder.
 			'testimonials'  => 'paper', // Nền sáng ấm trong trẻo sau Tin tức tối (docs/testimonial.md).
-			'process'       => 'twilight',
 			'partners'      => 'night',
 			'cta'           => 'night',
 		);
@@ -74,7 +73,7 @@ function isha_home_sections_base() {
 }
 
 /**
- * Danh sách section của trang chủ theo thứ tự: hero, space, results, services, founder-story, events, articles, testimonials, process,
+ * Danh sách section của trang chủ theo thứ tự: hero, space, results, services, founder-story, events, articles, testimonials,
  * partners, cta.
  *
  * Đi qua bộ lọc `isha/home/sections` để bên ngoài bớt, thêm hoặc đổi thứ tự section (chỉ ảnh hưởng isha_home_render();

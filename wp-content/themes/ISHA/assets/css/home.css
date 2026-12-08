@@ -2207,138 +2207,6 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 }
 /* <<< services */
 
-/* >>> process */
-/* ==========================================================================
-   PROCESS: đường kẻ ngang mảnh có các mốc (template-parts/home/process.php, đặc tả mục 6)
-
-   - Nền twilight từ 17/11/2026 (section đứng sau Lời kể và đang tắt trong CMS; trước đó là afternoon). Chữ chính, chữ số và mô tả Daylight
-     6.04:1; đường kẻ và mốc dùng --tone-accent (Golden 3.70:1, không mang thông tin chữ). Mọi màu lấy từ biến tông nên đổi tông không cần sửa
-     khối này. KHÔNG dùng opacity thấp cho chữ: mọi chữ ở mức tương phản đầy đủ.
-   - Mỗi bước tự vẽ đường kẻ ở đỉnh (border-top 1px) và một chấm ở đầu; khoảng cách giữa các bước là padding-right của bước
-     (không phải gap) nên các đoạn kẻ nối thành một đường liền, kể cả trong hàng vuốt ở chế độ gọn (đường kẻ chạy ở phía trên).
-   - Desktop: năm bước chia đều bề ngang container (flex 1 0 184px); hẹp hơn thì cuộn ngang.
-   - Chế độ gọn: hàng vuốt, mỗi bước ~76vw (tối đa 300px) để thấy mép bước sau.
-   ========================================================================== */
-
-.isha-home .isha-process__row {
-	--row-gap: 0px;
-}
-
-.isha-home .isha-process__steps {
-	align-items: stretch;
-}
-
-.isha-home .isha-process__step {
-	position: relative;
-	flex: 1 0 184px;
-	box-sizing: border-box;
-	max-width: 320px;
-	padding: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 36px) 0 0;
-	border-top: 1px solid var(--tone-accent);
-}
-
-/* Mốc: chấm 9px nằm giữa đường kẻ (đường kẻ ở y = 0..1px, chấm lệch -4px). Track chừa sẵn 6px phía trên để không bị cắt. */
-.isha-home .isha-process__step::before {
-	content: "";
-	position: absolute;
-	top: -5px;
-	left: 0;
-	width: 9px;
-	height: 9px;
-	background-color: var(--tone-accent);
-	border-radius: 50%;
-}
-
-.isha-home .isha-process__num {
-	margin: 0 0 clamp(14px, 1.6vw, 20px);
-	font-family: var(--font-body);
-	font-weight: 500;
-	font-size: calc(var(--isha-fs-sub) * 1.2);
-	line-height: 1.2;
-	letter-spacing: 0.04em;
-	color: var(--tone-ink);
-}
-
-.isha-home .isha-process__name {
-	margin: 0 0 12px;
-	font-family: var(--font-body);
-	font-weight: 500;
-	font-size: calc(var(--isha-fs-sub) * 1.2);
-	line-height: 1.2;
-	letter-spacing: 0;
-	text-transform: none;
-	text-wrap: balance;
-	color: var(--tone-fg);
-}
-
-.isha-home .isha-process__desc .isha-text {
-	margin: 0;
-	font-size: var(--isha-fs-body);
-	line-height: 1.55;
-	color: var(--tone-fg);
-}
-
-/* Chế độ gọn: hàng vuốt ngang, đường kẻ ở trên chạy liền qua các bước. */
-@media (max-width: 900px), (max-height: 560px) {
-	.isha-home .isha-process__row {
-		--row-item: min(76vw, 300px);
-	}
-
-	.isha-home .isha-process__step {
-		flex: 0 0 var(--row-item);
-		max-width: none;
-		padding-right: 24px;
-	}
-}
-
-/* ==========================================================================
-   Giai đoạn 5: đường kẻ tự vẽ (home.js khối process)
-
-   - home.js thêm .is-live khi chuyển động bật và không giảm chuyển động. Mỗi bước: viền trên chuyển về nét mờ (--tone-line), ::after là đoạn kẻ Gold dài đúng bước,
-     co bằng scaleX( var(--f) ) với --f từ 0 tới 1 do home.js ghi (các bước liền nhau nên các đoạn nối thành một đường). Chấm mốc mờ, sáng Gold khi bước có .is-lit
-     (đường kẻ đã chạm tới), chữ từ 0,75 lên 1 (không thấp hơn 0,75 để mọi chữ luôn đạt tương phản: Shadow trên skin 10,28:1, ở 0,75 vẫn khoảng 5,6:1).
-   - Không JS, giảm chuyển động: giữ trạng thái tĩnh (đường kẻ Gold liền, mốc Gold, chữ đủ đậm).
-   ========================================================================== */
-.isha-home .isha-process.is-live .isha-process__step {
-	border-top-color: var(--tone-line);
-}
-
-.isha-home .isha-process.is-live .isha-process__step::before {
-	z-index: 1;
-	background-color: var(--tone-line);
-	transition: background-color var(--isha-dur-ui-lg) var(--isha-ease-out);
-}
-
-.isha-home .isha-process.is-live .isha-process__step::after {
-	content: "";
-	position: absolute;
-	top: -1px;
-	right: 0;
-	left: 0;
-	height: 1px;
-	background-color: var(--tone-accent);
-	transform: scaleX(var(--f, 0));
-	transform-origin: left center;
-}
-
-.isha-home .isha-process.is-live .isha-process__step.is-lit::before {
-	background-color: var(--tone-accent);
-}
-
-.isha-home .isha-process.is-live .isha-process__num,
-.isha-home .isha-process.is-live .isha-process__name,
-.isha-home .isha-process.is-live .isha-process__desc {
-	opacity: 0.75;
-	transition: opacity var(--isha-dur-ui-lg) var(--isha-ease-out);
-}
-
-.isha-home .isha-process.is-live .is-lit .isha-process__num,
-.isha-home .isha-process.is-live .is-lit .isha-process__name,
-.isha-home .isha-process.is-live .is-lit .isha-process__desc {
-	opacity: 1;
-}
-/* <<< process */
-
 /* >>> space */
 /* ==========================================================================
    SPACE: "khung cửa sổ" ảnh tràn màn hình (template-parts/home/space.php, home.js khối space, đặc tả mục 7)
@@ -2969,25 +2837,19 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 
 /* >>> results */
 /* ==========================================================================
-   RESULTS: Hiệu quả liệu trình (nền day, template-parts/home/results.php), từ 17/11/2026 (docs/home-architecture.md mục 15)
+   RESULTS: Hiệu quả liệu trình (nền day, template-parts/home/results.php); từ 07/12/2026 gồm ĐÚNG 2 cặp ảnh trước/sau hiện cùng lúc
+   (không băng chuyền).
 
-   - Ảnh trước/sau đã ghép sẵn, giữ đúng tỉ lệ gốc (không cắt): rộng tối đa bằng khung chữ, cao tối đa 60% màn hình (--isha-vh; ảnh, chú thích,
-     cụm điều khiển và ghi chú vừa trong một màn hình laptop 1440×900), căn giữa. Khung
-     viền vàng kim loại 1px (--metal-light qua border-image, dự phòng màu accent) cách ảnh một lớp viền trong màu nền; .isha-results__view cắt ảnh
-     khi ảnh phóng trong lúc chuyển cảnh.
-   - Chú thích (.isha-note) căn giữa dưới ảnh; ghi chú miễn trừ cỡ nhỏ, căn giữa dưới cụm điều khiển.
-   - Không JS, lõi lỗi: ảnh xếp dọc. Băng chuyền (home.js deck() và carousel(), .is-carousel): ảnh chồng trong MỘT ô lưới (ô cao bằng slide cao
-     nhất); slide mới mở ra bằng nét lau clip-path từ cạnh phải (next) hoặc trái (prev) trong 1,0 giây như Sự kiện, ảnh thu từ phóng 1,06 về 1
-     chậm hơn (1,4 giây), chú thích hiện sau. Giảm chuyển động: main.css tắt transition nên đổi tức thì, không tự chạy.
+   - Mỗi cặp: hai ảnh dọc 4:5 (size isha-frame đã cắt đúng 4:5) đứng cạnh nhau trong khung viền vàng kim loại 1px (--metal-light qua
+     border-image, dự phòng màu accent) cách ảnh một lớp viền trong màu nền; nhãn "Trước"/"Sau" dưới từng ảnh (không đè lên ảnh);
+     mỗi cặp có tiêu đề (h3) và câu dẫn phía trên, ghi chú miễn trừ (.isha-note) căn giữa phía dưới. Hai cặp xếp hai cột; chế độ gọn (900/560)
+     một cột.
    - Màu (tông day): chữ Shadow trên Daylight 14.09:1, chú thích và ghi chú --tone-soft 7.97:1.
    ========================================================================== */
 
-.isha-home .isha-results__carousel {
-	position: relative;
-}
-
 .isha-home .isha-results__list {
 	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: clamp(32px, 5vw, 64px);
 	margin: 0;
 	padding: 0;
@@ -3009,36 +2871,76 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 
 .isha-home .isha-results__frame {
 	box-sizing: border-box;
-	max-width: 100%;
+	width: 100%;
 	padding: clamp(8px, 1vw, 14px);
 	border: 1px solid var(--tone-accent);
 	border-image: var(--metal-light) 1;
 	background-color: var(--tone-bg);
 }
 
+/* Cặp ảnh: hai nửa 4:5 bằng nhau. */
+.isha-home .isha-results__pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(6px, 0.8vw, 12px);
+}
+
+.isha-home .isha-results__half {
+	display: grid;
+	gap: 10px;
+	justify-items: center;
+	min-width: 0;
+}
+
 .isha-home .isha-results__view {
 	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
 	overflow: hidden;
 	background-color: var(--tone-ph);
 }
 
-/* Giữ tỉ lệ gốc: width và height của thẻ img (WordPress in sẵn) cho trình duyệt biết tỉ lệ nên bố cục không nhảy khi ảnh tải. */
+/* Ảnh đã cắt đúng 4:5 ở size isha-frame nên lấp đầy ô, không méo. */
 .isha-home .isha-results__img {
-	width: auto;
-	max-width: 100%;
-	height: auto;
-	max-height: calc(var(--isha-vh) * 0.6);
-	object-fit: contain;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
-.isha-home .isha-results__caption {
-	max-width: 36em;
+.isha-home .isha-results__tag {
+	color: var(--tone-soft);
+	text-align: center;
+}
+
+.isha-home .isha-results__head {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	width: 100%;
+	text-align: center;
+}
+
+.isha-home .isha-results__title {
+	margin: 0;
+	font-family: var(--font-body);
+	font-weight: 500;
+	font-size: calc(var(--isha-fs-sub) * 1.2);
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+	text-wrap: balance;
+	color: var(--tone-fg);
+}
+
+.isha-home .isha-results__lead {
+	margin: 0;
 	text-align: center;
 }
 
 .isha-home .isha-results__note {
-	max-width: 48em;
-	margin: clamp(24px, 3vw, 40px) auto 0;
+	max-width: 36em;
+	margin: 0;
 	font-family: var(--font-heading);
 	font-style: normal;
 	font-size: 0.8125rem;
@@ -3046,58 +2948,17 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	text-align: center;
 }
 
-/* Băng chuyền ------------------------------------------------------------- */
-.isha-home .isha-results__carousel.is-carousel .isha-results__list {
-	gap: 0;
-	touch-action: pan-y;
-}
+/* Chế độ gọn: một cột. */
+@media (max-width: 900px), (max-height: 560px) {
+	.isha-home .isha-results__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
 
-.isha-home .isha-results__carousel.is-carousel .isha-results__item {
-	grid-area: 1 / 1;
-	z-index: 0;
-	visibility: hidden;
-	clip-path: inset(0 0 0 100%);
-}
-
-.isha-home .isha-results__carousel.is-carousel[data-dir="prev"] .isha-results__item {
-	clip-path: inset(0 100% 0 0);
-}
-
-.isha-home .isha-results__carousel.is-carousel .isha-results__item.is-leave {
-	z-index: 1;
-	visibility: visible;
-	clip-path: inset(0);
-}
-
-.isha-home .isha-results__carousel.is-carousel .isha-results__item.is-active {
-	z-index: 2;
-	visibility: visible;
-	clip-path: inset(0);
-	transition: clip-path 1000ms cubic-bezier(0.77, 0, 0.18, 1);
-}
-
-.isha-home .isha-results__carousel.is-carousel .isha-results__img {
-	transform: scale(1.06);
-}
-
-.isha-home .isha-results__carousel.is-carousel .is-active .isha-results__img,
-.isha-home .isha-results__carousel.is-carousel .is-leave .isha-results__img {
-	transform: none;
-	transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.isha-home .isha-results__carousel.is-carousel .isha-results__caption {
-	opacity: 0;
-	transform: translateY(12px);
-}
-
-.isha-home .isha-results__carousel.is-carousel .is-active.is-in .isha-results__caption,
-.isha-home .isha-results__carousel.is-carousel .is-leave .isha-results__caption {
-	opacity: 1;
-	transform: none;
-	transition:
-		opacity 800ms var(--isha-ease-out) 380ms,
-		transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 380ms;
+	.isha-home .isha-results__item {
+		width: 100%;
+		max-width: 520px;
+		margin-inline: auto;
+	}
 }
 
 @media (forced-colors: active) {
@@ -5767,11 +5628,3 @@ html.isha-lb-open {
 /* Hiện khi cuộn: do hệ GSAP lo (assets/css/isha-reveal.css, assets/js/isha-reveal.js, thuộc tính data-isha-motion trong template).
    Cơ chế cũ [data-reveal] + .reveal-animate (mờ vào nguyên khối từng section, 900ms) đã gỡ. */
 
-/* Desktop: kéo slider bằng chuột như vuốt trên điện thoại (home.js drag()): con trỏ bàn tay, không chọn chữ, không kéo ảnh. */
-@media (hover: hover) and (pointer: fine) {
-	.isha-home .is-carousel .isha-results__list {
-		cursor: grab;
-		-webkit-user-select: none;
-		user-select: none;
-	}
-}

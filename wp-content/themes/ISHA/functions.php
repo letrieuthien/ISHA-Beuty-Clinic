@@ -23,7 +23,7 @@ $isha_includes = array(
 	'inc/script-modules.php',     // Thư viện JS tự host dạng ES Module (three, ...): đăng ký một lần, dùng chung trang chủ và trang nhóm dịch vụ.
 	'inc/policy-single.php',      // Dữ liệu cho trang chi tiết Chính sách (hai màn hình đầu).
 	'inc/home/data.php',          // Dữ liệu trang chủ điện ảnh: mặc định Phụ lục A, trộn với nội dung CMS, dựng sẵn từng section.
-	'inc/home/registry.php',      // Trang chủ điện ảnh: danh sách 11 section theo thứ tự (tag, template, tông, class).
+	'inc/home/registry.php',      // Trang chủ điện ảnh: danh sách 10 section theo thứ tự (tag, template, tông, class).
 	'inc/home/shortcodes.php',    // Trang chủ điện ảnh: shortcode isha_home_* của từng section.
 	'inc/home/assets.php',        // Trang chủ điện ảnh: nạp CSS/JS, script gate, preload, noindex khi xem trước.
 	'inc/home/helpers.php',       // Trang chủ điện ảnh: hàm in markup dùng chung và isha_home_render().

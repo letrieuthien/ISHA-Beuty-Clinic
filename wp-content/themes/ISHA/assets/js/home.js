@@ -285,38 +285,6 @@
 		return { go: go };
 	}
 
-	// Băng chuyền của section (Hiệu quả liệu trình): khối [data-isha-<name>] gồm .isha-<name>__list, các .isha-<name>__item và cụm phân trang
-	// [data-isha-<name>-controls]; chỉ ở chế độ phim và từ 2 slide, lỗi thì để nguyên danh sách tĩnh.
-	function deck( root, name ) {
-		var box = root.querySelector( '[data-isha-' + name + ']' ), bar = box && box.querySelector( '[data-isha-' + name + '-controls]' );
-		var list = box && box.querySelector( '.isha-' + name + '__list' ), title = root.querySelector( '.isha-sec__title' );
-		var slides = list ? all( list, '.isha-' + name + '__item' ) : [];
-
-		if ( ! enhanced() || slides.length < 2 || ! bar ) {
-			return;
-		}
-		try {
-			box.setAttribute( 'role', 'group' );
-			if ( title ) {
-				box.setAttribute( 'aria-labelledby', title.id );
-			}
-			box.classList.add( 'is-carousel' );
-			bar.hidden = false;
-			carousel( {
-				root: box,
-				list: list,
-				slides: slides,
-				ticks: all( bar, '.isha-pager__dots button' ),
-				prev: bar.querySelector( '.isha-pager__btn--prev' ),
-				next: bar.querySelector( '.isha-pager__btn--next' )
-			} );
-		} catch ( err ) {
-			box.classList.remove( 'is-carousel' );
-			bar.hidden = true;
-			report( name, err );
-		}
-	}
-
 	// Video nền (hero, cảnh kết): lặp, không tiếng, không nút; src() chọn nguồn, want() báo cần phát.
 	// sync(): phát khi cảnh cần; trình duyệt chặn tự phát (Safari
 	// tiết kiệm pin) thì giữ poster, thử lại ở lần chạm đầu.
@@ -1416,90 +1384,6 @@
 	// Dịch vụ tiêu biểu ("Bánh xe tĩnh lặng"): không còn chạy trong home.js. Vòng xoay 3D và ánh sáng là script module riêng
 	// (assets/js/home-wheel/main.js, nạp khi section sắp vào khung nhìn), dùng vòng cung ánh kim chung (assets/js/card-ring/).
 /* <<< services */
-/* >>> process */
-	// Quy trình: đường kẻ tự vẽ (.is-live), --f mỗi bước, is-lit khi tới; desktop theo p, gọn theo mép phải.
-	( function () {
-		register( 'process', function ( root, ctx ) {
-			var track = root.querySelector( '.isha-process__steps' ), steps = all( root, '.isha-process__step' ), n = steps.length;
-			var pos = [], wid = [], live = false, job;
-
-			if ( ! track || ! n ) {
-				return;
-			}
-
-			// Đo vị trí và bề rộng các bước.
-			function measure() {
-				var x0 = steps[ 0 ].getBoundingClientRect().left;
-
-				pos = steps.map( function ( s ) {
-					return s.getBoundingClientRect().left - x0;
-				} );
-				wid = steps.map( function ( s ) {
-					return s.getBoundingClientRect().width;
-				} );
-			}
-
-			// Vẽ đường kẻ tới x và đặt bước sáng.
-			function paint( x ) {                            // x: đầu đường kẻ, đo từ mép trái của bước đầu
-				steps.forEach( function ( s, k ) {
-					s.style.setProperty( '--f', clamp( ( x - pos[ k ] ) / wid[ k ], 0, 1 ).toFixed( 3 ) );
-					s.classList.toggle( 'is-lit', x >= pos[ k ] + 2 );
-				} );
-			}
-
-			// Bật hoặc tắt chế độ phim theo chế độ hiện tại.
-			function sync() {
-				var want = enhanced() && ! reduced();
-
-				if ( want === live ) {
-					return;
-				}
-				live = want;
-				root.classList.toggle( 'is-live', live );
-				if ( live ) {
-					measure();
-					frame.once( job );
-				} else {
-					steps.forEach( function ( s ) {
-						s.style.removeProperty( '--f' );
-						s.classList.remove( 'is-lit' );
-					} );
-				}
-			}
-
-			job = {
-				name: 'process',
-				read: function () {
-					return track.getBoundingClientRect().right - steps[ 0 ].getBoundingClientRect().left;
-				},
-				write: function ( x ) {
-					if ( live && compact() ) {
-						paint( x );
-					}
-				}
-			};
-			track.addEventListener( 'scroll', function () {
-				frame.once( job );
-			}, { passive: true } );
-			frame.onLayout( function () {
-				measure();
-				frame.once( job );
-			} );
-			ctx.motion.scene( root, {
-				update: function ( p, state ) {
-					if ( live && ! state.compact && ! state.reduced ) {
-						paint( ( pos[ n - 1 ] + wid[ n - 1 ] ) * seg( p, 0.12, 0.5 ) );
-					}
-				}
-			} );
-			onMode( 'compact', function () {
-				frame.once( job );
-			} );
-			onMode( 'reduced', sync );
-			sync();
-		} );
-	}() );
-/* <<< process */
 /* >>> space */
 	// Không gian: băng chuyền kéo lướt cùng kiểu với Dịch vụ tiêu biểu (không sao chép phần giao diện khác). Dải khung trượt ngang (translateX theo vị trí liên tục p, vòng kín),
 	// ảnh trong khung dịch lệch ngược chiều (--space-sx), 11 lá rèm phủ ảnh mới tới rồi co dần từng lá (so le) để lộ ảnh. Khác Dịch vụ: chạy CHẬM (2,25 giây, rèm mở trải trên cả quãng trượt)
@@ -1970,10 +1854,7 @@
 }() );
 /* <<< space-hint */
 /* >>> results */
-	// Hiệu quả liệu trình: băng chuyền ảnh trước/sau đã ghép, cùng kiểu với Sự kiện (deck()).
-	register( 'results', function ( root ) {
-		deck( root, 'results' );
-	} );
+	// Hiệu quả liệu trình: từ 07/12/2026 là 2 cặp ảnh trước/sau hiện cùng lúc và dải biểu tượng, không còn băng chuyền, không cần JS.
 /* <<< results */
 /* >>> events */
 	// Sự kiện: không còn băng chuyền (từ 19/11/2026 là danh sách tạp chí); hành vi nằm ở script module assets/js/events-list/main.js.

@@ -6,7 +6,7 @@
  * isha_home_defaults() trong inc/home/data.php; mọi khoá ở đó phải có mặt ở đây và ngược lại.
  *
  * Thứ tự thẻ trùng thứ tự section trên trang (tái cấu trúc 17/11/2026, docs/home-architecture.md mục 15): hero, space, results,
- * services, founder-story, events, articles, testimonials, process, partners, cta. Câu chuyện, Triết lý, Giá trị đã chuyển sang trang
+ * services, founder-story, events, articles, testimonials, partners, cta. Câu chuyện, Triết lý, Giá trị đã chuyển sang trang
  * Giới thiệu (làm ở giai đoạn sau) và Tầm nhìn được thay bằng Founder: dữ liệu cũ của các section này VẪN CÒN trong meta của trang chủ
  * (_isha_home_story, _isha_home_philosophy, _isha_home_values, _isha_home_vision), chỉ không còn thẻ nhập ở đây.
  *
@@ -14,7 +14,7 @@
  *   'label'  => tên thẻ (tab)
  *   'note'   => dòng hướng dẫn (tuỳ chọn)
  *   'fields' => array( khoá => trường )
- *   'groups' => array( khoá => array( 'label' => 'Nhóm %d', 'count' => N, 'fields' => array( khoá => trường ) ) )
+ *   'groups' => array( khoá => array( 'label' => 'Nhóm %d', 'count' => N, 'columns' => số cột trong admin (tuỳ chọn, 1 đến 4), 'fields' => array( khoá => trường ) ) )
  * Mọi section đều có công tắc "Hiển thị section này" (khoá `enabled`, mặc định bật) do code tự thêm, không khai ở đây.
  *
  * Trường:
@@ -142,33 +142,54 @@ return array(
 	),
 	'results'       => array(
 		'label'  => __( 'Hiệu quả liệu trình', 'isha-core' ),
-		'note'   => __( 'Ảnh trước và sau điều trị dành riêng cho trang chủ: mỗi ảnh là MỘT tấm đã ghép sẵn hai hình (trước và sau). Ảnh đổi lần lượt như một băng chuyền; chưa có ảnh nào thì section ẩn.', 'isha-core' ),
+		'note'   => __( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, đúng 2 cặp hiện cùng lúc. Mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng; cặp thiếu một trong hai ảnh thì không hiện, không có cặp nào thì section ẩn.', 'isha-core' ),
 		'fields' => array(
-			'title'   => array(
+			'title' => array(
 				'type'  => 'text',
-				'label' => __( 'Tiêu đề', 'isha-core' ),
+				'label' => __( 'Tiêu đề section', 'isha-core' ),
 				'max'   => 80,
-				'set' => 'Nội dung',
 			),
-			'lead'    => array(
+			'lead'  => array(
 				'type'  => 'textarea',
-				'label' => __( 'Câu dẫn', 'isha-core' ),
+				'label' => __( 'Câu dẫn section', 'isha-core' ),
 				'max'   => 200,
 				'rows'  => 2,
-				'set' => 'Nội dung',
 			),
-			'gallery' => array(
-				'type'  => 'gallery',
-				'label' => __( 'Ảnh trước và sau (đã ghép)', 'isha-core' ),
-				'max'   => 5,
-				'help'  => __( 'Tối đa 5 ảnh, mọi ảnh cùng một tỉ lệ (khuyến nghị ngang 3:2, ví dụ 2400×1600; mỗi nửa là một hình dọc 4:5 hoặc 3:4), JPG hoặc WebP tối đa 400 KB. Nhãn "Trước" và "Sau" nên ghép sẵn trong ảnh. Chú thích hiện dưới ảnh lấy từ trường Chú thích trong Thư viện phương tiện.', 'isha-core' ),
-				'set' => 'Ảnh và ghi chú',
-			),
-			'note'    => array(
-				'type'  => 'text',
-				'label' => __( 'Ghi chú dưới ảnh (miễn trừ kết quả)', 'isha-core' ),
-				'max'   => 160,
-				'set' => 'Ảnh và ghi chú',
+		),
+		'groups' => array(
+			'pairs'  => array(
+				/* translators: %d: số thứ tự cặp ảnh */
+				'label'   => __( 'Cặp ảnh %d', 'isha-core' ),
+				'count'   => 2,
+				'columns' => 2,
+				'fields' => array(
+					'title'  => array(
+						'type'  => 'text',
+						'label' => __( 'Tiêu đề', 'isha-core' ),
+						'max'   => 80,
+					),
+					'lead'   => array(
+						'type'  => 'textarea',
+						'label' => __( 'Câu dẫn', 'isha-core' ),
+						'max'   => 200,
+						'rows'  => 2,
+					),
+					'before' => array(
+						'type'  => 'image',
+						'label' => __( 'Ảnh trước điều trị', 'isha-core' ),
+						'help'  => __( 'Ảnh dọc 4:5 (tối thiểu 1200×1500), cùng góc chụp và ánh sáng với ảnh sau; đặt vùng điều trị ở giữa ảnh. Chỉ dùng ảnh khách đã đồng ý cho công khai.', 'isha-core' ),
+					),
+					'after'  => array(
+						'type'  => 'image',
+						'label' => __( 'Ảnh sau điều trị', 'isha-core' ),
+						'help'  => __( 'Cùng tỉ lệ 4:5, cùng góc chụp và ánh sáng với ảnh trước.', 'isha-core' ),
+					),
+					'note'   => array(
+						'type'  => 'text',
+						'label' => __( 'Ghi chú dưới ảnh (miễn trừ kết quả)', 'isha-core' ),
+						'max'   => 160,
+					),
+				),
 			),
 		),
 	),
@@ -318,37 +339,6 @@ return array(
 				'label' => __( 'Tiêu đề', 'isha-core' ),
 				'max'   => 80,
 				'set' => 'Nội dung',
-			),
-		),
-	),
-	'process'       => array(
-		'label'  => __( 'Quy trình', 'isha-core' ),
-		'note'   => __( 'Section này đang được ẩn theo yêu cầu (bỏ tick "Hiển thị section này"); nội dung vẫn giữ để bật lại khi cần.', 'isha-core' ),
-		'fields' => array(
-			'title' => array(
-				'type'  => 'text',
-				'label' => __( 'Tiêu đề', 'isha-core' ),
-				'max'   => 80,
-			),
-		),
-		'groups' => array(
-			'items' => array(
-				/* translators: %d: số thứ tự bước */
-				'label'  => __( 'Bước %d', 'isha-core' ),
-				'count'  => 5,
-				'fields' => array(
-					'name' => array(
-						'type'  => 'text',
-						'label' => __( 'Tên bước', 'isha-core' ),
-						'max'   => 80,
-					),
-					'desc' => array(
-						'type'  => 'textarea',
-						'label' => __( 'Mô tả', 'isha-core' ),
-						'max'   => 240,
-						'rows'  => 3,
-					),
-				),
 			),
 		),
 	),

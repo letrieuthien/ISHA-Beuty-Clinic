@@ -179,6 +179,18 @@
 	margin: 16px 0 0;
 }
 
+/* Nhóm có `columns` > 1 trong lược đồ (ví dụ 2 cặp ảnh của Hiệu quả liệu trình): các mục đứng cạnh nhau, mỗi mục một cột; hẹp thì xếp dọc. */
+@media (min-width: 960px) {
+	.isha-home__group--cols {
+		grid-template-columns: repeat(var(--isha-cols, 2), minmax(0, 1fr));
+		align-items: start;
+	}
+
+	.isha-home__group--cols .isha-home__item-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 /* min-width: 0 vì fieldset mặc định co theo nội dung và gây tràn ngang. */
 .isha-home__item {
 	min-width: 0;

@@ -38,7 +38,7 @@ themes/ISHA/
 | `script-modules.php` (76) | Đăng ký ES module tự host (three, stats, lil-gui, detect-gpu) vào importmap |
 | `policy-single.php` (137) | Dữ liệu hai màn hình đầu của trang chi tiết Chính sách |
 | `home/data.php` (1384) | Dữ liệu trang chủ: mặc định, trộn với meta CMS, dựng sẵn từng section |
-| `home/registry.php` (89) | Danh sách **11 section** (hero, space, results, services, founder-story, events, articles, testimonials, process, partners, cta) |
+| `home/registry.php` (89) | Danh sách **10 section** (hero, space, results, services, founder-story, events, articles, testimonials, partners, cta) |
 | `home/shortcodes.php` (119) | Đăng ký shortcode `[isha_home_<id>]` cho từng section |
 | `home/assets.php` (251) | Nạp CSS/JS trang chủ, script gate trong head, preload poster, noindex khi xem trước |
 | `home/helpers.php` (585) | Markup dùng chung (`isha_home_image/media/button/pager/section_open`) và `isha_home_render()` |
@@ -67,7 +67,7 @@ themes/ISHA/
 | Thư mục/File | Nội dung |
 |---|---|
 | `header/masthead.php` | Thanh header dùng chung (logo, menu, ngôn ngữ, tìm kiếm, Đặt lịch, nút menu) |
-| `home/{hero,intro,space,results,services,founder-story,events,articles,testimonials,process,partners,cta,dock}.php` | 11 section trang chủ + khung intro (trong hero) + dock liên hệ |
+| `home/{hero,intro,space,results,services,founder-story,events,articles,testimonials,partners,cta,dock}.php` | 10 section trang chủ + khung intro (trong hero) + dock liên hệ |
 | `about/{page,hero,section}.php`, `space/{list,single}.php` | Trang Giới thiệu, Không gian ISHA (chung hero/section) |
 | `service-single.php`, `service-group/{intro,results,compare,list}.php`, `services-{page,listing,hero,groups,cinematic}.php` | Trang chi tiết liệu trình, nhóm dịch vụ, trang Dịch vụ tổng |
 | `post-article.php`, `post-event.php`, `editorial/{list,tile}.php` | Chi tiết Tin tức/Sự kiện; danh sách Bento |
@@ -242,7 +242,7 @@ Trang chủ `page_on_front` và Trang bài viết `page_for_posts` do option cor
 | URL / loại nội dung | Template thực tế | Template-part / hàm được gọi | Ghi chú |
 |---|---|---|---|
 | `/` landing **bật** | `front-page.php` → `header.php` | `template-parts/landing-policy.php` (the_content của trang) | Header chỉ in logo, footer rút gọn, tìm kiếm nhanh tắt |
-| `/` landing **tắt** hoặc `?isha_preview=home` | `front-page.php` → `header-home.php` (`get_header('home')`) | `isha_home_render()` → `home/{hero(+intro),space,results,services,founder-story,events,articles,testimonials,process,partners,cta}.php` qua shortcode, rồi `home/dock.php` | Section trả rỗng (tắt/không dữ liệu) thì bỏ qua |
+| `/` landing **tắt** hoặc `?isha_preview=home` | `front-page.php` → `header-home.php` (`get_header('home')`) | `isha_home_render()` → `home/{hero(+intro),space,results,services,founder-story,events,articles,testimonials,partners,cta}.php` qua shortcode, rồi `home/dock.php` | Section trả rỗng (tắt/không dữ liệu) thì bỏ qua |
 | Trang Tin tức (là Trang bài viết, slug `tin-tuc`) | `home.php` | `isha_editorial_render_page('isha_article')` → `editorial/list.php`, `editorial/tile.php` | WP dùng `home.php`, bỏ qua `page-tin-tuc.php` và mẫu chọn tay |
 | `/danh-sach-su-kien/` | `page-danh-sach-su-kien.php` (tự áp theo slug) | `isha_editorial_render_page('isha_event')` | Cũng chọn tay được ở "Mẫu trang" |
 | Page chọn "Danh sách tin tức (Bento)" (khi KHÔNG là Trang bài viết) | `page-tin-tuc.php` | như trên | Mẫu dự phòng |
@@ -297,7 +297,7 @@ Ngoài theme/plugin: `tools/` (ở gốc repo) gồm `bake-intro.mjs`, `bake-sce
 
 | Nơi nói | Code thực tế |
 |---|---|
-| `front-page.php:8` "dựng 13 section" | `home/registry.php:46-58` chỉ có **11** section (hero, space, results, services, founder-story, events, articles, testimonials, process, partners, cta); `functions.php:24` ghi đúng 11 |
+| `front-page.php:8` "dựng 13 section" | `home/registry.php:46-58` chỉ có **10** section (hero, space, results, services, founder-story, events, articles, testimonials, partners, cta; section Quy trình đã gỡ 07/12/2026); `functions.php:26` ghi đúng 10 |
 | `template-parts/header/masthead.php:8` "Đặt lịch là liên kết, không phải popup" | `booking.js:266-290` chặn click vào mọi liên kết tới trang Đặt lịch hẹn và mở `dialog#isha-book` khi popup bật (`forms.php:49-51`) |
 | `live-search.php:11` "chưa có Polylang/WPML" | Site dùng TranslatePress (`inc/header.php`), nhưng lọc ngôn ngữ của tìm kiếm chỉ có nhánh Polylang/WPML (`live-search.php:142-155`) |
 | `footer.php:7,164` bộ chuyển ngôn ngữ ở footer qua action `isha_footer_language_switcher` | Không có hook nào gắn vào action này; bộ chuyển chỉ có ở header |

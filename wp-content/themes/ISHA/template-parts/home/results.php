@@ -1,15 +1,13 @@
 <?php
 /**
- * Section Hiệu quả liệu trình (results) của trang chủ điện ảnh: tiêu đề, câu dẫn, rồi tối đa 5 ảnh trước/sau ĐÃ GHÉP SẴN (mỗi ảnh là một
- * tấm do khách hàng thiết kế, gồm cả hai hình trước và sau), chú thích dưới ảnh, cụm phân trang dùng chung và ghi chú miễn trừ kết quả.
+ * Section Hiệu quả liệu trình (results) của trang chủ điện ảnh: tiêu đề và câu dẫn của section, ĐÚNG 2 cặp ảnh trước/sau hiện cùng lúc
+ * (mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú miễn trừ riêng).
  *
- * Tĩnh (không JS, lõi lỗi): các ảnh xếp dọc, đọc được trọn vẹn. home.js (khối results, hàm deck()) dựng băng chuyền APG dùng chung với
- * Sự kiện khi có từ 2 ảnh: các ảnh chồng trong một ô, đổi bằng nút Trước/Sau, chấm, kéo chuột hoặc vuốt, tự chạy mỗi 5 giây.
+ * Mỗi cặp là hai ảnh dọc 4:5 đứng cạnh nhau trong một khung viền vàng kim; nhãn "Trước" và "Sau" nằm dưới từng ảnh (không đè lên ảnh).
+ * Hai cặp xếp hai cột ở màn hình rộng, một cột ở chế độ gọn. Không băng chuyền, không cần JS.
  *
- * Ảnh giữ đúng tỉ lệ gốc (không cắt; kích thước isha-strip), cao tối đa khoảng 60% màn hình, trong khung viền vàng kim. Alt lấy từ Thư viện
- * phương tiện, trống thì "Ảnh trước và sau điều trị n".
- *
- * Dữ liệu: `$args` là isha_home_data( 'results' ): title, lead, note, images (id, caption, alt). Giá trị thô, template tự escape.
+ * Dữ liệu: `$args` là isha_home_data( 'results' ): title, lead, pairs (title, lead, before, after, before_alt, after_alt, note).
+ * Giá trị thô, template tự escape. Alt lấy từ Thư viện phương tiện, trống thì "Ảnh trước/sau điều trị n".
  *
  * @package ISHA
  */
@@ -26,37 +24,43 @@ $isha_text = static function ( $source, $key ) {
 $isha_data  = ( isset( $args ) && is_array( $args ) && $args ) ? $args : isha_home_data( 'results' );
 $isha_title = $isha_text( $isha_data, 'title' );
 $isha_lead  = $isha_text( $isha_data, 'lead' );
-$isha_note  = $isha_text( $isha_data, 'note' );
 
-// Dựng sẵn thẻ ảnh; ảnh không dùng được thì bỏ.
+// Dựng sẵn thẻ ảnh của từng cặp; cặp có ảnh không dùng được thì bỏ.
 $isha_slides = array();
-if ( isset( $isha_data['images'] ) && is_array( $isha_data['images'] ) ) {
-	foreach ( $isha_data['images'] as $isha_row ) {
-		if ( count( $isha_slides ) >= 5 ) {
+if ( isset( $isha_data['pairs'] ) && is_array( $isha_data['pairs'] ) ) {
+	foreach ( $isha_data['pairs'] as $isha_row ) {
+		if ( count( $isha_slides ) >= 2 ) {
 			break;
 		}
-		$isha_id  = ( is_array( $isha_row ) && isset( $isha_row['id'] ) && is_numeric( $isha_row['id'] ) ) ? (int) $isha_row['id'] : 0;
-		$isha_no  = count( $isha_slides ) + 1;
-		$isha_alt = $isha_text( $isha_row, 'alt' );
-		if ( '' === $isha_alt ) {
-			/* translators: %d: số thứ tự ảnh */
-			$isha_alt = sprintf( __( 'Ảnh trước và sau điều trị %d', 'isha' ), $isha_no );
+		$isha_no = count( $isha_slides ) + 1;
+		$isha_b  = ( is_array( $isha_row ) && isset( $isha_row['before'] ) && is_numeric( $isha_row['before'] ) ) ? (int) $isha_row['before'] : 0;
+		$isha_a  = ( is_array( $isha_row ) && isset( $isha_row['after'] ) && is_numeric( $isha_row['after'] ) ) ? (int) $isha_row['after'] : 0;
+		$isha_ba = $isha_text( $isha_row, 'before_alt' );
+		$isha_aa = $isha_text( $isha_row, 'after_alt' );
+		if ( '' === $isha_ba ) {
+			/* translators: %d: số thứ tự cặp ảnh */
+			$isha_ba = sprintf( __( 'Ảnh trước điều trị %d', 'isha' ), $isha_no );
 		}
-		$isha_image = isha_home_image(
-			$isha_id,
-			array(
-				'size'  => 'isha-strip',
-				'sizes' => '(max-width: 900px) 92vw, 1100px',
-				'class' => 'isha-results__img',
-				'alt'   => $isha_alt,
-			)
+		if ( '' === $isha_aa ) {
+			/* translators: %d: số thứ tự cặp ảnh */
+			$isha_aa = sprintf( __( 'Ảnh sau điều trị %d', 'isha' ), $isha_no );
+		}
+		$isha_args  = array(
+			'size'  => 'isha-frame',
+			'sizes' => '(max-width: 900px) 46vw, 480px',
+			'class' => 'isha-results__img',
 		);
-		if ( '' === $isha_image ) {
+		$isha_img_b = isha_home_image( $isha_b, $isha_args + array( 'alt' => $isha_ba ) );
+		$isha_img_a = isha_home_image( $isha_a, $isha_args + array( 'alt' => $isha_aa ) );
+		if ( '' === $isha_img_b || '' === $isha_img_a ) {
 			continue;
 		}
 		$isha_slides[] = array(
-			'image'   => $isha_image,
-			'caption' => $isha_text( $isha_row, 'caption' ),
+			'before'  => $isha_img_b,
+			'after'   => $isha_img_a,
+			'title'   => $isha_text( $isha_row, 'title' ),
+			'lead'    => $isha_text( $isha_row, 'lead' ),
+			'note'    => $isha_text( $isha_row, 'note' ),
 		);
 	}
 }
@@ -78,43 +82,43 @@ isha_home_section_open( 'results' );
 			<?php endif; ?>
 		</header>
 
-		<div class="isha-results__carousel" data-isha-results data-isha-motion="image" data-isha-inner="none">
-			<ul class="isha-results__list" role="list">
-				<?php foreach ( $isha_slides as $isha_slide ) : ?>
-					<li class="isha-results__item">
-						<figure class="isha-results__figure">
-							<div class="isha-results__frame">
-								<div class="isha-results__view">
-									<?php echo $isha_slide['image']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
+		<ul class="isha-results__list" role="list" data-isha-motion="image" data-isha-inner="none">
+			<?php foreach ( $isha_slides as $isha_slide ) : ?>
+				<li class="isha-results__item">
+					<div class="isha-results__figure">
+						<?php if ( '' !== $isha_slide['title'] || '' !== $isha_slide['lead'] ) : ?>
+							<div class="isha-results__head">
+								<?php if ( '' !== $isha_slide['title'] ) : ?>
+									<h3 class="isha-results__title"><?php echo esc_html( $isha_slide['title'] ); ?></h3>
+								<?php endif; ?>
+								<?php if ( '' !== $isha_slide['lead'] ) : ?>
+									<p class="isha-lead isha-results__lead"><?php echo esc_html( $isha_slide['lead'] ); ?></p>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+						<div class="isha-results__frame">
+							<div class="isha-results__pair">
+								<div class="isha-results__half">
+									<div class="isha-results__view">
+										<?php echo $isha_slide['before']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
+									</div>
+									<span class="isha-label isha-results__tag"><?php esc_html_e( 'Trước', 'isha' ); ?></span>
+								</div>
+								<div class="isha-results__half">
+									<div class="isha-results__view">
+										<?php echo $isha_slide['after']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
+									</div>
+									<span class="isha-label isha-results__tag"><?php esc_html_e( 'Sau', 'isha' ); ?></span>
 								</div>
 							</div>
-							<?php if ( '' !== $isha_slide['caption'] ) : ?>
-								<figcaption class="isha-note isha-results__caption"><?php echo esc_html( $isha_slide['caption'] ); ?></figcaption>
-							<?php endif; ?>
-						</figure>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-			<?php
-			if ( count( $isha_slides ) > 1 ) {
-				// Phân trang dùng chung (isha_home_pager); home.js bỏ hidden khi dựng băng chuyền.
-				isha_home_pager(
-					array(
-						'count'     => count( $isha_slides ),
-						'label'     => __( 'Điều khiển ảnh hiệu quả liệu trình', 'isha' ),
-						'dot_label' => __( 'Kết quả %d', 'isha' ),
-						'prev'      => __( 'Kết quả trước', 'isha' ),
-						'next'      => __( 'Kết quả tiếp theo', 'isha' ),
-						'attrs'     => 'data-isha-results-controls',
-					)
-				);
-			}
-			?>
-		</div>
-
-		<?php if ( '' !== $isha_note ) : ?>
-			<p class="isha-note isha-results__note" data-isha-motion="text"><?php echo esc_html( $isha_note ); ?></p>
-		<?php endif; ?>
+						</div>
+						<?php if ( '' !== $isha_slide['note'] ) : ?>
+							<p class="isha-note isha-results__note"><?php echo esc_html( $isha_slide['note'] ); ?></p>
+						<?php endif; ?>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</div>
 <?php
 isha_home_section_close();

@@ -97,10 +97,25 @@ function isha_home_defaults( $section = '' ) {
 
 		case 'results':
 			return array(
-				'title'   => __( 'Hiệu quả liệu trình', 'isha' ),
-				'lead'    => __( 'Kết quả sau liệu trình, ghi lại bằng hình ảnh trước và sau.', 'isha' ),
-				'gallery' => array(),
-				'note'    => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ. Kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
+				'title'  => __( 'Hiệu quả liệu trình', 'isha' ),
+				'lead'   => __( 'Kết quả sau liệu trình, ghi lại bằng hình ảnh trước và sau.', 'isha' ),
+				// ĐÚNG 2 cặp, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng.
+				'pairs'  => array(
+					array(
+						'title'  => __( 'Chăm sóc đều đặn', 'isha' ),
+						'lead'   => __( 'Thói quen đơn giản cho làn da khỏe.', 'isha' ),
+						'before' => 0,
+						'after'  => 0,
+						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ. Kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
+					),
+					array(
+						'title'  => __( 'Liệu trình theo phác đồ riêng', 'isha' ),
+						'lead'   => __( 'Ghi lại bằng hình ảnh trước và sau liệu trình.', 'isha' ),
+						'before' => 0,
+						'after'  => 0,
+						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ. Kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
+					),
+				),
 			);
 
 		case 'services':
@@ -124,33 +139,6 @@ function isha_home_defaults( $section = '' ) {
 
 		// Câu chuyện, Triết lý (gỡ 18/11/2026) và Giá trị cốt lõi (gỡ 18/11/2026 theo quyết định của chủ dự án) không còn ở trang chủ; trang
 		// Giới thiệu dùng ISHA_Core_About_Fields. Nội dung cũ vẫn nằm trong meta _isha_home_story, _isha_home_philosophy, _isha_home_values.
-		case 'process':
-			return array(
-				'title' => __( 'Quy trình thăm khám da tại ISHA', 'isha' ),
-				'items' => array(
-					array(
-						'name' => __( 'Soi da – phân tích da', 'isha' ),
-						'desc' => __( 'Bác sĩ soi và phân tích để đánh giá chính xác tình trạng làn da.', 'isha' ),
-					),
-					array(
-						'name' => __( 'Tư vấn phác đồ điều trị cá nhân', 'isha' ),
-						'desc' => __( 'Phác đồ được xây dựng riêng theo tình trạng da và mong muốn của từng người.', 'isha' ),
-					),
-					array(
-						'name' => __( 'Thực hiện liệu trình điều trị', 'isha' ),
-						'desc' => __( 'Liệu trình do bác sĩ và đội ngũ chuyên môn thực hiện theo đúng phác đồ.', 'isha' ),
-					),
-					array(
-						'name' => __( 'Chăm sóc da sau liệu trình', 'isha' ),
-						'desc' => __( 'Hướng dẫn chăm sóc giúp làn da phục hồi và giữ kết quả lâu dài.', 'isha' ),
-					),
-					array(
-						'name' => __( 'Thăm khám định kỳ sau liệu trình', 'isha' ),
-						'desc' => __( 'Tái khám định kỳ để theo dõi tiến triển và điều chỉnh kịp thời.', 'isha' ),
-					),
-				),
-			);
-
 		case 'events':
 			return array(
 				'title'      => __( 'Workshop & sự kiện', 'isha' ),
@@ -203,7 +191,7 @@ function isha_home_defaults( $section = '' ) {
  * mảng thì bỏ qua.
  *
  * @param string $section Mã section (xem isha_home_sections_base()): hero, space, results, services, founder-story, events, articles,
- *                        testimonials, process, partners, cta.
+ *                        testimonials, partners, cta.
  * @param array  $args    Tuỳ chọn: count (events 3, articles 4, testimonials 20; tối đa 50).
  * @return array
  */
@@ -544,7 +532,7 @@ function isha_home_data_build( $section, array $merged, array $args ) {
 		case 'partners':
 			return isha_home_data_build_partners( $merged );
 	}
-	// hero, founder-story, process: chỉ gồm các trường đã trộn.
+	// hero, founder-story: chỉ gồm các trường đã trộn.
 	return array( 'section' => $section ) + $merged;
 }
 
@@ -793,22 +781,34 @@ function isha_home_data_build_space( array $merged ) {
 }
 
 /**
- * Section Hiệu quả liệu trình: tối đa 5 ảnh trước/sau ĐÃ GHÉP SẴN (mỗi ảnh một tấm, không ghép cặp ở đây). Alt và chú thích lấy từ Thư
- * viện phương tiện; ghi chú miễn trừ là văn bản thuần một dòng.
+ * Section Hiệu quả liệu trình: ĐÚNG 2 cặp ảnh trước/sau, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng (nhóm `pairs`
+ * trong CMS). Cặp thiếu một ảnh hợp lệ thì bỏ. Alt lấy từ Thư viện phương tiện.
  *
- * @param array $merged Dữ liệu đã trộn (title, lead, gallery, note).
- * @return array array() nếu không có ảnh hợp lệ.
+ * @param array $merged Dữ liệu đã trộn (title, lead, pairs).
+ * @return array array() nếu không có cặp ảnh hợp lệ.
  */
 function isha_home_data_build_results( array $merged ) {
-	$images = array();
-	foreach ( isha_home_data_gallery_images( $merged['gallery'], 5 ) as $id ) {
-		$images[] = array(
-			'id'      => $id,
-			'caption' => isha_home_data_plain( wp_get_attachment_caption( $id ) ),
-			'alt'     => isha_home_data_plain( get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
+	$pairs = array();
+	foreach ( array_slice( array_values( (array) $merged['pairs'] ), 0, 2 ) as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$b = isset( $row['before'] ) ? (int) $row['before'] : 0;
+		$a = isset( $row['after'] ) ? (int) $row['after'] : 0;
+		if ( $b < 1 || $a < 1 || ! wp_attachment_is_image( $b ) || ! wp_attachment_is_image( $a ) ) {
+			continue;
+		}
+		$pairs[] = array(
+			'title'      => isha_home_data_plain( isset( $row['title'] ) ? $row['title'] : '' ),
+			'lead'       => isha_home_data_plain( isset( $row['lead'] ) ? $row['lead'] : '' ),
+			'before'     => $b,
+			'after'      => $a,
+			'before_alt' => isha_home_data_plain( get_post_meta( $b, '_wp_attachment_image_alt', true ) ),
+			'after_alt'  => isha_home_data_plain( get_post_meta( $a, '_wp_attachment_image_alt', true ) ),
+			'note'       => isha_home_data_plain( isset( $row['note'] ) ? $row['note'] : '' ),
 		);
 	}
-	if ( ! $images ) {
+	if ( ! $pairs ) {
 		return array();
 	}
 
@@ -816,8 +816,7 @@ function isha_home_data_build_results( array $merged ) {
 		'section' => 'results',
 		'title'   => $merged['title'],
 		'lead'    => $merged['lead'],
-		'note'    => isha_home_data_plain( $merged['note'] ),
-		'images'  => $images,
+		'pairs'   => $pairs,
 	);
 }
 

@@ -166,7 +166,7 @@ function isha_home_contact();                       // array( booking_url, phone
 - `philosophy`: `title`, `lead`, `items` (4 phần tử: `letter`, `en`, `vi`, `desc`).
 - `services`: `title`, `lead`, `groups` (danh sách: `id`, `slug`, `name`, `tagline`, `cover_id`, `cover_video_id`, `url` (link term), `items` (danh sách: `id`, `title`, `url`, `draft` bool)). Nhóm sắp theo `ISHA_Core_Term_Fields::ordered_terms()`; liệu trình sắp `menu_order` rồi tên; chỉ bài đã xuất bản, cộng thêm bài nháp (`draft` true) khi đang xem trước (`function_exists('isha_home_is_preview') && isha_home_is_preview()`) và người xem có `edit_posts`. Không có term nào: `array()`. Nhóm chưa có liệu trình: giữ nhóm với `items` rỗng.
 - `values`: `title`, `items` (5 phần tử: `name`, `desc`, `image` int).
-- `process`: `title`, `items` (5 phần tử: `name`, `desc`).
+- ~~`process`~~: ĐÃ GỠ 07/12/2026 (mục 28).
 - `space`: `title`, `lead`, `images` (danh sách: `id`, `caption`, `alt`). Không ảnh: `array()`.
 - `events` (**đã thay đổi ở mục 22**, cách chọn sự kiện, khoá `tabs`, `initial`, `day`, `month_label`, `year`, `link_label`, `archive_url`, `types`): `title`, `lead`, `events` (danh sách: `id`, `title`, `excerpt`, `type` (tên loại), `start_ts`, `end_ts`, `date_label`, `time_label`, `end_time_label`, `location`, `register_url`, `url`, `image_id`, `portrait_id`, `past` bool). Chỉ sự kiện nổi bật; sự kiện chưa diễn ra (theo `end_ts` nếu có, không thì `start_ts`) đứng trước theo ngày bắt đầu tăng dần, sau đó là sự kiện đã qua gần nhất; tối đa `count`. Không có: `array()`.
 - `articles` (**đã thay đổi ở mục 23**: thêm `eyebrow`, `featured.banner_id`, `list[].image_id`): `eyebrow`, `title`, `link_label`, `archive_url`, `featured` (`id`, `title`, `excerpt`, `image_id`, `banner_id`, `url`, `category`, `date`), `list` (các bài còn lại, tối đa `count - 1`: `id`, `title`, `url`, `category`, `date`, `image_id`). Bài nổi bật đứng đầu rồi mới nhất. Không có `isha_article`: `array()`.
@@ -326,7 +326,7 @@ IIFE, `'use strict'`, phụ thuộc `ISHA.motion` (nếu thiếu thì thoát êm
 - **philosophy**: nền `day`. Logo chữ lớn (`isha_home_wordmark`, `aria-hidden`) trang trí phía trên (~70% bề ngang, chữ Shadow 12% opacity), rồi `<ol>` 4 mục: chữ cái lớn (Garamond accent, Gold), tên tiếng Anh (`.isha-label`), tên tiếng Việt (`.isha-note`), mô tả. Chế độ gọn: `isha-row` 4 khung.
 - **services**: nền `day-warm`. Tiêu đề + câu dẫn, rồi mỗi nhóm là một khung `article` rộng đủ bề ngang: ảnh bìa dọc 4:5 (~55% bề ngang, xen kẽ trái/phải), tên nhóm (`.isha-accent`), tagline (`.isha-note`), danh sách liệu trình (`ul`, mỗi dòng một liên kết, nhãn Montserrat, phân cách đường kẻ mảnh; liệu trình nháp có nhãn "Nháp"), liên kết ghost "Đặt lịch tư vấn riêng". Nhóm chưa có liệu trình: chỉ tagline và nút. Có sẵn `nav.isha-services__index` (6 liên kết neo tới các khung, chỉ báo dạng vạch) ẩn ở GĐ2. Chế độ gọn: `isha-row`, mỗi khung ~88vw.
 - **values**: nền `day-warm`. 5 khung dọc bằng nhau (cao ~60svh) trong một dải; mỗi khung: ảnh tuỳ chọn mờ phía sau (đen trắng, opacity 0,35), tên giá trị (`--isha-fs-sub`), mô tả (luôn hiện ở GĐ2), đường kẻ Gold ở đỉnh khung đầu. Khung là `button.isha-values__trigger` với `aria-expanded` và mô tả luôn có trong DOM (tương tác chọn khung làm ở GĐ5). Chế độ gọn: `isha-row`.
-- **process**: nền `afternoon`. Đường kẻ ngang mảnh có 5 mốc; dưới mỗi mốc: số thứ tự (Montserrat), tên bước, mô tả. Chế độ gọn: `isha-row` (đường kẻ ở trên). Chữ luôn đạt tương phản (không dùng opacity thấp cho chữ thông tin).
+- **process** (ĐÃ GỠ 07/12/2026, mục 28): nền `afternoon`. Đường kẻ ngang mảnh có 5 mốc; dưới mỗi mốc: số thứ tự (Montserrat), tên bước, mô tả. Chế độ gọn: `isha-row` (đường kẻ ở trên). Chữ luôn đạt tương phản (không dùng opacity thấp cho chữ thông tin).
 - **space**: nền `golden`. Câu dẫn, rồi dải ảnh ngang bằng `isha-row` ở mọi kích thước (ảnh xen kẽ dọc cao/ngang rộng, ảnh dùng `isha-strip`/`large`), chú thích Garamond italic lệch dưới ảnh.
 - **events** (giao diện này đã được thay bằng danh sách tạp chí, xem mục 22): nền `golden`. Mỗi sự kiện là thẻ khung 2.39:1 (ảnh `isha-cinema`, chế độ gọn 4:5 dùng `portrait_id` nếu có) với lớp phủ tối chỉ ở nửa dưới để chữ đạt >= 4.5:1; góc dưới trái: loại (nhãn), tên (Garamond accent), ngày giờ + địa điểm (hai dòng riêng, KHÔNG nối bằng dấu chấm giữa), nút "Đăng ký tham dự" (nếu có `register_url`) hoặc "Xem chi tiết"; sự kiện đã qua có nhãn "Đã diễn ra". Ở GĐ2 hiển thị DANH SÁCH các thẻ xếp dọc (carousel làm ở GĐ5); có sẵn markup điều khiển ẩn (`hidden`).
 - **articles**: nền `late-afternoon`. Bài nổi bật (ảnh 4:5, tiêu đề Garamond, excerpt) + danh sách tối đa 3 bài (tiêu đề, chủ đề, ngày; chủ đề và ngày xuống dòng riêng), liên kết "Xem tất cả bài viết" tới `archive_url`. Chế độ gọn: `isha-row` các thẻ.
@@ -736,7 +736,7 @@ Mục này THẮNG mọi mục trước khi mâu thuẫn. Căn cứ: tài liệu
 
 ### 15.1 Quyết định đã chốt
 
-- Trang chủ còn **11 section**, theo thứ tự: `hero` (banner không gian ISHA, giữ hero video hiện tại; khách tự ghép ảnh không gian thành video), `space`, `results`, `services` (Dịch vụ tiêu biểu), `founder-story`, `events`, `articles` (Tin tức), `testimonials`, `process` (giữ nhưng ẩn bằng công tắc CMS), `partners`, `cta`. Đối tác đứng trên Cảnh kết.
+- (Đã lỗi thời, xem mục 28: nay còn **10 section**, không còn `process`.) Trang chủ còn **11 section**, theo thứ tự: `hero` (banner không gian ISHA, giữ hero video hiện tại; khách tự ghép ảnh không gian thành video), `space`, `results`, `services` (Dịch vụ tiêu biểu), `founder-story`, `events`, `articles` (Tin tức), `testimonials`, `process` (giữ nhưng ẩn bằng công tắc CMS), `partners`, `cta`. Đối tác đứng trên Cảnh kết.
 - Gỡ khỏi trang chủ: `story`, `philosophy`, `values` (chuyển sang trang Giới thiệu do theme dựng, giai đoạn sau) và `vision` (thay bằng `founder-story`). **Không xoá dữ liệu:** meta `_isha_home_story`, `_isha_home_philosophy`, `_isha_home_values`, `_isha_home_vision` vẫn còn ở trang chủ (ID 10). Template, khối CSS và khối JS của story, philosophy, values được GIỮ (không chạy vì không có trong DOM) để trang Giới thiệu dùng lại; mặc định của ba section này vẫn ở `isha_home_defaults()`. Template, CSS, JS của vision đã được thay bằng founder-story.
 - **Dịch vụ tiêu biểu** chọn bằng ô tick "Dịch vụ tiêu biểu" trong màn Sửa nhóm dịch vụ (term meta `_isha_featured` = `'1'`). Chưa nhóm nào được tick thì section ẩn.
 - **Hiệu quả liệu trình** dùng bộ ảnh riêng của trang chủ: tối đa 5 ảnh, mỗi ảnh là một tấm khách đã ghép sẵn hai hình trước và sau (không ghép cặp trong hệ thống). Ảnh trước/sau theo nhóm (`_isha_ba_before`, `_isha_ba_after`) chỉ còn hiện ở trang nhóm dịch vụ.
@@ -755,7 +755,7 @@ Mục này THẮNG mọi mục trước khi mâu thuẫn. Căn cứ: tài liệu
 | events | golden | isha-events | isha_home_events | |
 | articles | late-afternoon | isha-articles | isha_home_articles | |
 | testimonials | evening | isha-testimonials | isha_home_testimonials | |
-| process | twilight | isha-process | isha_home_process | đang tắt trong CMS; trước là afternoon |
+| process | (đã gỡ 07/12/2026) | - | - | xem mục 28 |
 | partners | night | isha-partners | isha_home_partners | đứng trên cta |
 | cta | night | isha-home-cta | isha_home_cta | |
 
@@ -1437,4 +1437,16 @@ Yêu cầu gốc: `docs/footer.md` (bản cũ trong worktree `claude/leaflet-bus
 
 Chrome headless: 9 trang (trang chủ, Liên hệ, Giới thiệu, Không gian, Dịch vụ, Tin tức, Sự kiện, Đặt lịch hẹn, Chính sách) × 1440 / 1024 / 390 (trang chủ chỉ 1440): footer không gây cuộn ngang, nút Lên đầu trang không đè phần tử nào của footer, Tầng 1 hiện/ẩn đúng như 27.1, hover CTA đúng, không lỗi console. QA: 573 PASS, 0 FAIL, 1 WARN (cũ).
 
-Tồn đọng không thuộc footer: trang Chính sách khách hàng (Elementor) tự cuộn ngang ~100px do khối `.isha-lp-stack`. Dữ liệu CMS đang là nội dung giữ chỗ (TikTok và Zalo cùng trỏ về link Instagram), cần nhập link thật.
+Tồn đọng không thuộc footer: trang Chính sách khách hàng (Elementor) tự cuộn ngang ~100px do khối `.isha-lp-stack`. Dữ liệu CMS đang là nội dung giữ chỗ (TikTok và Zalo cùng trỏ về link Instagram), cần nhập link thật.
+
+## 28. Gỡ Quy trình, tách ảnh Hiệu quả liệu trình thành hai danh sách (07/12/2026)
+
+- **Gỡ section Quy trình (`process`)**: bỏ khỏi `inc/home/registry.php` (trang chủ còn 10 section; shortcode `[isha_home_process]` biến mất theo), `inc/home/data.php` (mặc định), `isha-core/home-schema.php` (thẻ CMS), xoá `template-parts/home/process.php`, bỏ khối `process` trong `home.css` và `home.js`. Meta cũ `_isha_home_process` được dọn bằng `tools/cleanup-home-meta.php`. Mọi mô tả `process` ở các mục trên (4, 6, 8, 9, 15...) chỉ còn giá trị lịch sử.
+- **Hiệu quả liệu trình (`results`)**: ô `gallery` (ảnh ghép sẵn) được thay bằng `gallery_before` ("Ảnh trước điều trị") và `gallery_after` ("Ảnh sau điều trị"), mỗi ô tối đa 5, cùng cách ghép cặp theo vị trí như nhóm dịch vụ (`_isha_ba_before`, `_isha_ba_after`). `isha_home_data_build_results()` trả `pairs` (before, after, before_alt, after_alt, caption), bỏ cặp thiếu một ảnh hợp lệ; chú thích lấy từ ảnh sau, không có thì ảnh trước. Template `home/results.php` dựng mỗi slide là một cặp ảnh dọc 4:5 (size `isha-frame`) cạnh nhau, nhãn "Trước"/"Sau" dưới từng ảnh; băng chuyền `deck()` giữ nguyên. Dữ liệu `gallery` cũ trong `_isha_home_results` không còn được đọc (dọn bằng cùng công cụ).
+
+### 28.1 Hiệu quả liệu trình: 2 cặp cố định, mỗi cặp một cấu hình riêng, dải biểu tượng (07/12/2026, theo yêu cầu khách hàng)
+
+- ĐÚNG 2 cặp ảnh, lưu ở nhóm `pairs` ×2 của thẻ Hiệu quả liệu trình; mỗi cặp có `title`, `lead`, `before` (ảnh trước), `after` (ảnh sau) và `note` riêng (thay cho các ô `gallery`, `gallery_before`, `gallery_after` và `note` dùng chung từng có). Section vẫn có `title` và `lead` riêng làm tiêu đề chung (h2). `isha_home_data_build_results()` bỏ cặp thiếu một ảnh hợp lệ. Cả hai cặp hiện cùng lúc (hai cột ở màn hình rộng, một cột ở chế độ gọn 900/560), KHÔNG còn băng chuyền: bỏ `data-isha-results`, cụm phân trang, khối `register('results')` và hàm `deck()` trong `home.js`, bỏ CSS `.is-carousel` của results. Hàm `carousel()` trong `home.js` hiện không còn nơi gọi.
+- Nhãn "Trước"/"Sau" là chuỗi cố định của theme (dịch bằng TranslatePress).
+- Dải 4 biểu tượng (`points`, `.isha-results__points`) từng được thêm trong ngày rồi GỠ theo yêu cầu: không còn nhóm `points`, SVG, CSS hay dữ liệu mặc định nào.
+- Admin: nhóm trong lược đồ có thêm khoá tuỳ chọn `columns` (1 đến 4); nhóm `pairs` đặt `columns => 2` nên Cặp ảnh 1 và 2 đứng cạnh nhau (`.isha-home__group--cols` trong `admin-home.css`, từ 960px; hẹp hơn xếp dọc).

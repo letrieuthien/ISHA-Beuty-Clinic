@@ -393,10 +393,14 @@ class ISHA_Core_Home_Fields {
 			$label = __( 'Mục %d', 'isha-core' );
 		}
 
+		// Số cột khi hiển thị các mục cạnh nhau trong admin (tuỳ chọn, 1 đến 4; mặc định 1 cột).
+		$columns = ( isset( $group['columns'] ) && is_numeric( $group['columns'] ) ) ? max( 1, min( 4, (int) $group['columns'] ) ) : 1;
+
 		return array(
-			'label'  => $label,
-			'count'  => $count,
-			'fields' => $fields,
+			'label'   => $label,
+			'count'   => $count,
+			'columns' => $columns,
+			'fields'  => $fields,
 		);
 	}
 
@@ -863,7 +867,8 @@ class ISHA_Core_Home_Fields {
 		}
 
 		foreach ( $def['groups'] as $gkey => $group ) {
-			echo '<div class="isha-home__group">';
+			$cols = isset( $group['columns'] ) ? (int) $group['columns'] : 1;
+			echo '<div class="isha-home__group' . ( $cols > 1 ? ' isha-home__group--cols' : '' ) . '"' . ( $cols > 1 ? ' style="--isha-cols:' . (int) $cols . '"' : '' ) . '>';
 			for ( $i = 0; $i < $group['count']; $i++ ) {
 				$item = ( isset( $stored[ $gkey ][ $i ] ) && is_array( $stored[ $gkey ][ $i ] ) ) ? $stored[ $gkey ][ $i ] : array();
 
