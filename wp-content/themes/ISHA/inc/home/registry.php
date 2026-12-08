@@ -46,7 +46,7 @@ function isha_home_sections_base() {
 		$tones = array(
 			'hero'          => 'night',
 			'space'         => 'paper',
-			'results'       => 'day',
+			'results'       => 'noir', // 08/12/2026: "Phòng triển lãm ban đêm": nền tối, đường liner vàng kim, 2 ô trước/sau là điểm nhấn.
 			'services'      => 'day',
 			'founder-story' => 'noir', // Soft Dark #141414 full-bleed (19/11/2026): section điểm nhấn điện ảnh giữa hai section sáng.
 			'events'        => 'paper',

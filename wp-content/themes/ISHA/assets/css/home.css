@@ -2837,80 +2837,116 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 
 /* >>> results */
 /* ==========================================================================
-   RESULTS: Hiệu quả liệu trình (nền day, template-parts/home/results.php); từ 07/12/2026 gồm ĐÚNG 2 cặp ảnh trước/sau hiện cùng lúc
-   (không băng chuyền).
+   RESULTS: Hiệu quả liệu trình, "Phòng triển lãm ban đêm" (template-parts/home/results.php; thiết kế lại 08/12/2026, nhánh design/results-noir-liner)
 
-   - Mỗi cặp: hai ảnh dọc 4:5 (size isha-frame đã cắt đúng 4:5) đứng cạnh nhau trong khung viền vàng kim loại 1px (--metal-light qua
-     border-image, dự phòng màu accent) cách ảnh một lớp viền trong màu nền; nhãn "Trước"/"Sau" dưới từng ảnh (không đè lên ảnh);
-     mỗi cặp có tiêu đề (h3) và câu dẫn phía trên, ghi chú miễn trừ (.isha-note) căn giữa phía dưới. Hai cặp xếp hai cột; chế độ gọn (900/560)
-     một cột.
-   - Màu (tông day): chữ Shadow trên Daylight 14.09:1, chú thích và ghi chú --tone-soft 7.97:1.
+   - Tông noir như Founder và Tin tức: nền Soft Dark #141414, chữ kem (17:1). Vàng đồng #8e6837 CHỈ cho nét (viền, vạch, đường liner); chữ vàng
+     nhỏ dùng #c9a46a (8,4:1). Không có màu mới ngoài token sẵn có và #c9a46a.
+   - ĐÚNG 2 cặp, mỗi cặp là một "diptych": hai ảnh dọc 4:5 (size isha-frame) liền nhau, ngăn bằng vạch vàng kim (--metal-light), trong khung viền vàng
+     1px có vệt ánh kim chạy quanh chu vi (conic-gradient xoay bằng @property, cùng cách khung Founder, 11 giây một vòng, hai khung lệch pha).
+   - Điểm nhấn: ảnh trước giảm bão hoà và độ sáng (0,72 / 0,85, như ảnh phụ của Tin tức), ảnh sau nguyên bản kèm vầng sáng đồng dịu phía sau; rê chuột
+     thật vào cặp thì ảnh trước về nguyên bản. Nhãn "Trước"/"Sau" Garamond dưới từng ảnh, nhãn "Sau" vàng #c9a46a (không đè lên ảnh).
+   - Lớp liner (.isha-results__liner, aria-hidden, nằm dưới nội dung): (1) các đường liner vàng song song 115° trôi chậm, vòng lặp liền mạch nhờ dịch
+     đúng một chu kỳ bằng transform; (2) ba đường cong mảnh, mỗi đường có một vệt sáng chạy (stroke-dashoffset). Mặt nạ elip làm mờ dần ra mép.
+     Chỉ chạy khi section trong khung nhìn (home.js thêm .is-live) và trong html.isha-motion-on; giảm chuyển động hoặc không JS thì tĩnh.
+   - Chế độ gọn (900/560): một cột, cặp rộng tối đa 520px; bỏ ba đường cong để nhẹ máy.
+   - Vừa một màn hình: padding-block section giảm; cặp rộng tối đa theo chiều cao khung nhìn (ảnh cao tối đa ~42% màn hình).
    ========================================================================== */
 
+@property --rs-sweep {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+.isha-home .isha-results {
+	isolation: isolate;
+	overflow: hidden;
+	padding-block: clamp(56px, 8vh, 104px);
+}
+
+/* Lớp liner ---------------------------------------------------------------- */
+.isha-home .isha-results__liner {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 48%, #000 28%, transparent 100%);
+	mask-image: radial-gradient(ellipse 85% 75% at 50% 48%, #000 28%, transparent 100%);
+}
+
+/* Đường liner song song 115°: chu kỳ --p; lớp lớn hơn section một chu kỳ mỗi phía để khi dịch đúng một chu kỳ vẫn kín và liền mạch. */
+.isha-home .isha-results__lines {
+	--p: 30px;
+
+	position: absolute;
+	inset: calc(var(--p) * -3);
+	background: repeating-linear-gradient(115deg, transparent 0, transparent calc(var(--p) - 2px), var(--isha-gold) calc(var(--p) - 1px), transparent var(--p));
+	opacity: 0.32;
+}
+
+.isha-home .isha-results__flow {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke-linecap: round;
+}
+
+.isha-home .isha-results__flow path {
+	vector-effect: non-scaling-stroke;
+}
+
+.isha-home .isha-results__flow-base {
+	stroke: var(--isha-gold);
+	stroke-width: 1;
+	opacity: 0.45;
+}
+
+/* Vệt sáng: nét ngắn (80/1000 chiều dài đường) chạy dọc đường cong; tĩnh thì ẩn. */
+.isha-home .isha-results__flow-run {
+	stroke: var(--isha-metal-light);
+	stroke-width: 1.5;
+	stroke-dasharray: 80 920;
+	stroke-dashoffset: 80;
+	opacity: 0;
+}
+
+/* Danh sách hai cặp --------------------------------------------------------- */
 .isha-home .isha-results__list {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: clamp(32px, 5vw, 64px);
+	gap: clamp(28px, 4vw, 56px);
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
+/* Vầng sáng đồng dịu sau nửa ảnh sau (đặt sau nội dung nhờ isolation). */
 .isha-home .isha-results__item {
+	position: relative;
+	isolation: isolate;
 	min-width: 0;
 	margin: 0;
 	padding: 0;
 }
 
+.isha-home .isha-results__item::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 12% -8% 4% 28%;
+	background: radial-gradient(closest-side, var(--isha-gold), transparent);
+	opacity: 0.22;
+	pointer-events: none;
+}
+
 .isha-home .isha-results__figure {
 	display: grid;
 	justify-items: center;
-	gap: 16px;
+	gap: 18px;
 	margin: 0;
-}
-
-.isha-home .isha-results__frame {
-	box-sizing: border-box;
-	width: 100%;
-	padding: clamp(8px, 1vw, 14px);
-	border: 1px solid var(--tone-accent);
-	border-image: var(--metal-light) 1;
-	background-color: var(--tone-bg);
-}
-
-/* Cặp ảnh: hai nửa 4:5 bằng nhau. */
-.isha-home .isha-results__pair {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: clamp(6px, 0.8vw, 12px);
-}
-
-.isha-home .isha-results__half {
-	display: grid;
-	gap: 10px;
-	justify-items: center;
-	min-width: 0;
-}
-
-.isha-home .isha-results__view {
-	display: block;
-	width: 100%;
-	aspect-ratio: 4 / 5;
-	overflow: hidden;
-	background-color: var(--tone-ph);
-}
-
-/* Ảnh đã cắt đúng 4:5 ở size isha-frame nên lấp đầy ô, không méo. */
-.isha-home .isha-results__img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.isha-home .isha-results__tag {
-	color: var(--tone-soft);
-	text-align: center;
 }
 
 .isha-home .isha-results__head {
@@ -2933,9 +2969,99 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	color: var(--tone-fg);
 }
 
+/* Vạch đồng ngắn dưới tiêu đề (như dưới tên ở Founder). */
+.isha-home .isha-results__title::after {
+	content: "";
+	display: block;
+	width: 28px;
+	height: 1px;
+	margin: 10px auto 0;
+	background-color: var(--tone-accent);
+}
+
 .isha-home .isha-results__lead {
 	margin: 0;
+	color: var(--tone-soft);
 	text-align: center;
+}
+
+/* Khung diptych: viền vàng 1px + vệt ánh kim chạy quanh (chỉ phần viền hiện nhờ mask). */
+.isha-home .isha-results__frame {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc(var(--isha-vh) * 0.68);
+	border: 1px solid var(--tone-accent);
+	background-color: var(--tone-bg);
+}
+
+.isha-home .isha-results__frame::after {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	z-index: 3;
+	padding: 2px;
+	background: conic-gradient(from var(--rs-sweep), var(--isha-gold) 0deg, var(--isha-gold) 286deg, #c9a46a 316deg, var(--isha-metal-light) 332deg, #c9a46a 346deg, var(--isha-gold) 360deg);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	pointer-events: none;
+}
+
+.isha-home .isha-results__pair {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Vạch ngăn giữa hai ảnh. */
+.isha-home .isha-results__divider {
+	position: absolute;
+	inset-block: 0;
+	left: 50%;
+	z-index: 2;
+	width: 1px;
+	background: var(--metal-light);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.isha-home .isha-results__half {
+	display: grid;
+	min-width: 0;
+}
+
+.isha-home .isha-results__view {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	background-color: var(--tone-ph);
+}
+
+/* Ảnh đã cắt đúng 4:5 ở size isha-frame nên lấp đầy ô, không méo. Ảnh trước trầm hơn để ảnh sau là điểm nhấn. */
+.isha-home .isha-results__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.isha-home .isha-results__half--before .isha-results__img {
+	filter: saturate(0.72) brightness(0.85);
+	transition: filter 600ms var(--isha-ease-out);
+}
+
+/* Nhãn: nằm dưới khung, căn dưới từng nửa. */
+.isha-home .isha-results__tag {
+	display: block;
+	padding-top: 10px;
+	color: var(--tone-soft);
+	text-align: center;
+}
+
+.isha-home .isha-results__half--after .isha-results__tag {
+	color: #c9a46a;
 }
 
 .isha-home .isha-results__note {
@@ -2946,9 +3072,17 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	text-align: center;
+	color: var(--tone-soft);
 }
 
-/* Chế độ gọn: một cột. */
+/* Rê chuột thật: ảnh trước về nguyên bản. */
+@media (hover: hover) and (pointer: fine) {
+	.isha-home .isha-results__item:hover .isha-results__half--before .isha-results__img {
+		filter: none;
+	}
+}
+
+/* Chế độ gọn: một cột; bỏ ba đường cong. */
 @media (max-width: 900px), (max-height: 560px) {
 	.isha-home .isha-results__list {
 		grid-template-columns: minmax(0, 1fr);
@@ -2959,12 +3093,80 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 		max-width: 520px;
 		margin-inline: auto;
 	}
+
+	.isha-home .isha-results__frame {
+		max-width: none;
+	}
+
+	.isha-home .isha-results__flow {
+		display: none;
+	}
+}
+
+/* Chuyển động: chỉ khi trang chạy chế độ phim và section trong khung nhìn (home.js thêm .is-live). Giảm chuyển động: main.css đã tắt animation. */
+@media (prefers-reduced-motion: no-preference) {
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__lines {
+		animation: isha-results-drift 5s linear infinite;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__flow-run {
+		opacity: 0.9;
+		animation: isha-results-run 16s linear infinite;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__flow-run--2 {
+		animation-duration: 21s;
+		animation-delay: -7s;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__flow-run--3 {
+		animation-duration: 26s;
+		animation-delay: -13s;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__frame::after {
+		animation: isha-results-sweep 11s linear infinite;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__item:nth-child(2) .isha-results__frame::after {
+		animation-delay: -5.5s;
+	}
+}
+
+/* Dịch đúng một chu kỳ (--p) theo hướng vuông góc với đường kẻ 115° (sin 115° = 0,906; cos 65° = 0,4226): vòng lặp liền mạch. */
+@keyframes isha-results-drift {
+	to {
+		transform: translate3d(calc(var(--p) * 0.906), calc(var(--p) * 0.4226), 0);
+	}
+}
+
+@keyframes isha-results-run {
+	from {
+		stroke-dashoffset: 80;
+	}
+
+	to {
+		stroke-dashoffset: -920;
+	}
+}
+
+@keyframes isha-results-sweep {
+	to {
+		--rs-sweep: 360deg;
+	}
 }
 
 @media (forced-colors: active) {
+	.isha-home .isha-results__liner {
+		display: none;
+	}
+
 	.isha-home .isha-results__frame {
-		border-image: none;
 		border-color: CanvasText;
+	}
+
+	.isha-home .isha-results__frame::after {
+		display: none;
 	}
 }
 /* <<< results */

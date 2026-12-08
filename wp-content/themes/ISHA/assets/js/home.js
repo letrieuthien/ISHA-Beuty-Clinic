@@ -1854,7 +1854,21 @@
 }() );
 /* <<< space-hint */
 /* >>> results */
-	// Hiệu quả liệu trình: từ 07/12/2026 là 2 cặp ảnh trước/sau hiện cùng lúc và dải biểu tượng, không còn băng chuyền, không cần JS.
+	// Hiệu quả liệu trình: 2 cặp ảnh trước/sau hiện cùng lúc, không băng chuyền. JS chỉ bật .is-live khi section trong khung nhìn để các animation
+	// vô tận (đường liner, vệt ánh kim ở khung) chỉ chạy khi đang xem; không JS hoặc giảm chuyển động thì tĩnh.
+	register( 'results', function ( root, ctx ) {
+		if ( ! enhanced() || reduced() ) {
+			return;
+		}
+		ctx.motion.inView( root, function ( v ) {
+			root.classList.toggle( 'is-live', !! v );
+		}, { threshold: 0.05 } );
+		onMode( 'reduced', function ( on ) {
+			if ( on ) {
+				root.classList.remove( 'is-live' );
+			}
+		} );
+	} );
 /* <<< results */
 /* >>> events */
 	// Sự kiện: không còn băng chuyền (từ 19/11/2026 là danh sách tạp chí); hành vi nằm ở script module assets/js/events-list/main.js.
