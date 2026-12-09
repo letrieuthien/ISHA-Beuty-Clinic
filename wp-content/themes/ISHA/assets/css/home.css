@@ -2916,8 +2916,9 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 /* Danh sách hai cặp --------------------------------------------------------- */
 .isha-home .isha-results__list {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: clamp(28px, 4vw, 56px);
+	grid-template-columns: repeat(2, minmax(0, min(calc((100vh - 300px) * 0.8), 100%)));
+	justify-content: center;
+	gap: clamp(16px, 2.2vw, 32px);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -2949,14 +2950,6 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	margin: 0;
 }
 
-.isha-home .isha-results__head {
-	display: grid;
-	justify-items: center;
-	gap: 8px;
-	width: 100%;
-	text-align: center;
-}
-
 .isha-home .isha-results__title {
 	margin: 0;
 	font-family: var(--font-body);
@@ -2966,6 +2959,7 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	letter-spacing: 0;
 	text-transform: none;
 	text-wrap: balance;
+	text-align: center;
 	color: var(--tone-fg);
 }
 
@@ -2979,9 +2973,11 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	background-color: var(--tone-accent);
 }
 
-.isha-home .isha-results__lead {
-	margin: 0;
-	color: var(--tone-soft);
+/* Tiêu đề section ở giữa, phía trên hai cặp ảnh. */
+.isha-home .isha-results > .isha-wrap > .isha-sec__head {
+	display: grid;
+	justify-items: center;
+	margin-bottom: clamp(32px, 4vw, 56px);
 	text-align: center;
 }
 
@@ -3080,6 +3076,138 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	.isha-home .isha-results__item:hover .isha-results__half--before .isha-results__img {
 		filter: none;
 	}
+}
+
+/* Vòng 2 (08/12/2026): section cao bằng màn hình, cặp ảnh vuông, nhãn trên ảnh, tiêu đề trong khung nền đen, ghi chú góc dưới trái. */
+.isha-home .isha-results {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100svh;
+	padding-block: clamp(40px, 6vh, 72px) clamp(72px, 12vh, 112px);
+}
+
+.isha-home .isha-results > .isha-wrap {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: center;
+	width: 100%;
+}
+
+/* Khung vuông: cạnh theo chiều cao màn hình, tiêu đề trên và cặp ảnh chữ nhật lấp phần còn lại. */
+.isha-home .isha-results__frame {
+	display: flex;
+	flex-direction: column;
+	aspect-ratio: 1 / 1;
+	width: 100%;
+	max-width: 100%;
+	margin-inline: auto;
+	border-radius: 6px;
+	background-color: var(--tone-bg);
+}
+
+.isha-home .isha-results__frame::after {
+	border-radius: inherit;
+}
+
+/* Tiêu đề nằm trong khung, nền đen ở trên cặp ảnh. */
+.isha-home .isha-results__title {
+	padding: 14px 16px 12px;
+	border-radius: 6px 6px 0 0;
+	background-color: var(--tone-bg);
+	font-size: calc(var(--isha-fs-sub) * 1.05);
+}
+
+.isha-home .isha-results__title::after {
+	display: none;
+}
+
+.isha-home .isha-results__pair {
+	flex: 1 1 0;
+	min-height: 0;
+	gap: clamp(4px, 0.6vw, 32px);
+	padding: 8px;
+	background-color: var(--tone-bg);
+}
+
+.isha-home .isha-results__half {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	min-height: 0;
+}
+
+/* Nhãn Trước/Sau nằm TRÊN ảnh: khung nhỏ, nền đen, viền vàng mảnh, bo góc nhẹ. */
+.isha-home .isha-results__tag {
+	display: inline-block;
+	align-self: center;
+	padding: 4px 12px;
+	border: 1px solid var(--isha-gold);
+	border-radius: 4px;
+	background-color: var(--tone-bg);
+	font-size: 11px;
+	line-height: 1.4;
+	letter-spacing: 0.12em;
+	text-align: center;
+	text-decoration: none;
+}
+
+/* Ảnh chữ nhật (4:5), lấp đầy phần khung còn lại, nền đen, bo góc nhẹ. */
+.isha-home .isha-results__view {
+	position: relative;
+	flex: 1 1 0;
+	min-height: 0;
+	aspect-ratio: auto;
+	border-radius: 4px;
+	background-color: var(--tone-bg);
+}
+
+.isha-home .isha-results__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 4px;
+}
+
+/* Ghi chú chung: góc dưới trái, hai dòng, 11px, nghiêng, có dấu * phía trước. */
+.isha-home .isha-results__note {
+	position: absolute;
+	left: clamp(16px, 3vw, 40px);
+	bottom: calc(clamp(16px, 3vh, 32px) + 16px);
+	max-width: 460px;
+	margin: 0;
+	font-family: var(--font-body);
+	font-style: italic;
+	font-size: 14px;
+	letter-spacing: 0.025rem;
+	line-height: 1.5;
+	text-align: left;
+	color: var(--tone-soft);
+}
+
+/* Tia sáng rays-far.svg đặt giữa section (thử nghiệm, 09/12/2026): opacity 0,35, nằm dưới nội dung. */
+.isha-home .isha-results::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: url("../img/intro/rays-far.svg") center / min(120vmin, 1100px) auto no-repeat;
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.isha-home .isha-results > .isha-wrap,
+.isha-home .isha-results__note {
+	z-index: 1;
+}
+
+/* Nền đen thuần: bỏ lớp liner vàng trang trí (khách hàng thấy rối mắt). */
+.isha-home .isha-results__liner {
+	display: none;
 }
 
 /* Chế độ gọn: một cột; bỏ ba đường cong. */

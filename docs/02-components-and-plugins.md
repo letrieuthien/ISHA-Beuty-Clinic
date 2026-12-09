@@ -92,7 +92,7 @@ Lưu ý: không có khoá "ngày đăng ký/đồng ý" nào khác; `_isha_statu
 |---|---|---|---|---|
 | `hero` | Hero và intro | 10 | `intro_enabled` (bool), `intro_text`, `eyebrow` (h1), `title`, `description`, `button_label` | `video_landscape`, `video_portrait`, `poster_landscape`, `poster_portrait` |
 | `space` | Không gian ISHA | 4 | `title`, `lead`, `link_label`, `gallery` | gallery tối đa 12 (ảnh dự phòng) |
-| `results` | Hiệu quả liệu trình | 2 + nhóm `pairs` ×2 | `title`, `lead` (của section); mỗi `pairs[i]`: `title`, `lead`, `before` (ảnh), `after` (ảnh), `note` | ĐÚNG 2 cặp hiện cùng lúc, mỗi cặp một cấu hình tiêu đề, câu dẫn, ghi chú riêng (từ 07/12/2026); trong admin hai cặp xếp 2 cột (khoá `columns` của nhóm) |
+| `results` | Hiệu quả liệu trình | 1 + nhóm `pairs` ×2 | `title` (của section); mỗi `pairs[i]`: `title`, `before` (ảnh), `after` (ảnh), `note` | ĐÚNG 2 cặp hiện cùng lúc, mỗi cặp một tiêu đề, ảnh trước, ảnh sau, ghi chú riêng (từ 08/12/2026: bỏ câu dẫn section và câu dẫn từng cặp; tiêu đề section căn giữa). Trong admin hai cặp xếp 2 cột (khoá `columns`) |
 | `services` | Dịch vụ tiêu biểu | 3 | `title`, `lead`, `link_label` | nhóm lấy từ term meta `_isha_featured` |
 | `founder-story` | Founder | 7 | `title`, `quote`, `story`, `name`, `role`, `portrait`, `gallery` | gallery tối đa 20 |
 | `events` | Workshop & sự kiện | 3 | `title`, `lead`, `link_label` | sự kiện lấy từ CPT |

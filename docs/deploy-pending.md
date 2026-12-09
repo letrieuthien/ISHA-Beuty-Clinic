@@ -26,3 +26,18 @@ Sau khi upload:
 4. TranslatePress: dịch nhãn "Trước", "Sau" ở bản EN.
 
 Không thuộc đợt upload (chỉ ở máy dev): `tools/cleanup-home-meta.php`, thư mục `docs/`.
+
+## Đợt 08/12/2026: thiết kế lại Hiệu quả liệu trình (nhánh `design/results-noir-liner`, CHƯA merge, CHƯA deploy)
+
+Chỉ upload khi nhánh được duyệt và merge vào `main`. Cả 4 file đều đã nằm trong danh sách đợt 07/12 ở trên, nên nếu đợt 07/12 chưa lên production thì chỉ upload BẢN MỚI NHẤT của các file này, không upload hai lần.
+
+| File | Thao tác | Ghi chú |
+|---|---|---|
+| `wp-content/themes/ISHA/inc/home/registry.php` | Ghi đè | Tông `results` đổi sang `noir` |
+| `wp-content/themes/ISHA/template-parts/home/results.php` | Ghi đè | Lớp liner trang trí, vạch ngăn, class before/after |
+| `wp-content/themes/ISHA/assets/css/home.css` | Ghi đè | Viết lại khối `results` |
+| `wp-content/themes/ISHA/assets/js/home.js` | Ghi đè | Khối `results` bật `.is-live` khi trong khung nhìn |
+
+Vòng 2 (cùng đợt): section cao 100vh, khung cặp ảnh vuông (ảnh bên trong 4:5), nhãn Trước/Sau là thẻ có viền vàng nằm trên ảnh, tiêu đề căn giữa, tiêu đề trong khung nền đen, ghi chú chung góc dưới trái (lấy ghi chú cặp đầu tiên có chữ). Cùng 4 file ở trên.
+Bổ sung: bỏ "Câu dẫn section" và "Câu dẫn" của từng cặp; tiêu đề section căn giữa. Giá trị lead đã lưu trong DB không còn được đọc (không cần dọn gấp).
+Revert: quay về nhánh `main` (hoặc `git revert ed5e2d3`).

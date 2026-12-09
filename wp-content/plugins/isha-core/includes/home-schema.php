@@ -142,18 +142,12 @@ return array(
 	),
 	'results'       => array(
 		'label'  => __( 'Hiệu quả liệu trình', 'isha-core' ),
-		'note'   => __( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, đúng 2 cặp hiện cùng lúc. Mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng; cặp thiếu một trong hai ảnh thì không hiện, không có cặp nào thì section ẩn.', 'isha-core' ),
+		'note'   => __( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, đúng 2 cặp hiện cùng lúc. Mỗi cặp có tiêu đề, ảnh trước, ảnh sau và ghi chú riêng; cặp thiếu một trong hai ảnh thì không hiện, không có cặp nào thì section ẩn.', 'isha-core' ),
 		'fields' => array(
 			'title' => array(
 				'type'  => 'text',
 				'label' => __( 'Tiêu đề section', 'isha-core' ),
 				'max'   => 80,
-			),
-			'lead'  => array(
-				'type'  => 'textarea',
-				'label' => __( 'Câu dẫn section', 'isha-core' ),
-				'max'   => 200,
-				'rows'  => 2,
 			),
 		),
 		'groups' => array(
@@ -167,12 +161,6 @@ return array(
 						'type'  => 'text',
 						'label' => __( 'Tiêu đề', 'isha-core' ),
 						'max'   => 80,
-					),
-					'lead'   => array(
-						'type'  => 'textarea',
-						'label' => __( 'Câu dẫn', 'isha-core' ),
-						'max'   => 200,
-						'rows'  => 2,
 					),
 					'before' => array(
 						'type'  => 'image',

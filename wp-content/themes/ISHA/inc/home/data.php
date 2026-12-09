@@ -98,22 +98,19 @@ function isha_home_defaults( $section = '' ) {
 		case 'results':
 			return array(
 				'title'  => __( 'Hiệu quả liệu trình', 'isha' ),
-				'lead'   => __( 'Kết quả sau liệu trình, ghi lại bằng hình ảnh trước và sau.', 'isha' ),
 				// ĐÚNG 2 cặp, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng.
 				'pairs'  => array(
 					array(
 						'title'  => __( 'Chăm sóc đều đặn', 'isha' ),
-						'lead'   => __( 'Thói quen đơn giản cho làn da khỏe.', 'isha' ),
 						'before' => 0,
 						'after'  => 0,
-						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ. Kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
+						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
 					),
 					array(
 						'title'  => __( 'Liệu trình theo phác đồ riêng', 'isha' ),
-						'lead'   => __( 'Ghi lại bằng hình ảnh trước và sau liệu trình.', 'isha' ),
 						'before' => 0,
 						'after'  => 0,
-						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ. Kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
+						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
 					),
 				),
 			);
@@ -784,7 +781,7 @@ function isha_home_data_build_space( array $merged ) {
  * Section Hiệu quả liệu trình: ĐÚNG 2 cặp ảnh trước/sau, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng (nhóm `pairs`
  * trong CMS). Cặp thiếu một ảnh hợp lệ thì bỏ. Alt lấy từ Thư viện phương tiện.
  *
- * @param array $merged Dữ liệu đã trộn (title, lead, pairs).
+ * @param array $merged Dữ liệu đã trộn (title, pairs).
  * @return array array() nếu không có cặp ảnh hợp lệ.
  */
 function isha_home_data_build_results( array $merged ) {
@@ -800,7 +797,6 @@ function isha_home_data_build_results( array $merged ) {
 		}
 		$pairs[] = array(
 			'title'      => isha_home_data_plain( isset( $row['title'] ) ? $row['title'] : '' ),
-			'lead'       => isha_home_data_plain( isset( $row['lead'] ) ? $row['lead'] : '' ),
 			'before'     => $b,
 			'after'      => $a,
 			'before_alt' => isha_home_data_plain( get_post_meta( $b, '_wp_attachment_image_alt', true ) ),
@@ -815,7 +811,6 @@ function isha_home_data_build_results( array $merged ) {
 	return array(
 		'section' => 'results',
 		'title'   => $merged['title'],
-		'lead'    => $merged['lead'],
 		'pairs'   => $pairs,
 	);
 }

@@ -1450,3 +1450,12 @@ Tồn đọng không thuộc footer: trang Chính sách khách hàng (Elementor)
 - Nhãn "Trước"/"Sau" là chuỗi cố định của theme (dịch bằng TranslatePress).
 - Dải 4 biểu tượng (`points`, `.isha-results__points`) từng được thêm trong ngày rồi GỠ theo yêu cầu: không còn nhóm `points`, SVG, CSS hay dữ liệu mặc định nào.
 - Admin: nhóm trong lược đồ có thêm khoá tuỳ chọn `columns` (1 đến 4); nhóm `pairs` đặt `columns => 2` nên Cặp ảnh 1 và 2 đứng cạnh nhau (`.isha-home__group--cols` trong `admin-home.css`, từ 960px; hẹp hơn xếp dọc).
+
+### 28.2 Hiệu quả liệu trình: nền noir, đường liner vàng, diptych (08/12/2026, nhánh `design/results-noir-liner`)
+
+- Nhánh thử nghiệm từ `main` (commit `ed5e2d3`); không hợp được thì quay về `main` hoặc `git revert ed5e2d3`, không mất dữ liệu CMS (không đổi schema).
+- Tông `results` đổi `day` → `noir` (`inc/home/registry.php`). Section nằm giữa Không gian (paper) và Dịch vụ (day) nên có hai mối nối sáng/tối do lớp sky xử lý; cần kiểm bằng mắt.
+- Mỗi cặp là diptych 4:5 liền nhau, vạch ngăn `--metal-light`, khung viền vàng 1px kèm vệt ánh kim xoay (`@property --rs-sweep`, 11 giây, hai khung lệch pha). Ảnh trước `saturate(.72) brightness(.85)` (rê chuột thật thì về nguyên bản), ảnh sau nguyên bản kèm vầng sáng đồng `opacity .22`. Khung cao tối đa theo chiều cao khung nhìn (`max-width: --isha-vh × 0.68`).
+- Lớp `.isha-results__liner` (aria-hidden, `z-index: -1`): các đường liner vàng song song 115° trôi chậm (chu kỳ `--p: 30px`, dịch đúng một chu kỳ bằng transform trong 5 giây, vòng lặp liền mạch) và 3 đường cong SVG có vệt sáng chạy (`stroke-dashoffset`, 16/21/26 giây). Mặt nạ elip làm mờ ra mép. Chế độ gọn bỏ 3 đường cong.
+- Vòng lặp vô tận chỉ chạy khi `html.isha-motion-on`, không giảm chuyển động và section đang trong khung nhìn: `home.js` khối results gọi `ctx.motion.inView` rồi bật/tắt `.is-live` trên section. Không JS hoặc giảm chuyển động thì tĩnh. Chưa có nút tạm dừng (đã thống nhất với chủ dự án); tiêu chí WCAG 2.2.2 chưa được kiểm chứng đầy đủ.
+- Chưa kiểm: PHP lint, trình duyệt thật (FPS trên GPU tích hợp, mối nối sky, 1440×900, 1366×768, 390 px).
