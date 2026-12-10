@@ -9,7 +9,8 @@
  * - Ẩn nhóm = ẩn mọi menu trong nhóm; ẩn menu = ẩn mọi menu con đang đặt dưới nó.
  * - Với người có quyền manage_options: trang ISHA Menu, menu đang chứa nó và nhóm chứa menu đó không bao giờ bị ẩn,
  *   để không tự khoá mình khỏi trình chỉnh sửa.
- * - Mục bị ẩn cũng bị chặn khi mở thẳng bằng URL (ISHA_Menu_Access).
+ * - Mục bị ẩn cũng bị chặn khi mở thẳng bằng URL (ISHA_Menu_Access), trừ mục đặt cờ 'soft' ("chỉ ẩn trên menu").
+ *   Giá trị trong kết quả hidden_ids: true = ẩn và chặn, 'soft' = chỉ ẩn trên menu.
  *
  * @package ISHA_Menu_Manage
  */
@@ -53,7 +54,7 @@ class ISHA_Menu_Visibility {
 	 * @param array    $tree     Cây cấu hình.
 	 * @param string[] $roles    Vai trò của người dùng.
 	 * @param string   $protect  id mục không bao giờ ẩn cùng chuỗi cha của nó ('' = không bảo vệ).
-	 * @return array id => true
+	 * @return array id => true (ẩn và chặn) | 'soft' (chỉ ẩn trên menu)
 	 */
 	public static function hidden_ids( array $tree, array $roles, $protect = '' ) {
 		$hidden = array();
@@ -63,9 +64,9 @@ class ISHA_Menu_Visibility {
 			}
 			if ( 'group' === $node['type'] ) {
 				$keep_group = '' !== $protect && self::group_contains( $node, $protect );
-				$group_off  = ! $keep_group && self::node_hidden( $node, $roles );
+				$group_mode = ( ! $keep_group && self::node_hidden( $node, $roles ) ) ? self::mode( $node ) : false;
 				foreach ( isset( $node['children'] ) ? (array) $node['children'] : array() as $menu ) {
-					self::collect_menu( $menu, $roles, $protect, $group_off, $hidden );
+					self::collect_menu( $menu, $roles, $protect, $group_mode, $hidden );
 				}
 			} elseif ( 'menu' === $node['type'] ) {
 				self::collect_menu( $node, $roles, $protect, false, $hidden );
@@ -80,7 +81,7 @@ class ISHA_Menu_Visibility {
 	 * @param array    $menu    Nút menu.
 	 * @param string[] $roles   Vai trò.
 	 * @param string   $protect id được bảo vệ.
-	 * @param bool     $forced  Ẩn do nhóm cha bị ẩn.
+	 * @param mixed    $forced  Chế độ ẩn do nhóm cha: false | true | 'soft'.
 	 * @param array    $hidden  Kết quả (tham chiếu).
 	 */
 	private static function collect_menu( $menu, array $roles, $protect, $forced, array &$hidden ) {
@@ -88,18 +89,46 @@ class ISHA_Menu_Visibility {
 			return;
 		}
 		$keep_menu = '' !== $protect && self::menu_contains( $menu, $protect );
-		$menu_off  = ! $keep_menu && ( $forced || self::node_hidden( $menu, $roles ) );
-		if ( $menu_off ) {
-			$hidden[ $menu['id'] ] = true;
+		$menu_mode = false;
+		if ( ! $keep_menu ) {
+			$menu_mode = self::merge( $forced, self::node_hidden( $menu, $roles ) ? self::mode( $menu ) : false );
+		}
+		if ( $menu_mode ) {
+			$hidden[ $menu['id'] ] = $menu_mode;
 		}
 		foreach ( isset( $menu['children'] ) ? (array) $menu['children'] : array() as $sub ) {
 			if ( ! is_array( $sub ) || empty( $sub['id'] ) || $sub['id'] === $protect ) {
 				continue;
 			}
-			if ( $menu_off || self::node_hidden( $sub, $roles ) ) {
-				$hidden[ $sub['id'] ] = true;
+			$sub_mode = self::merge( $menu_mode, self::node_hidden( $sub, $roles ) ? self::mode( $sub ) : false );
+			if ( $sub_mode ) {
+				$hidden[ $sub['id'] ] = $sub_mode;
 			}
 		}
+	}
+
+	/**
+	 * Chế độ ẩn của một nút đang bị ẩn: 'soft' nếu đặt cờ, ngược lại true.
+	 *
+	 * @param array $node Nút.
+	 * @return mixed
+	 */
+	private static function mode( array $node ) {
+		return ! empty( $node['soft'] ) ? 'soft' : true;
+	}
+
+	/**
+	 * Gộp hai chế độ ẩn: ẩn thật (true) thắng 'soft', 'soft' thắng false.
+	 *
+	 * @param mixed $a Chế độ a.
+	 * @param mixed $b Chế độ b.
+	 * @return mixed
+	 */
+	private static function merge( $a, $b ) {
+		if ( true === $a || true === $b ) {
+			return true;
+		}
+		return ( 'soft' === $a || 'soft' === $b ) ? 'soft' : false;
 	}
 
 	/**

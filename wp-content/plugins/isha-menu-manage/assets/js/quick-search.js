@@ -88,6 +88,9 @@
 				group = '';
 				continue;
 			}
+			if ( /(^|\s)isha-menu-soft(\s|$)/.test( li.className ) ) {
+				continue; // "Chỉ ẩn trên menu": không gợi ý trong tìm nhanh.
+			}
 			var top = li.querySelector( 'a.menu-top' );
 			if ( ! top ) {
 				continue;
@@ -95,7 +98,7 @@
 			var inGroup = /(^|\s)isha-menu-in-group(\s|$)/.test( li.className ) ? group : '';
 			var topLabel = cleanText( li.querySelector( '.wp-menu-name' ) ) || cleanText( top );
 			var icon = iconOf( li );
-			var subs = li.querySelectorAll( '.wp-submenu li:not(.wp-submenu-head) > a' );
+			var subs = li.querySelectorAll( '.wp-submenu li:not(.wp-submenu-head):not(.isha-menu-soft-sub) > a' );
 			var topHref = top.getAttribute( 'href' );
 			var subHrefs = {};
 			for ( var j = 0; j < subs.length; j++ ) {

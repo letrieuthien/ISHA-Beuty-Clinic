@@ -15,6 +15,9 @@
  *   stat     số liệu: như text kèm thu nhẹ. block: khối bất kỳ (hiện êm).
  *   header   thanh header: logo, menu, cụm công cụ hiện lần lượt khi tải trang (không chờ cuộn).
  *   orbit    khung tròn logo (Đối tác): mờ vào và thu nhẹ 0,94 -> 1 (1,2 giây). Không chạm các lớp bên trong (vòng xoay do home.js).
+ *   slide-left  khối trượt vào từ trái (x -64 -> 0 px, mờ vào, 2 giây); dùng cho ảnh bên trái của một cặp (Hiệu quả liệu trình).
+ *   slide-right như slide-left nhưng từ phải.
+ *   bloom       nở từ tâm (thu 0,2 -> 1, mờ vào, 2,2 giây). Đặt lên lớp trang trí; lớp bên trong xoay bằng CSS nên không ghi transform của lớp này.
  * Cue (data-isha-cue="<tên>"): phần tử chỉ diễn khi trang phát cue đó: document.dispatchEvent( new CustomEvent( 'isha:reveal-cue',
  * { detail: { name: '<tên>' } } ) ). Cue đã phát rồi thì phần tử đăng ký sau cũng diễn ngay. Dùng khi thời điểm vào khung nhìn không
  * đoán được từ vị trí cuộn (Không gian: chữ đầu section hiện khi rèm mở, home.js). Không có cue thì dùng ScrollTrigger như thường.
@@ -44,9 +47,12 @@
 		line: { from: { scaleX: 0 }, to: { scaleX: 1 }, dur: 1, delay: 0.25, stagger: 0.1, origin: true },
 		cta: { from: { opacity: 0, scale: 0.96, y: 10 }, to: { opacity: 1, scale: 1, y: 0 }, dur: 0.85, delay: 0.4, stagger: 0.12 },
 		card: { from: { opacity: 0, y: 36 }, to: { opacity: 1, y: 0 }, dur: 0.95, delay: 0, stagger: 0.12 },
-		orbit: { from: { opacity: 0, scale: 0.94 }, to: { opacity: 1, scale: 1 }, dur: 1.2, delay: 0, stagger: 0 }
+		orbit: { from: { opacity: 0, scale: 0.94 }, to: { opacity: 1, scale: 1 }, dur: 1.2, delay: 0, stagger: 0 },
+		'slide-left': { from: { opacity: 0, x: -64 }, to: { opacity: 1, x: 0 }, dur: 2, delay: 0, stagger: 0 },
+		'slide-right': { from: { opacity: 0, x: 64 }, to: { opacity: 1, x: 0 }, dur: 2, delay: 0, stagger: 0 },
+		bloom: { from: { opacity: 0, scale: 0.2 }, to: { opacity: 1, scale: 1 }, dur: 2.2, delay: 0.1, stagger: 0 }
 	};
-	var BATCH = [ 'eyebrow', 'text', 'block', 'stat', 'line', 'cta', 'card', 'orbit' ];
+	var BATCH = [ 'eyebrow', 'text', 'block', 'stat', 'line', 'cta', 'card', 'orbit', 'slide-left', 'slide-right', 'bloom' ];
 
 	var mm = null, cur = null, kills = [], held = [];
 	var gateQ = [], gateOpen = false, gateTimer = 0, gateObs = null;

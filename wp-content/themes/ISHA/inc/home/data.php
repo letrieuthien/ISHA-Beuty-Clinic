@@ -99,17 +99,13 @@ function isha_home_defaults( $section = '' ) {
 			return array(
 				'title'  => __( 'Hiệu quả liệu trình', 'isha' ),
 				'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
-				// ĐÚNG 2 cặp, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng.
+				// ĐÚNG 2 ảnh, mỗi ảnh là một ảnh ghép sẵn (trước bên trái, sau bên phải).
 				'pairs'  => array(
 					array(
-						'title'  => __( 'Chăm sóc đều đặn', 'isha' ),
-						'before' => 0,
-						'after'  => 0,
+						'image' => 0,
 					),
 					array(
-						'title'  => __( 'Liệu trình theo phác đồ riêng', 'isha' ),
-						'before' => 0,
-						'after'  => 0,
+						'image' => 0,
 					),
 				),
 			);
@@ -777,11 +773,10 @@ function isha_home_data_build_space( array $merged ) {
 }
 
 /**
- * Section Hiệu quả liệu trình: ĐÚNG 2 cặp ảnh trước/sau, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng (nhóm `pairs`
- * trong CMS). Cặp thiếu một ảnh hợp lệ thì bỏ. Alt lấy từ Thư viện phương tiện.
+ * Section Hiệu quả liệu trình: ĐÚNG 2 ảnh, mỗi ảnh MỘT ảnh ghép sẵn (trước bên trái, sau bên phải); ghi chú chung của section. Case thiếu ảnh hợp lệ thì bỏ. Alt lấy từ Thư viện phương tiện (nhóm `pairs` trong CMS).
  *
- * @param array $merged Dữ liệu đã trộn (title, pairs).
- * @return array array() nếu không có cặp ảnh hợp lệ.
+ * @param array $merged Dữ liệu đã trộn (title, note, pairs).
+ * @return array array() nếu không có case hợp lệ.
  */
 function isha_home_data_build_results( array $merged ) {
 	$pairs = array();
@@ -789,17 +784,13 @@ function isha_home_data_build_results( array $merged ) {
 		if ( ! is_array( $row ) ) {
 			continue;
 		}
-		$b = isset( $row['before'] ) ? (int) $row['before'] : 0;
-		$a = isset( $row['after'] ) ? (int) $row['after'] : 0;
-		if ( $b < 1 || $a < 1 || ! wp_attachment_is_image( $b ) || ! wp_attachment_is_image( $a ) ) {
+		$id = isset( $row['image'] ) ? (int) $row['image'] : 0;
+		if ( $id < 1 || ! wp_attachment_is_image( $id ) ) {
 			continue;
 		}
 		$pairs[] = array(
-			'title'      => isha_home_data_plain( isset( $row['title'] ) ? $row['title'] : '' ),
-			'before'     => $b,
-			'after'      => $a,
-			'before_alt' => isha_home_data_plain( get_post_meta( $b, '_wp_attachment_image_alt', true ) ),
-			'after_alt'  => isha_home_data_plain( get_post_meta( $a, '_wp_attachment_image_alt', true ) ),
+			'image'     => $id,
+			'image_alt' => isha_home_data_plain( get_post_meta( $id, '_wp_attachment_image_alt', true ) ),
 		);
 	}
 	if ( ! $pairs ) {

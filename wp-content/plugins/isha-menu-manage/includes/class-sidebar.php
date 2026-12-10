@@ -25,7 +25,7 @@ class ISHA_Menu_Sidebar {
 	 */
 	public static function enqueue() {
 		$result = ISHA_Menu_Applier::result();
-		if ( empty( $result['groups'] ) ) {
+		if ( empty( $result['groups'] ) && empty( $result['soft'] ) && empty( $result['soft_tops'] ) ) {
 			return;
 		}
 
@@ -41,7 +41,7 @@ class ISHA_Menu_Sidebar {
 		wp_enqueue_script( self::HANDLE, ISHA_MENU_URL . $js, array(), (string) filemtime( ISHA_MENU_DIR . $js ), true );
 
 		$groups = array();
-		foreach ( $result['groups'] as $gid => $label ) {
+		foreach ( isset( $result['groups'] ) ? (array) $result['groups'] : array() as $gid => $label ) {
 			$groups[] = array(
 				'id'    => (string) $gid,
 				'label' => (string) $label,
@@ -52,6 +52,7 @@ class ISHA_Menu_Sidebar {
 			'window.ishaMenuGroups = ' . wp_json_encode(
 				array(
 					'groups'      => $groups,
+					'soft'        => isset( $result['soft'] ) ? array_values( (array) $result['soft'] ) : array(),
 					'storageKey'  => 'isha_menu_collapsed_' . get_current_blog_id(),
 					'expandLabel' => __( 'Mở nhóm', 'isha-menu-manage' ),
 					'foldLabel'   => __( 'Thu gọn nhóm', 'isha-menu-manage' ),

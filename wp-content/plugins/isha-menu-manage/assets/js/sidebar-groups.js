@@ -10,7 +10,34 @@
 
 	var data = window.ishaMenuGroups;
 	var menu = document.getElementById( 'adminmenu' );
-	if ( ! data || ! data.groups || ! data.groups.length || ! menu ) {
+	if ( ! data || ! menu ) {
+		return;
+	}
+
+	// "Chỉ ẩn trên menu" cho menu con: tìm liên kết theo slug rồi đánh dấu li để CSS ẩn đi.
+	function hrefMatches( href, slug ) {
+		if ( ! href || ! slug ) {
+			return false;
+		}
+		if ( -1 !== slug.indexOf( '.php' ) ) {
+			return href === slug || href.slice( -( slug.length + 1 ) ) === '/' + slug;
+		}
+		var q = href.indexOf( '?' );
+		return -1 !== q && ( '&' + href.slice( q + 1 ) + '&' ).indexOf( '&page=' + slug + '&' ) > -1;
+	}
+
+	if ( data.soft && data.soft.length ) {
+		var links = menu.querySelectorAll( '.wp-submenu li:not(.wp-submenu-head) > a' );
+		for ( var s = 0; s < data.soft.length; s++ ) {
+			for ( var l = 0; l < links.length; l++ ) {
+				if ( hrefMatches( links[ l ].getAttribute( 'href' ), data.soft[ s ].slug ) ) {
+					links[ l ].parentNode.className += ' isha-menu-soft-sub';
+				}
+			}
+		}
+	}
+
+	if ( ! data.groups || ! data.groups.length ) {
 		return;
 	}
 

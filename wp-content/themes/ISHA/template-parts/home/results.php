@@ -1,17 +1,10 @@
 <?php
 /**
- * Section Hiệu quả liệu trình (results) của trang chủ điện ảnh: tiêu đề của section, ĐÚNG 2 cặp ảnh trước/sau hiện cùng lúc
- * (mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau; ghi chú miễn trừ dùng chung cho section).
+ * Section Hiệu quả liệu trình (results) của trang chủ: tiêu đề của section, ĐÚNG 2 ảnh. Mỗi ảnh là MỘT ảnh ghép sẵn do khách cung cấp
+ * (ảnh trước bên trái, ảnh sau bên phải), không có tiêu đề riêng. Không băng chuyền; ghi chú miễn trừ dùng chung cho section.
  *
- * Nền tối (tông noir). Mỗi cặp là một "diptych": hai ảnh dọc 4:5 liền nhau, ngăn bằng một vạch vàng kim, trong khung viền vàng có vệt ánh kim
- * chạy quanh; ảnh trước hơi trầm, ảnh sau sáng. Nhãn "Trước" và "Sau" nằm dưới từng ảnh (không đè lên ảnh). Hai cặp xếp hai cột ở màn hình
- * rộng, một cột ở chế độ gọn. Không băng chuyền.
- *
- * Lớp trang trí `.isha-results__liner` (aria-hidden): các đường liner vàng kim trôi chậm và vài đường cong có vệt sáng chạy; chỉ động khi
- * home.js (khối results) thêm `.is-live` cho section đang trong khung nhìn; tĩnh khi không có JS hoặc giảm chuyển động.
- *
- * Dữ liệu: `$args` là isha_home_data( 'results' ): title, pairs (title, before, after, before_alt, after_alt); note là ghi chú chung của section.
- * Giá trị thô, template tự escape. Alt lấy từ Thư viện phương tiện, trống thì "Ảnh trước/sau điều trị n".
+ * Dữ liệu: $args là isha_home_data( 'results' ): title, note, pairs (image, image_alt). Giá trị thô, template tự escape.
+ * Alt lấy từ Thư viện phương tiện, trống thì "Hiệu quả liệu trình n: ảnh trước và sau điều trị".
  *
  * @package ISHA
  */
@@ -35,40 +28,36 @@ $isha_curves = array(
 	'M-40 560C300 500 600 600 900 520S1300 430 1500 500',
 );
 
-// Dựng sẵn thẻ ảnh của từng cặp; cặp có ảnh không dùng được thì bỏ.
+// Dựng sẵn khung của từng case; case không có ảnh dùng được thì bỏ.
 $isha_slides = array();
 if ( isset( $isha_data['pairs'] ) && is_array( $isha_data['pairs'] ) ) {
 	foreach ( $isha_data['pairs'] as $isha_row ) {
 		if ( count( $isha_slides ) >= 2 ) {
 			break;
 		}
-		$isha_no = count( $isha_slides ) + 1;
-		$isha_b  = ( is_array( $isha_row ) && isset( $isha_row['before'] ) && is_numeric( $isha_row['before'] ) ) ? (int) $isha_row['before'] : 0;
-		$isha_a  = ( is_array( $isha_row ) && isset( $isha_row['after'] ) && is_numeric( $isha_row['after'] ) ) ? (int) $isha_row['after'] : 0;
-		$isha_ba = $isha_text( $isha_row, 'before_alt' );
-		$isha_aa = $isha_text( $isha_row, 'after_alt' );
-		if ( '' === $isha_ba ) {
-			/* translators: %d: số thứ tự cặp ảnh */
-			$isha_ba = sprintf( __( 'Ảnh trước điều trị %d', 'isha' ), $isha_no );
+		$isha_no  = count( $isha_slides ) + 1;
+		$isha_id  = ( is_array( $isha_row ) && isset( $isha_row['image'] ) && is_numeric( $isha_row['image'] ) ) ? (int) $isha_row['image'] : 0;
+		$isha_alt = $isha_text( $isha_row, 'image_alt' );
+		if ( '' === $isha_alt ) {
+			/* translators: %d: số thứ tự ảnh */
+			$isha_alt = sprintf( __( 'Hiệu quả liệu trình %d: ảnh trước và sau điều trị', 'isha' ), $isha_no );
 		}
-		if ( '' === $isha_aa ) {
-			/* translators: %d: số thứ tự cặp ảnh */
-			$isha_aa = sprintf( __( 'Ảnh sau điều trị %d', 'isha' ), $isha_no );
-		}
-		$isha_args  = array(
-			'size'  => 'isha-frame',
-			'sizes' => '(max-width: 900px) 46vw, 480px',
-			'class' => 'isha-results__img',
+		$isha_img = isha_home_image(
+			$isha_id,
+			array(
+				'size'  => 'full',
+				'sizes' => '(max-width: 900px) 92vw, 46vw',
+				'class' => 'isha-results__img',
+				'alt'   => $isha_alt,
+			)
 		);
-		$isha_img_b = isha_home_image( $isha_b, $isha_args + array( 'alt' => $isha_ba ) );
-		$isha_img_a = isha_home_image( $isha_a, $isha_args + array( 'alt' => $isha_aa ) );
-		if ( '' === $isha_img_b || '' === $isha_img_a ) {
+		if ( '' === $isha_img ) {
 			continue;
 		}
+		// Ảnh đầu bên trái trượt vào từ trái, ảnh sau bên phải trượt từ phải (loại hiệu ứng của isha-reveal).
 		$isha_slides[] = array(
-			'before'  => $isha_img_b,
-			'after'   => $isha_img_a,
-			'title'   => $isha_text( $isha_row, 'title' ),
+			'image'  => $isha_img,
+			'motion' => empty( $isha_slides ) ? 'slide-left' : 'slide-right',
 		);
 	}
 }
@@ -94,33 +83,19 @@ isha_home_section_open( 'results' );
 			<?php endforeach; ?>
 		</svg>
 	</div>
+	<span class="isha-results__sun" aria-hidden="true" data-isha-motion="bloom"><span class="isha-results__sun-ray"></span></span>
 	<div class="isha-wrap">
 		<header class="isha-sec__head">
 			<h2 id="<?php echo esc_attr( isha_home_title_id( 'results' ) ); ?>" class="isha-sec__title" data-isha-motion="heading"><?php echo esc_html( $isha_title ); ?></h2>
 		</header>
 
-		<ul class="isha-results__list" role="list" data-isha-motion="image" data-isha-inner="none">
+		<ul class="isha-results__list" role="list">
 			<?php foreach ( $isha_slides as $isha_slide ) : ?>
-				<li class="isha-results__item">
+				<li class="isha-results__item" data-isha-motion="<?php echo esc_attr( $isha_slide['motion'] ); ?>">
 					<div class="isha-results__figure">
 						<div class="isha-results__frame">
-							<?php if ( '' !== $isha_slide['title'] ) : ?>
-								<h3 class="isha-results__title" data-isha-motion="text"><?php echo esc_html( $isha_slide['title'] ); ?></h3>
-							<?php endif; ?>
-							<div class="isha-results__pair">
-								<div class="isha-results__half isha-results__half--before">
-									<span class="isha-label isha-results__tag" data-isha-motion="text"><?php esc_html_e( 'Trước', 'isha' ); ?></span>
-									<div class="isha-results__view">
-										<?php echo $isha_slide['before']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
-									</div>
-								</div>
-								<span class="isha-results__divider" aria-hidden="true"></span>
-								<div class="isha-results__half isha-results__half--after">
-									<span class="isha-label isha-results__tag" data-isha-motion="text"><?php esc_html_e( 'Sau', 'isha' ); ?></span>
-									<div class="isha-results__view">
-										<?php echo $isha_slide['after']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
-									</div>
-								</div>
+							<div class="isha-results__view">
+								<?php echo $isha_slide['image']; // phpcs:ignore WordPress.Security.EscapeOutput -- isha_home_image() trả thẻ <img> đã escape. ?>
 							</div>
 						</div>
 					</div>

@@ -235,7 +235,7 @@ class ISHA_Menu_Config {
 			'label'    => '' !== $label ? $label : __( 'Nhóm', 'isha-menu-manage' ),
 			'hidden'   => self::clean_roles( isset( $node['hidden'] ) ? $node['hidden'] : array() ),
 			'children' => $children,
-		);
+		) + self::soft_flag( $node );
 	}
 
 	/**
@@ -266,7 +266,7 @@ class ISHA_Menu_Config {
 					'id'     => $cid,
 					'label'  => self::clean_label( isset( $child['label'] ) ? $child['label'] : '' ),
 					'hidden' => self::clean_roles( isset( $child['hidden'] ) ? $child['hidden'] : array() ),
-				);
+				) + self::soft_flag( $child );
 			}
 		}
 
@@ -277,7 +277,18 @@ class ISHA_Menu_Config {
 			'icon'     => self::clean_icon( isset( $node['icon'] ) ? $node['icon'] : '' ),
 			'hidden'   => self::clean_roles( isset( $node['hidden'] ) ? $node['hidden'] : array() ),
 			'children' => $children,
-		);
+		) + self::soft_flag( $node );
+	}
+
+	/**
+	 * Cờ "chỉ ẩn trên menu": chỉ ghi khi bật và khi nút có vai trò bị ẩn (mặc định không ghi khoá).
+	 *
+	 * @param array $node Nút thô.
+	 * @return array array( 'soft' => true ) hoặc array()
+	 */
+	private static function soft_flag( array $node ) {
+		$roles = self::clean_roles( isset( $node['hidden'] ) ? $node['hidden'] : array() );
+		return ( ! empty( $node['soft'] ) && $roles ) ? array( 'soft' => true ) : array();
 	}
 
 	/**

@@ -96,6 +96,7 @@
 			label: props.label || '',
 			icon: props.icon || '',
 			hidden: props.hidden ? props.hidden.slice() : [],
+			soft: !! props.soft,
 			isNew: !! props.isNew,
 			orphan: 'group' !== props.type && 'sep' !== props.type && ! items[ props.id ]
 		};
@@ -130,20 +131,20 @@
 				return null;
 			}
 			used[ cfg.id ] = true;
-			var entry = { node: newNode( { type: 'menu', id: cfg.id, label: cfg.label, icon: cfg.icon, hidden: cfg.hidden } ), children: [] };
+			var entry = { node: newNode( { type: 'menu', id: cfg.id, label: cfg.label, icon: cfg.icon, hidden: cfg.hidden, soft: cfg.soft } ), children: [] };
 			( cfg.children || [] ).forEach( function ( sub ) {
 				if ( used[ sub.id ] ) {
 					return;
 				}
 				used[ sub.id ] = true;
-				entry.children.push( { node: newNode( { type: 'sub', id: sub.id, label: sub.label, hidden: sub.hidden } ), children: [] } );
+				entry.children.push( { node: newNode( { type: 'sub', id: sub.id, label: sub.label, hidden: sub.hidden, soft: sub.soft } ), children: [] } );
 			} );
 			return entry;
 		}
 
 		tree.forEach( function ( cfg ) {
 			if ( 'group' === cfg.type ) {
-				var g = { node: newNode( { type: 'group', id: cfg.id, label: cfg.label, hidden: cfg.hidden } ), children: [] };
+				var g = { node: newNode( { type: 'group', id: cfg.id, label: cfg.label, hidden: cfg.hidden, soft: cfg.soft } ), children: [] };
 				( cfg.children || [] ).forEach( function ( m ) {
 					var e = menuEntry( m );
 					if ( e ) {
@@ -300,6 +301,19 @@
 		}
 		var all = node.hidden.indexOf( '*' ) > -1;
 		var roleBoxes = [];
+		var softCb = null;
+
+		// Bật/tắt ô "Chỉ ẩn trên menu" theo việc đã có vai trò bị ẩn hay chưa.
+		function syncSoft() {
+			if ( ! softCb ) {
+				return;
+			}
+			if ( ! node.hidden.length ) {
+				node.soft = false;
+				softCb.checked = false;
+			}
+			softCb.disabled = ! node.hidden.length;
+		}
 
 		// "Tất cả": ẩn với mọi người; khi chọn thì các vai trò riêng bị khoá.
 		var allLabel = make( 'label', 'isha-menu-roles__item isha-menu-roles__item--all' );
@@ -313,6 +327,7 @@
 				b.checked = false;
 				b.disabled = allCb.checked;
 			} );
+			syncSoft();
 			changed();
 		} );
 		allLabel.appendChild( allCb );
@@ -336,12 +351,26 @@
 					set.push( role.slug );
 				}
 				node.hidden = set;
+				syncSoft();
 				changed();
 			} );
 			label.appendChild( cb );
 			label.appendChild( document.createTextNode( ' ' + role.name ) );
 			box.appendChild( label );
 		} );
+		var softLabel = make( 'label', 'isha-menu-roles__item isha-menu-roles__item--soft' );
+		softCb = make( 'input' );
+		softCb.type = 'checkbox';
+		softCb.checked = !! node.soft;
+		softCb.addEventListener( 'change', function () {
+			node.soft = softCb.checked;
+			changed();
+		} );
+		softLabel.appendChild( softCb );
+		softLabel.appendChild( document.createTextNode( ' ' + T.softLabel ) );
+		softLabel.appendChild( make( 'span', 'isha-menu-roles__hint', T.softHelp ) );
+		box.appendChild( softLabel );
+		syncSoft();
 		box.appendChild( make( 'p', 'isha-menu-field__help', T.hideHelp + ( help ? ' ' + help : '' ) ) );
 		if ( containsSelf( li ) ) {
 			box.appendChild( make( 'p', 'isha-menu-props__note', T.containsSelf ) );
@@ -372,7 +401,7 @@
 			main.appendChild( make( 'span', 'isha-menu-node__count', count + ' ' + T.items ) );
 		}
 		if ( node.hidden && node.hidden.length ) {
-			var hb = make( 'span', 'isha-status isha-status--done', T.badgeHidden + ' · ' + roleNames( node.hidden ) );
+			var hb = make( 'span', 'isha-status isha-status--done', T.badgeHidden + ' · ' + roleNames( node.hidden ) + ( node.soft ? ' · ' + T.badgeSoft : '' ) );
 			main.appendChild( hb );
 		}
 		var under = ancestorHidden( li );
@@ -518,13 +547,22 @@
 		return li.querySelectorAll( ':scope > .' + cls + ' > li' );
 	}
 
+	// Chỉ ghi cờ soft khi bật và mục có vai trò bị ẩn.
+	function withSoft( out, node ) {
+		if ( node.soft && node.hidden && node.hidden.length ) {
+			out.soft = true;
+		}
+		return out;
+	}
+
 	function serializeMenu( li ) {
 		var node = nodes[ li.getAttribute( 'data-key' ) ];
 		var out = { type: 'menu', id: node.id, label: node.label, icon: node.icon, hidden: node.hidden, children: [] };
+		withSoft( out, node );
 		var subs = childrenOf( li, 'isha-menu-tree--subs' );
 		for ( var i = 0; i < subs.length; i++ ) {
 			var s = nodes[ subs[ i ].getAttribute( 'data-key' ) ];
-			out.children.push( { type: 'sub', id: s.id, label: s.label, hidden: s.hidden } );
+			out.children.push( withSoft( { type: 'sub', id: s.id, label: s.label, hidden: s.hidden }, s ) );
 		}
 		return out;
 	}
@@ -538,7 +576,7 @@
 			if ( 'sep' === node.type ) {
 				tree.push( { type: 'sep', id: node.id } );
 			} else if ( 'group' === node.type ) {
-				var g = { type: 'group', id: node.id, label: node.label || T.group, hidden: node.hidden, children: [] };
+				var g = withSoft( { type: 'group', id: node.id, label: node.label || T.group, hidden: node.hidden, children: [] }, node );
 				var members = childrenOf( li, 'isha-menu-tree--members' );
 				for ( var j = 0; j < members.length; j++ ) {
 					g.children.push( serializeMenu( members[ j ] ) );

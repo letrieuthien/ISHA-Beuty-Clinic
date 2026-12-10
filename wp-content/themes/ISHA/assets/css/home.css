@@ -2950,44 +2950,23 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	margin: 0;
 }
 
-.isha-home .isha-results__title {
-	margin: 0;
-	font-family: var(--font-body);
-	font-weight: 500;
-	font-size: calc(var(--isha-fs-sub) * 1.2);
-	line-height: 1.2;
-	letter-spacing: 0;
-	text-transform: none;
-	text-wrap: balance;
-	text-align: center;
-	color: var(--tone-fg);
-}
-
-/* Vạch đồng ngắn dưới tiêu đề (như dưới tên ở Founder). */
-.isha-home .isha-results__title::after {
-	content: "";
-	display: block;
-	width: 28px;
-	height: 1px;
-	margin: 10px auto 0;
-	background-color: var(--tone-accent);
-}
 
 /* Tiêu đề section ở giữa, phía trên hai cặp ảnh. */
 .isha-home .isha-results > .isha-wrap > .isha-sec__head {
 	display: grid;
 	justify-items: center;
-	margin-bottom: clamp(32px, 4vw, 56px);
+	margin-bottom: 32px;
 	text-align: center;
 }
 
-/* Khung diptych: viền vàng 1px + vệt ánh kim chạy quanh (chỉ phần viền hiện nhờ mask). */
+/* Khung diptych: viền vàng 1,5px + vệt ánh kim chạy quanh (lớp ::after dày 2,5px, chỉ phần viền hiện nhờ mask). Viền 1,5px chỉ hiện đúng trên màn
+   HiDPI (màn 1x trình duyệt làm tròn về 1px), nên độ dày nhìn thấy được giữ ở lớp ::after (gradient, không bị làm tròn): 2,5px trên mọi màn. */
 .isha-home .isha-results__frame {
 	position: relative;
 	box-sizing: border-box;
 	width: 100%;
 	max-width: calc(var(--isha-vh) * 0.68);
-	border: 1px solid var(--tone-accent);
+	border: 1.5px solid var(--tone-accent);
 	background-color: var(--tone-bg);
 }
 
@@ -2996,69 +2975,15 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	position: absolute;
 	inset: -1px;
 	z-index: 3;
-	padding: 2px;
-	background: conic-gradient(from var(--rs-sweep), var(--isha-gold) 0deg, var(--isha-gold) 286deg, #c9a46a 316deg, var(--isha-metal-light) 332deg, #c9a46a 346deg, var(--isha-gold) 360deg);
+	padding: 2.5px;
+	--rs-base: color-mix(in srgb, var(--isha-gold) 50%, var(--isha-shadow));
+	background: conic-gradient(from var(--rs-sweep), var(--rs-base) 0deg, var(--rs-base) 300deg, color-mix(in srgb, var(--isha-glint) 35%, var(--rs-base)) 316deg, color-mix(in srgb, var(--isha-glint) 75%, var(--rs-base)) 325deg, var(--isha-glint) 332deg, color-mix(in srgb, var(--isha-glint) 75%, var(--rs-base)) 339deg, color-mix(in srgb, var(--isha-glint) 35%, var(--rs-base)) 348deg, var(--rs-base) 360deg);
 	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 	-webkit-mask-composite: xor;
 	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 	pointer-events: none;
 }
 
-.isha-home .isha-results__pair {
-	position: relative;
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* Vạch ngăn giữa hai ảnh. */
-.isha-home .isha-results__divider {
-	position: absolute;
-	inset-block: 0;
-	left: 50%;
-	z-index: 2;
-	width: 1px;
-	background: var(--metal-light);
-	transform: translateX(-50%);
-	pointer-events: none;
-}
-
-.isha-home .isha-results__half {
-	display: grid;
-	min-width: 0;
-}
-
-.isha-home .isha-results__view {
-	display: block;
-	width: 100%;
-	aspect-ratio: 4 / 5;
-	overflow: hidden;
-	background-color: var(--tone-ph);
-}
-
-/* Ảnh đã cắt đúng 4:5 ở size isha-frame nên lấp đầy ô, không méo. Ảnh trước trầm hơn để ảnh sau là điểm nhấn. */
-.isha-home .isha-results__img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.isha-home .isha-results__half--before .isha-results__img {
-	filter: saturate(0.72) brightness(0.85);
-	transition: filter 600ms var(--isha-ease-out);
-}
-
-/* Nhãn: nằm dưới khung, căn dưới từng nửa. */
-.isha-home .isha-results__tag {
-	display: block;
-	padding-top: 10px;
-	color: var(--tone-soft);
-	text-align: center;
-}
-
-.isha-home .isha-results__half--after .isha-results__tag {
-	color: #c9a46a;
-}
 
 .isha-home .isha-results__note {
 	max-width: 36em;
@@ -3071,13 +2996,6 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	color: var(--tone-soft);
 }
 
-/* Rê chuột thật: ảnh trước về nguyên bản. */
-@media (hover: hover) and (pointer: fine) {
-	.isha-home .isha-results__item:hover .isha-results__half--before .isha-results__img {
-		filter: none;
-	}
-}
-
 /* Vòng 2 (08/12/2026): section cao bằng màn hình, cặp ảnh vuông, nhãn trên ảnh, tiêu đề trong khung nền đen, ghi chú góc dưới trái. */
 .isha-home .isha-results {
 	display: flex;
@@ -3088,6 +3006,13 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	padding-block: clamp(40px, 6vh, 72px) clamp(72px, 12vh, 112px);
 }
 
+/* Máy tính (theme: rộng từ 901px, cao từ 561px): khoảng đầu section cố định 105px. */
+@media (min-width: 901px) and (min-height: 561px) {
+	.isha-home .isha-results {
+		padding-top: 105px;
+	}
+}
+
 .isha-home .isha-results > .isha-wrap {
 	display: flex;
 	flex: 1 1 auto;
@@ -3096,11 +3021,10 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	width: 100%;
 }
 
-/* Khung vuông: cạnh theo chiều cao màn hình, tiêu đề trên và cặp ảnh chữ nhật lấp phần còn lại. */
+/* Khung theo nội dung: tiêu đề trên, ảnh vuông ghép lấp đủ chiều ngang khung. */
 .isha-home .isha-results__frame {
 	display: flex;
 	flex-direction: column;
-	aspect-ratio: 1 / 1;
 	width: 100%;
 	max-width: 100%;
 	margin-inline: auto;
@@ -3112,55 +3036,27 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	border-radius: inherit;
 }
 
-/* Tiêu đề nằm trong khung, nền đen ở trên cặp ảnh. */
-.isha-home .isha-results__title {
-	padding: 14px 16px 12px;
-	border-radius: 6px 6px 0 0;
-	background-color: var(--tone-bg);
-	font-size: calc(var(--isha-fs-sub) * 1.05);
+/* Quầng sáng (B): dải mờ rộng 6px quanh vệt, cùng góc và cùng nhịp với lớp ::after. Không dùng filter/drop-shadow: mặt nạ vòng của ::after
+   sẽ cắt mất phần bóng nằm ngoài vòng. Nền trong suốt; chỉ có vệt sáng glint nhạt dần hai bên. */
+.isha-home .isha-results__frame::before {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	z-index: 2;
+	padding: 6px;
+	border-radius: 10px;
+	background: conic-gradient(from var(--rs-sweep), transparent 0deg, transparent 300deg, color-mix(in srgb, var(--isha-glint) 12%, transparent) 316deg, color-mix(in srgb, var(--isha-glint) 30%, transparent) 325deg, color-mix(in srgb, var(--isha-glint) 45%, transparent) 332deg, color-mix(in srgb, var(--isha-glint) 30%, transparent) 339deg, color-mix(in srgb, var(--isha-glint) 12%, transparent) 348deg, transparent 360deg);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	pointer-events: none;
 }
 
-.isha-home .isha-results__title::after {
-	display: none;
-}
-
-.isha-home .isha-results__pair {
-	flex: 1 1 0;
-	min-height: 0;
-	gap: clamp(4px, 0.6vw, 32px);
-	padding: 8px;
-	background-color: var(--tone-bg);
-}
-
-.isha-home .isha-results__half {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	min-width: 0;
-	min-height: 0;
-}
-
-/* Nhãn Trước/Sau nằm TRÊN ảnh: khung nhỏ, nền đen, viền vàng mảnh, bo góc nhẹ. */
-.isha-home .isha-results__tag {
-	display: inline-block;
-	align-self: center;
-	padding: 4px 12px;
-	border: 1px solid var(--isha-gold);
-	border-radius: 4px;
-	background-color: var(--tone-bg);
-	font-size: 11px;
-	line-height: 1.4;
-	letter-spacing: 0.12em;
-	text-align: center;
-	text-decoration: none;
-}
-
-/* Ảnh chữ nhật (4:5), lấp đầy phần khung còn lại, nền đen, bo góc nhẹ. */
+/* Ảnh ghép sẵn (vuông 5:5), lấp đầy chiều ngang khung, nền đen, bo góc nhẹ. *//* Ảnh chữ nhật (4:5), lấp đầy phần khung còn lại, nền đen, bo góc nhẹ. */
 .isha-home .isha-results__view {
 	position: relative;
-	flex: 1 1 0;
-	min-height: 0;
-	aspect-ratio: auto;
+	flex: none;
+	aspect-ratio: 5 / 5;
 	border-radius: 4px;
 	background-color: var(--tone-bg);
 }
@@ -3189,15 +3085,25 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	color: var(--tone-soft);
 }
 
-/* Tia sáng rays-far.svg đặt giữa section (thử nghiệm, 09/12/2026): opacity 0,35, nằm dưới nội dung. */
-.isha-home .isha-results::before {
-	content: "";
+/* Mặt trời (rays-far.svg, 09/12/2026) đặt giữa section, nằm dưới nội dung. Hai lớp: .isha-results__sun (ngoài, GSAP "bloom" nở từ tâm khi vào
+   khung, data-isha-motion) và .isha-results__sun-ray (trong, xoay và thở bằng CSS, khối @media no-preference bên dưới). Tách hai lớp để hai
+   chuyển động không cùng ghi transform. Hộp vuông đúng cỡ ảnh, căn giữa: khi xoay chỉ tốn GPU cho một ảnh nhỏ. */
+.isha-home .isha-results__sun {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 0;
+	width: min(120vmin, 1100px);
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	pointer-events: none;
+}
+
+.isha-home .isha-results__sun-ray {
 	position: absolute;
 	inset: 0;
-	z-index: 0;
-	background: url("../img/intro/rays-far.svg") center / min(120vmin, 1100px) auto no-repeat;
-	opacity: 0.35;
-	pointer-events: none;
+	background: url("../img/intro/rays-far.svg") center / 100% 100% no-repeat;
+	opacity: 0.65;
 }
 
 .isha-home .isha-results > .isha-wrap,
@@ -3210,16 +3116,28 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	display: none;
 }
 
-/* Chế độ gọn: một cột; bỏ ba đường cong. */
+/* Chế độ gọn: slider ngang vuốt (như Tin tức); mỗi case rộng 85%, case kế tiếp lòi ra khoảng 15% ở mép phải; bỏ ba đường cong. */
 @media (max-width: 900px), (max-height: 560px) {
 	.isha-home .isha-results__list {
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		justify-content: flex-start;
+		gap: 16px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.isha-home .isha-results__list::-webkit-scrollbar {
+		display: none;
 	}
 
 	.isha-home .isha-results__item {
-		width: 100%;
-		max-width: 520px;
-		margin-inline: auto;
+		flex: 0 0 85%;
+		min-width: 0;
+		scroll-snap-align: start;
 	}
 
 	.isha-home .isha-results__frame {
@@ -3256,8 +3174,27 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 		animation: isha-results-sweep 11s linear infinite;
 	}
 
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__frame::before {
+		animation: isha-results-sweep 11s linear infinite;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__item:nth-child(2) .isha-results__frame::before {
+		animation-delay: -5.5s;
+	}
+
 	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__item:nth-child(2) .isha-results__frame::after {
 		animation-delay: -5.5s;
+	}
+
+	/* Mặt trời thở (phương án A): tia xoay rất chậm (120 giây một vòng) và sáng tối nhẹ theo nhịp 9 giây (0,5 đến 0,65).
+	   Luôn khai báo animation, nhưng để tạm dừng khi section ngoài khung nhìn: giữ đúng góc đang có, không nhảy khi quay lại. Không JS thì tĩnh. */
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results__sun-ray {
+		animation: isha-results-sun-spin 120s linear infinite, isha-results-sun-breathe 9s ease-in-out infinite;
+		animation-play-state: paused;
+	}
+
+	html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-results.is-live .isha-results__sun-ray {
+		animation-play-state: running;
 	}
 }
 
@@ -3284,6 +3221,26 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 	}
 }
 
+@keyframes isha-results-sun-spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes isha-results-sun-breathe {
+	0%, 100% {
+		opacity: 0.5;
+	}
+
+	50% {
+		opacity: 0.65;
+	}
+}
+
 @media (forced-colors: active) {
 	.isha-home .isha-results__liner {
 		display: none;
@@ -3293,7 +3250,8 @@ html.isha-motion-on:not(.isha-motion-fail) .isha-home .isha-hero__stage {
 		border-color: CanvasText;
 	}
 
-	.isha-home .isha-results__frame::after {
+	.isha-home .isha-results__frame::after,
+	.isha-home .isha-results__frame::before {
 		display: none;
 	}
 }

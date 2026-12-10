@@ -195,13 +195,13 @@ Hộp chọn media của WordPress (ảnh liệu trình, ảnh đại diện, bl
 | 4 | `wp-content/plugins/isha-media-manage/admin/css/media-manage.css` | Ghi đè | Mục 20; menu "…" nổi trên hộp chọn |
 | 5 | `wp-content/plugins/isha-media-manage/includes/` `class-media-modal.php`, `class-admin.php`, `class-env-check.php` | Ghi đè | Nạp cấu hình + CSS khi trang có hộp chọn media |
 
-## Đợt 10/12/2026: plugin ISHA Menu Manage 0.6.1, giai đoạn 1 – 5 (CHƯA deploy)
+## Đợt 10/12/2026: plugin ISHA Menu Manage 0.6.2, giai đoạn 1 – 5 (CHƯA deploy)
 
-Plugin mới thay ReMenu và Maestro: Cài đặt › ISHA Menu (kéo thả, gom nhóm thu gọn được, đổi tên, đổi icon, ẩn theo vai trò kèm chặn mở bằng URL, xuất/nhập JSON, 5 phiên bản cấu hình để hoàn tác, tìm nhanh menu bằng Ctrl+K, nút "Sửa menu" trên thanh admin, ẩn mục thanh admin theo vai trò, thêm đường kẻ phân cách giữa các menu cấp gốc). Khi chưa lưu cấu hình nào thì menu admin giữ nguyên như cũ. Upload cả thư mục `wp-content/plugins/isha-menu-manage/`.
+Plugin mới thay ReMenu và Maestro: Cài đặt › ISHA Menu (kéo thả, gom nhóm thu gọn được, đổi tên, đổi icon, ẩn theo vai trò kèm chặn mở bằng URL, xuất/nhập JSON, 5 phiên bản cấu hình để hoàn tác, tìm nhanh menu bằng Ctrl+K, nút "Sửa menu" trên thanh admin, ẩn mục thanh admin theo vai trò, thêm đường kẻ phân cách giữa các menu cấp gốc, tuỳ chọn "Chỉ ẩn trên menu" để ẩn trên sidebar nhưng vẫn mở được bằng URL). Khi chưa lưu cấu hình nào thì menu admin giữ nguyên như cũ. Upload cả thư mục `wp-content/plugins/isha-menu-manage/`.
 
 | # | File | Thao tác | Ghi chú |
 |---|---|---|---|
-| 1 | `wp-content/plugins/isha-menu-manage/isha-menu-manage.php` | Thêm mới | Khởi tạo plugin, 0.6.1 |
+| 1 | `wp-content/plugins/isha-menu-manage/isha-menu-manage.php` | Thêm mới | Khởi tạo plugin, 0.6.2 |
 | 2 | `wp-content/plugins/isha-menu-manage/uninstall.php` | Thêm mới | Xoá 4 option `isha_menu_*` (cấu hình, ảnh chụp menu, phiên bản, ảnh chụp thanh admin) |
 | 3 | `wp-content/plugins/isha-menu-manage/includes/` `class-config.php`, `class-collector.php`, `class-applier.php`, `class-safe-mode.php`, `class-sidebar.php`, `class-plugin.php`, `class-admin-page.php`, `class-ajax.php`, `class-visibility.php`, `class-access.php`, `class-revisions.php`, `class-quick-search.php`, `class-edit-link.php`, `class-adminbar.php` | Thêm mới | Cấu hình, đọc menu gốc, áp cấu hình, chế độ an toàn, nhóm trên sidebar, trang ISHA Menu, AJAX lưu, ẩn theo vai trò, chặn URL, phiên bản cấu hình, tìm nhanh Ctrl+K, nút Sửa menu, ẩn mục thanh admin |
 | 4 | `wp-content/plugins/isha-menu-manage/admin/views/` `editor.php`, `denied.php` | Thêm mới | Khung trang ISHA Menu, trang báo không có quyền (403) |
@@ -212,3 +212,14 @@ Plugin mới thay ReMenu và Maestro: Cài đặt › ISHA Menu (kéo thả, gom
 **Thêm sau (cùng đợt):** `wp-content/plugins/isha-core/assets/css/isha-admin.css` (ghi đè): đổi nền vạch phân cách sidebar (`body.wp-admin #adminmenu li.wp-menu-separator .separator`) thành `rgb(255 255 255 / 18%)`. Upload cùng plugin ISHA Menu Manage.
 
 Sau khi upload: kích hoạt plugin, tắt ReMenu và Maestro, vào Cài đặt › ISHA Menu cấu hình rồi Lưu; hoặc ở máy dev bấm **Xuất JSON** (Cài đặt › ISHA Menu › Sao lưu và phiên bản), rồi trên production bấm **Nhập JSON** với tệp đó. Menu lỗi thì thêm `?isha_menu_safe=1` vào URL admin, hoặc `define( 'ISHA_MENU_DISABLE', true );` trong `wp-config.php`.
+
+## Đợt 10/12/2026: trang chủ, "Hiệu quả liệu trình" dùng một ảnh ghép sẵn cho mỗi case (CHƯA deploy)
+
+Khách cung cấp sẵn ảnh trước và sau đã ghép cạnh nhau, nên mỗi case chỉ còn một ảnh, thay cho cách nhập ảnh trước và sau riêng. Sau khi upload: vào wp-admin › Trang chủ › Hiệu quả liệu trình, nhập lại 2 case bằng ảnh ghép (dữ liệu cặp cũ không còn đọc được). Trang nhóm dịch vụ không đổi.
+
+| # | File | Thao tác | Ghi chú |
+|---|---|---|---|
+| 1 | `wp-content/plugins/isha-core/includes/home-schema.php` | Ghi đè | Nhóm case: một ô "Ảnh ghép trước – sau" thay hai ô trước và sau |
+| 2 | `wp-content/themes/ISHA/inc/home/data.php` | Ghi đè | Hàm `isha_home_data_build_results()` đọc ảnh ghép |
+| 3 | `wp-content/themes/ISHA/template-parts/home/results.php` | Ghi đè | Một ảnh mỗi case; bỏ nhãn Trước/Sau và vạch chia |
+| 4 | `wp-content/themes/ISHA/assets/css/home.css` | Ghi đè | Mục RESULTS: khung theo nội dung, ảnh vuông 5:5; bỏ CSS của cặp ảnh cũ |

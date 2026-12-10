@@ -2,7 +2,7 @@
 /**
  * Hệ chuyển động "hiện khi cuộn" dùng chung toàn site (GSAP): nạp thư viện tự host, CSS/JS của hệ và cổng trong <head>.
  *
- * Hợp đồng: phần tử gắn `data-isha-motion="<loại>"` (heading, eyebrow, text, image, card, line, cta, list, stat, block, header, orbit) sẽ
+ * Hợp đồng: phần tử gắn `data-isha-motion="<loại>"` (heading, eyebrow, text, image, card, line, cta, list, stat, block, header, orbit, slide-left, slide-right, bloom) sẽ
  * hiện một lần khi cuộn tới (assets/js/isha-reveal.js). `data-isha-cue="<tên>"` thì chờ trang phát cue đó (xem isha-reveal.js). Trạng thái ẩn ban đầu nằm ở assets/css/isha-reveal.css và CHỈ có khi:
  *   - cổng ở <head> đã thêm `isha-reveal-on` (có JS, không bật giảm chuyển động), và
  *   - chưa có `isha-reveal-fail` (JS lỗi hay thư viện không tải được thì cổng thêm lớp này để hiện toàn bộ nội dung).

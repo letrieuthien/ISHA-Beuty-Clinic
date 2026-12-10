@@ -130,3 +130,9 @@
 		display: block;
 	}
 }
+
+/* "Chỉ ẩn trên menu": mục vẫn mở được bằng URL, chỉ không hiện trên sidebar. */
+#adminmenu li.isha-menu-soft,
+#adminmenu .wp-submenu li.isha-menu-soft-sub {
+	display: none;
+}

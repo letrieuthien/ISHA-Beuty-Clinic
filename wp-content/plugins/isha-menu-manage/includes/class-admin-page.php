@@ -199,6 +199,9 @@ class ISHA_Menu_Admin_Page {
 				'containsSelf'  => __( 'Mục này chứa trang ISHA Menu nên vẫn hiện với người có quyền quản trị cài đặt dù có chọn ẩn.', 'isha-menu-manage' ),
 				'dashboardNote' => __( 'Bảng tin là trang đích sau khi đăng nhập: ẩn khỏi menu được nhưng không bị chặn khi mở bằng URL.', 'isha-menu-manage' ),
 				'badgeHidden'   => __( 'Ẩn', 'isha-menu-manage' ),
+				'badgeSoft'     => __( 'chỉ trên menu', 'isha-menu-manage' ),
+				'softLabel'     => __( 'Chỉ ẩn trên menu', 'isha-menu-manage' ),
+				'softHelp'      => __( 'Không hiện trên sidebar nhưng vẫn mở được bằng URL và tìm kiếm trang. Chỉ có tác dụng khi đã chọn vai trò ở trên.', 'isha-menu-manage' ),
 				'underHidden'   => __( 'Đang bị ẩn theo mục cha', 'isha-menu-manage' ),
 			),
 		);

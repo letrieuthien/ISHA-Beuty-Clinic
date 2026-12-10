@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ISHA Menu Manage
  * Description:       Quản lý menu admin của website ISHA: sắp xếp, chuyển menu con, đổi tên, đổi icon, gom nhóm thu gọn được. Thay thế ReMenu và Maestro.
- * Version:           0.6.1
+ * Version:           0.6.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            ISHA Beauty Clinic
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ISHA_MENU_VERSION', '0.6.1' );
+define( 'ISHA_MENU_VERSION', '0.6.2' );
 define( 'ISHA_MENU_FILE', __FILE__ );
 define( 'ISHA_MENU_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ISHA_MENU_URL', plugin_dir_url( __FILE__ ) );

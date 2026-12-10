@@ -728,6 +728,14 @@
 	font-weight: 600;
 }
 
+.isha-menu-roles__item--soft {
+	flex-wrap: wrap;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid var(--imn-line);
+	font-weight: 600;
+}
+
 .isha-menu-roles__hint {
 	flex: 1 0 100%;
 	padding-left: 22px;

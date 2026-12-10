@@ -146,9 +146,9 @@ return array(
 	'results'       => array(
 		'label'  => __( 'Hiệu quả liệu trình', 'isha-core' ),
 		'note'   => array(
-			__( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, với 2 cặp ảnh hiện cùng lúc.', 'isha-core' ),
-			__( 'Mỗi cặp có tiêu đề, ảnh trước và ảnh sau.', 'isha-core' ),
-			__( 'Cặp nào thiếu một trong hai ảnh thì không hiện. Nếu không có cặp nào thì section ẩn.', 'isha-core' ),
+			__( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, với 2 ảnh hiện cùng lúc. Mỗi ảnh là một ảnh đã ghép sẵn trước – sau.', 'isha-core' ),
+			__( 'Mỗi ảnh là một ảnh ghép trước – sau, không có tiêu đề riêng.', 'isha-core' ),
+			__( 'Ảnh nào chưa có thì không hiện. Nếu không có ảnh nào thì section ẩn.', 'isha-core' ),
 		),
 		'fields' => array(
 			'title' => array(
@@ -164,25 +164,15 @@ return array(
 		),
 		'groups' => array(
 			'pairs'  => array(
-				/* translators: %d: số thứ tự cặp ảnh */
-				'label'   => __( 'Cặp ảnh %d', 'isha-core' ),
+				/* translators: %d: số thứ tự ảnh */
+				'label'   => __( 'Ảnh %d', 'isha-core' ),
 				'count'   => 2,
 				'columns' => 2,
 				'fields' => array(
-					'title'  => array(
-						'type'  => 'text',
-						'label' => __( 'Tiêu đề', 'isha-core' ),
-						'max'   => 80,
-					),
-					'before' => array(
+					'image' => array(
 						'type'  => 'image',
-						'label' => __( 'Ảnh trước điều trị', 'isha-core' ),
-						'help'  => __( 'Ảnh dọc 4:5 (tối thiểu 1200×1500)', 'isha-core' ),
-					),
-					'after'  => array(
-						'type'  => 'image',
-						'label' => __( 'Ảnh sau điều trị', 'isha-core' ),
-						'help'  => __( 'Cùng tỉ lệ 4:5, cùng góc chụp và ánh sáng với ảnh trước.', 'isha-core' ),
+						'label' => __( 'Ảnh ghép trước – sau', 'isha-core' ),
+						'help'  => __( 'Một ảnh ngang đã ghép sẵn: ảnh trước bên trái, ảnh sau bên phải, cùng góc chụp và ánh sáng. Ảnh vuông (tỉ lệ 1:1), tối thiểu 1500×1500 px.', 'isha-core' ),
 					),
 				),
 			),

@@ -149,6 +149,8 @@ class ISHA_Menu_Applier {
 			'rewrites' => array(),
 			'hidden'   => $hidden,
 			'removed'  => array(),
+			'soft_subs' => array(),
+			'soft_tops' => 0,
 		);
 
 		/*
@@ -210,7 +212,7 @@ class ISHA_Menu_Applier {
 				continue;
 			}
 			$item = $index['items'][ $sid ];
-			if ( isset( $hidden[ $item['parent_id'] ] ) || isset( $hidden[ $sid ] ) ) {
+			if ( self::is_hard( $hidden, $item['parent_id'] ) || self::is_hard( $hidden, $sid ) ) {
 				$ctx['used'][ $sid ]    = true; // Cha gốc bị ẩn thì con của nó cũng ẩn.
 				$ctx['removed'][ $sid ] = true;
 				continue;
@@ -218,6 +220,12 @@ class ISHA_Menu_Applier {
 			$host = self::find_entry( $blocks, $item['parent_id'] );
 			if ( $host ) {
 				$ctx['used'][ $sid ] = true;
+				if ( isset( $hidden[ $sid ] ) || isset( $hidden[ $item['parent_id'] ] ) ) {
+					$ctx['soft_subs'][] = array(
+						'parent' => (string) $item['parent_slug'],
+						'slug'   => (string) $item['slug'],
+					);
+				}
 				$blocks[ $host[0] ]  = self::push_child( $blocks[ $host[0] ], $host[1], $item['raw'], $sid );
 				continue;
 			}
@@ -296,6 +304,8 @@ class ISHA_Menu_Applier {
 			'groups'   => $groups,
 			'rewrites' => $ctx['rewrites'],
 			'hidden'   => $removed,
+			'soft'     => $ctx['soft_subs'],
+			'soft_tops' => $ctx['soft_tops'],
 			'ids'      => $ids,
 		);
 	}
@@ -315,7 +325,7 @@ class ISHA_Menu_Applier {
 		$item               = $ctx['index']['items'][ $id ];
 		$ctx['used'][ $id ] = true;
 
-		if ( isset( $ctx['hidden'][ $id ] ) ) {
+		if ( self::is_hard( $ctx['hidden'], $id ) ) {
 			$ctx['removed'][ $id ] = true;
 			// Menu con đặt dưới mục bị ẩn: đánh dấu đã dùng để không bị nối lại ở cuối.
 			foreach ( isset( $node['children'] ) ? (array) $node['children'] : array() as $child ) {
@@ -352,6 +362,13 @@ class ISHA_Menu_Applier {
 			$raw[6] = (string) $node['icon'];
 		}
 
+		// "Chỉ ẩn trên menu": mục vẫn còn trong $menu (mở được bằng URL), chỉ thêm class để CSS ẩn đi.
+		$soft = isset( $ctx['hidden'][ $id ] );
+		if ( $soft ) {
+			$raw[4] = trim( ( isset( $raw[4] ) ? $raw[4] : '' ) . ' isha-menu-soft' );
+			++$ctx['soft_tops'];
+		}
+
 		$children  = array();
 		$child_ids = array();
 		foreach ( isset( $node['children'] ) ? (array) $node['children'] : array() as $child ) {
@@ -367,6 +384,7 @@ class ISHA_Menu_Applier {
 			'raw'       => $raw,
 			'children'  => $children,
 			'child_ids' => $child_ids,
+			'soft'      => $soft,
 		);
 	}
 
@@ -386,7 +404,7 @@ class ISHA_Menu_Applier {
 		$item               = $ctx['index']['items'][ $id ];
 		$ctx['used'][ $id ] = true;
 
-		if ( isset( $ctx['hidden'][ $id ] ) ) {
+		if ( self::is_hard( $ctx['hidden'], $id ) ) {
 			$ctx['removed'][ $id ] = true;
 			return null;
 		}
@@ -396,6 +414,13 @@ class ISHA_Menu_Applier {
 		if ( $old_parent !== $parent_slug && self::is_plugin_page( $slug ) ) {
 			$slug                     = self::absolute_slug( $slug, $old_parent );
 			$ctx['rewrites'][ $slug ] = $parent_slug;
+		}
+
+		if ( isset( $ctx['hidden'][ $id ] ) ) {
+			$ctx['soft_subs'][] = array(
+				'parent' => (string) $parent_slug,
+				'slug'   => (string) $slug,
+			);
 		}
 
 		$raw = array(
@@ -470,6 +495,17 @@ class ISHA_Menu_Applier {
 	}
 
 	/**
+	 * Mục bị ẩn "thật" (bị gỡ khỏi menu và bị chặn URL); 'soft' thì chỉ ẩn trên menu.
+	 *
+	 * @param array  $hidden Danh sách ẩn.
+	 * @param string $id     id mục.
+	 * @return bool
+	 */
+	private static function is_hard( array $hidden, $id ) {
+		return isset( $hidden[ $id ] ) && 'soft' !== $hidden[ $id ];
+	}
+
+	/**
 	 * Mục phân cách đại diện cho nhóm.
 	 *
 	 * @param string $gid   id nhóm.
@@ -488,6 +524,9 @@ class ISHA_Menu_Applier {
 	 * @return bool
 	 */
 	private static function entry_visible( array $entry, $can ) {
+		if ( ! empty( $entry['soft'] ) ) {
+			return false; // Ẩn trên menu: không tính là mục thấy được (để nhóm không hiện tiêu đề trống).
+		}
 		if ( call_user_func( $can, (string) $entry['raw'][1] ) ) {
 			return true;
 		}
