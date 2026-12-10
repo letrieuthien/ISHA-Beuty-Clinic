@@ -5,7 +5,7 @@ Site WordPress của phòng khám da liễu thẩm mỹ ISHA, chạy local trên
 ## Stack
 
 - Theme cổ điển `wp-content/themes/ISHA` (v1.0.0) + plugin `wp-content/plugins/isha-core` (v1.1.0, PHP 7.4+, chứa CPT, meta box, form, shortcode).
-- Plugin ngoài: ACF (chỉ Dịch vụ và Chính sách), Elementor (trang Chính sách khách hàng, Tin tức, Sự kiện), TranslatePress (VI/EN). Còn lại xem 01 mục 5.
+- Plugin ngoài: ACF (chỉ Dịch vụ và Chính sách), Elementor (chỉ trang Chính sách khách hàng; CPT Tin tức, Sự kiện có khai `supports: elementor` nhưng không dựng bằng Elementor, xác nhận 09/12/2026), TranslatePress (VI/EN). Còn lại xem 01 mục 5.
 - **Không có bước build** (không `package.json`, `composer.json`, bundler). CSS viết tay, mỗi trang/section một file ở `assets/css/`; JS front-end là IIFE ES5, không jQuery. WebGL dùng ES module `three@0.187.0`, `lil-gui`, `detect-gpu` tự host ở `assets/vendor/`, đăng ký qua `inc/script-modules.php`.
 - Phiên bản file = `filemtime()`; module ES con không có `?ver` nên `assets/js/.htaccess` đặt `no-cache`. Bản cũ trong trình duyệt là nghi phạm số một khi số đo "lạ".
 - Chuỗi gốc tiếng Việt bọc `__()`, chưa có `.po/.mo`; bản Anh do TranslatePress dịch trên HTML đầu ra.
