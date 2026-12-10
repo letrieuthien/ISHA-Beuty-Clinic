@@ -194,3 +194,21 @@ Hộp chọn media của WordPress (ảnh liệu trình, ảnh đại diện, bl
 | 3 | `wp-content/plugins/isha-media-manage/admin/js/classic/media-modal.js` | Ghi đè | Tab ISHA Media trong wp.media, đồng bộ selection |
 | 4 | `wp-content/plugins/isha-media-manage/admin/css/media-manage.css` | Ghi đè | Mục 20; menu "…" nổi trên hộp chọn |
 | 5 | `wp-content/plugins/isha-media-manage/includes/` `class-media-modal.php`, `class-admin.php`, `class-env-check.php` | Ghi đè | Nạp cấu hình + CSS khi trang có hộp chọn media |
+
+## Đợt 10/12/2026: plugin ISHA Menu Manage 0.6.1, giai đoạn 1 – 5 (CHƯA deploy)
+
+Plugin mới thay ReMenu và Maestro: Cài đặt › ISHA Menu (kéo thả, gom nhóm thu gọn được, đổi tên, đổi icon, ẩn theo vai trò kèm chặn mở bằng URL, xuất/nhập JSON, 5 phiên bản cấu hình để hoàn tác, tìm nhanh menu bằng Ctrl+K, nút "Sửa menu" trên thanh admin, ẩn mục thanh admin theo vai trò, thêm đường kẻ phân cách giữa các menu cấp gốc). Khi chưa lưu cấu hình nào thì menu admin giữ nguyên như cũ. Upload cả thư mục `wp-content/plugins/isha-menu-manage/`.
+
+| # | File | Thao tác | Ghi chú |
+|---|---|---|---|
+| 1 | `wp-content/plugins/isha-menu-manage/isha-menu-manage.php` | Thêm mới | Khởi tạo plugin, 0.6.1 |
+| 2 | `wp-content/plugins/isha-menu-manage/uninstall.php` | Thêm mới | Xoá 4 option `isha_menu_*` (cấu hình, ảnh chụp menu, phiên bản, ảnh chụp thanh admin) |
+| 3 | `wp-content/plugins/isha-menu-manage/includes/` `class-config.php`, `class-collector.php`, `class-applier.php`, `class-safe-mode.php`, `class-sidebar.php`, `class-plugin.php`, `class-admin-page.php`, `class-ajax.php`, `class-visibility.php`, `class-access.php`, `class-revisions.php`, `class-quick-search.php`, `class-edit-link.php`, `class-adminbar.php` | Thêm mới | Cấu hình, đọc menu gốc, áp cấu hình, chế độ an toàn, nhóm trên sidebar, trang ISHA Menu, AJAX lưu, ẩn theo vai trò, chặn URL, phiên bản cấu hình, tìm nhanh Ctrl+K, nút Sửa menu, ẩn mục thanh admin |
+| 4 | `wp-content/plugins/isha-menu-manage/admin/views/` `editor.php`, `denied.php` | Thêm mới | Khung trang ISHA Menu, trang báo không có quyền (403) |
+| 5 | `wp-content/plugins/isha-menu-manage/assets/css/` `sidebar-groups.css`, `editor.css`, `quick-search.css` | Thêm mới | |
+| 6 | `wp-content/plugins/isha-menu-manage/assets/js/` `sidebar-groups.js`, `editor.js`, `quick-search.js` | Thêm mới | |
+| 7 | `wp-content/plugins/isha-menu-manage/assets/vendor/sortable/` `Sortable.min.js`, `LICENSE` | Thêm mới | SortableJS 1.15.6 (MIT) |
+
+**Thêm sau (cùng đợt):** `wp-content/plugins/isha-core/assets/css/isha-admin.css` (ghi đè): đổi nền vạch phân cách sidebar (`body.wp-admin #adminmenu li.wp-menu-separator .separator`) thành `rgb(255 255 255 / 18%)`. Upload cùng plugin ISHA Menu Manage.
+
+Sau khi upload: kích hoạt plugin, tắt ReMenu và Maestro, vào Cài đặt › ISHA Menu cấu hình rồi Lưu; hoặc ở máy dev bấm **Xuất JSON** (Cài đặt › ISHA Menu › Sao lưu và phiên bản), rồi trên production bấm **Nhập JSON** với tệp đó. Menu lỗi thì thêm `?isha_menu_safe=1` vào URL admin, hoặc `define( 'ISHA_MENU_DISABLE', true );` trong `wp-config.php`.

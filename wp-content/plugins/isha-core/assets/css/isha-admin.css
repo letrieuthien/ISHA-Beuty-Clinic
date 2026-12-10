@@ -361,7 +361,7 @@ body.wp-admin #adminmenu .wp-submenu .wp-submenu-head {
 }
 
 body.wp-admin #adminmenu li.wp-menu-separator .separator {
-	background: rgba(255, 255, 255, 0.08);
+	background: rgb(255 255 255 / 18%);
 	height: 1px;
 	margin-top: 4px;
 }

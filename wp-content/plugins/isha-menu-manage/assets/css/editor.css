@@ -1,0 +1,754 @@
+/**
+ * ISHA Menu: trình chỉnh sửa (Cài đặt › ISHA Menu).
+ *
+ * Chỉ dùng token của isha-core/assets/css/isha-admin.css (có giá trị dự phòng khi isha-core tắt) và class sẵn có
+ * (.button, .button-primary, .isha-status). Mốc bố cục theo theme: 900/901px. Mặc định tĩnh; chuyển động chỉ khi người
+ * dùng không yêu cầu giảm chuyển động; hover chỉ trên thiết bị có chuột.
+ */
+
+.isha-menu-editor {
+	--imn-line: var(--isha-adm-line, rgba(20, 20, 20, 0.12));
+	--imn-muted: var(--isha-adm-muted, rgba(20, 20, 20, 0.64));
+	--imn-r: var(--isha-adm-r, 8px);
+	--imn-r-sm: var(--isha-adm-r-sm, 4px);
+	--imn-ease: var(--isha-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+	--imn-dur: var(--isha-dur-ui, 200ms);
+	font-family: var(--isha-adm-font-ui, "Montserrat", "Helvetica Neue", Arial, sans-serif);
+}
+
+.isha-menu-editor__intro {
+	max-width: 760px;
+	margin: 4px 0 16px;
+	color: var(--imn-muted);
+}
+
+.isha-menu-editor .notice.inline {
+	margin: 0 0 14px;
+}
+
+/* --- Thanh công cụ --------------------------------------------------------- */
+
+.isha-menu-editor__bar {
+	position: sticky;
+	top: 32px;
+	z-index: 20;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border: 1px solid var(--isha-adm-glass-edge, rgba(255, 255, 255, 0.7));
+	border-radius: var(--imn-r);
+	background: var(--isha-adm-sheen, none), var(--isha-adm-glass-strong, rgba(255, 255, 255, 0.72));
+	-webkit-backdrop-filter: var(--isha-adm-blur, none);
+	backdrop-filter: var(--isha-adm-blur, none);
+	box-shadow: var(--isha-adm-rim, none), var(--isha-adm-shadow, 0 1px 2px rgba(28, 27, 25, 0.06));
+}
+
+.isha-menu-editor__bar[hidden],
+.isha-menu-editor__layout[hidden] {
+	display: none;
+}
+
+.isha-menu-editor__search {
+	width: 240px;
+	max-width: 100%;
+}
+
+.isha-menu-editor__bar .button .dashicons {
+	width: 16px;
+	height: 16px;
+	margin: 0 4px 0 -2px;
+	font-size: 16px;
+	vertical-align: -3px;
+}
+
+.isha-menu-editor__spacer {
+	flex: 1 1 auto;
+}
+
+.isha-menu-editor__status {
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+.isha-menu-editor__status.is-warn {
+	color: var(--isha-gold-ink, #6f5129);
+	font-weight: 600;
+}
+
+.isha-menu-editor__status.is-error {
+	color: var(--isha-error, #9b2c2c);
+	font-weight: 600;
+}
+
+.isha-menu-editor__status.is-ok {
+	color: var(--isha-ok, #2f6b3a);
+	font-weight: 600;
+}
+
+.isha-menu-editor__discard[disabled] {
+	opacity: 0.45;
+	cursor: default;
+}
+
+@media (max-width: 782px) {
+	.isha-menu-editor__bar {
+		top: 46px;
+	}
+}
+
+/* --- Bố cục hai cột ---------------------------------------------------------- */
+
+.isha-menu-editor__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+@media (min-width: 901px) {
+	.isha-menu-editor__layout {
+		grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+	}
+
+	.isha-menu-editor__props {
+		position: sticky;
+		top: 110px;
+		max-height: calc(100vh - 130px);
+		overflow: auto;
+	}
+}
+
+.isha-menu-editor__panel {
+	padding: 16px 18px 20px;
+	border: 1px solid var(--isha-adm-glass-edge, rgba(255, 255, 255, 0.7));
+	border-radius: var(--imn-r);
+	background: var(--isha-adm-sheen, none), var(--isha-adm-glass, rgba(255, 255, 255, 0.5));
+	-webkit-backdrop-filter: var(--isha-adm-blur, none);
+	backdrop-filter: var(--isha-adm-blur, none);
+	box-shadow: var(--isha-adm-rim, none), var(--isha-adm-shadow, 0 1px 2px rgba(28, 27, 25, 0.06));
+	color: var(--isha-shadow, #141414);
+}
+
+.isha-menu-editor .isha-menu-editor__panel-title {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.isha-menu-editor__hint {
+	margin: 0 0 14px;
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+.isha-menu-editor__empty {
+	color: var(--imn-muted);
+}
+
+/* --- Cây ------------------------------------------------------------------- */
+
+.isha-menu-tree {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.isha-menu-node {
+	margin: 0;
+	padding: 0;
+}
+
+.isha-menu-node__row {
+	display: flex;
+	align-items: stretch;
+	min-height: 40px;
+	margin: 0 0 4px;
+	border: 1px solid var(--imn-line);
+	border-radius: var(--imn-r-sm);
+	background: rgba(255, 255, 255, 0.62);
+}
+
+.isha-menu-node__handle {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	border-right: 1px solid var(--imn-line);
+	color: var(--imn-muted);
+	cursor: grab;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.isha-menu-node__handle::before {
+	content: "⋮⋮";
+	font-size: 14px;
+	letter-spacing: -3px;
+	line-height: 1;
+}
+
+.is-searching .isha-menu-node__handle {
+	cursor: not-allowed;
+	opacity: 0.35;
+}
+
+.isha-menu-node__main {
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	min-width: 0;
+	margin: 0;
+	padding: 6px 12px;
+	border: 0;
+	border-radius: 0 var(--imn-r-sm) var(--imn-r-sm) 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.isha-menu-node__main:focus {
+	outline: none;
+}
+
+.isha-menu-node__main:focus-visible {
+	box-shadow: var(--isha-adm-focus, 0 0 0 3px rgba(142, 104, 55, 0.22));
+}
+
+.isha-menu-node__label {
+	font-weight: 500;
+}
+
+.isha-menu-node__orig {
+	color: var(--imn-muted);
+	font-size: 12px;
+	text-decoration: line-through;
+	text-decoration-color: var(--imn-line);
+}
+
+.isha-menu-node__count {
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+.isha-menu-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	color: var(--isha-gold, #8e6837);
+}
+
+.isha-menu-icon .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.isha-menu-icon img {
+	display: block;
+	width: 18px;
+	height: 18px;
+	object-fit: contain;
+}
+
+/* Đang chọn: vạch Gold bên trái như mục đang mở của sidebar. */
+.isha-menu-node.is-selected > .isha-menu-node__row {
+	border-color: var(--isha-gold, #8e6837);
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: inset 3px 0 0 var(--isha-gold, #8e6837);
+}
+
+/* Menu con: thụt vào, không icon. Danh sách con của menu con không bao giờ hiện (WordPress chỉ có 2 cấp). */
+.isha-menu-tree--subs {
+	margin: 0 0 6px 28px;
+	padding-left: 12px;
+	border-left: 1px solid var(--imn-line);
+}
+
+.isha-menu-tree--subs:empty {
+	margin-bottom: 0;
+	border-left-color: transparent;
+}
+
+.isha-menu-tree--subs .isha-menu-icon,
+.isha-menu-tree--subs .isha-menu-tree--subs {
+	display: none;
+}
+
+.isha-menu-tree--subs .isha-menu-node__row {
+	min-height: 34px;
+	background: var(--isha-adm-glass, rgba(255, 255, 255, 0.5));
+}
+
+/* Khi đang kéo: danh sách con trống thành vùng thả nhỏ. */
+.is-dragging .isha-menu-tree--subs:empty {
+	min-height: 10px;
+	margin-bottom: 4px;
+	border-left-color: var(--imn-line);
+}
+
+/* Đường kẻ phân cách ở cấp gốc. */
+.isha-menu-node--sep {
+	margin: 6px 0;
+}
+
+.isha-menu-node--sep > .isha-menu-node__row {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.isha-menu-node--sep > .isha-menu-node__row .isha-menu-node__main {
+	flex-wrap: nowrap;
+	align-items: center;
+	padding: 4px 8px;
+	color: var(--imn-muted);
+	font-size: 11px;
+	letter-spacing: 0.06em;
+}
+
+.isha-menu-node--sep > .isha-menu-node__row .isha-menu-node__main::before,
+.isha-menu-node--sep > .isha-menu-node__row .isha-menu-node__main::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: rgb(255 255 255 / 18%);
+}
+
+.isha-menu-node--sep > .isha-menu-node__row .isha-menu-node__label {
+	padding: 0 8px;
+}
+
+/* Nhóm. */
+.isha-menu-node--group {
+	margin: 10px 0;
+}
+
+.isha-menu-node--group > .isha-menu-node__row {
+	border-color: rgba(142, 104, 55, 0.34);
+	background: var(--isha-adm-glass-strong, rgba(255, 255, 255, 0.72));
+}
+
+.isha-menu-node--group > .isha-menu-node__row .isha-menu-node__label {
+	color: var(--isha-gold-ink, #6f5129);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.isha-menu-tree--members {
+	min-height: 36px;
+	margin: 0 0 4px;
+	padding: 6px 0 2px 14px;
+	border-left: 2px solid rgba(142, 104, 55, 0.34);
+}
+
+.isha-menu-tree--members:empty::before {
+	content: attr(data-empty);
+	display: block;
+	padding: 8px 12px;
+	border: 1px dashed var(--imn-line);
+	border-radius: var(--imn-r-sm);
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+/* Trạng thái kéo của SortableJS. */
+.isha-menu-node.is-ghost > .isha-menu-node__row {
+	border-style: dashed;
+	border-color: var(--isha-gold, #8e6837);
+	background: rgba(142, 104, 55, 0.12);
+}
+
+.isha-menu-node.is-ghost > .isha-menu-node__row > * {
+	opacity: 0.4;
+}
+
+.isha-menu-node.is-drag > .isha-menu-node__row {
+	box-shadow: var(--isha-adm-shadow, 0 8px 24px rgba(28, 27, 25, 0.06));
+}
+
+/* Tìm kiếm. */
+.isha-menu-node.is-filtered {
+	display: none;
+}
+
+.isha-menu-node.is-match > .isha-menu-node__row {
+	border-color: var(--isha-gold, #8e6837);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.isha-menu-node__row:hover {
+		border-color: rgba(142, 104, 55, 0.34);
+	}
+
+	.isha-menu-node__handle:hover {
+		color: var(--isha-gold-ink, #6f5129);
+	}
+
+	.isha-menu-icons__choice:hover {
+		border-color: var(--isha-gold, #8e6837);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.isha-menu-node__row,
+	.isha-menu-icons__choice {
+		transition: border-color var(--imn-dur) var(--imn-ease), background-color var(--imn-dur) var(--imn-ease), box-shadow var(--imn-dur) var(--imn-ease);
+	}
+}
+
+/* --- Bảng thuộc tính ------------------------------------------------------- */
+
+.isha-menu-props__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 6px 0 14px;
+}
+
+.isha-menu-props__type {
+	color: var(--isha-gold-ink, #6f5129);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.isha-menu-props__slug {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	padding: 1px 6px;
+	border-radius: var(--imn-r-sm);
+	background: rgba(20, 20, 20, 0.04);
+	font-size: 11px;
+}
+
+.isha-menu-props__note {
+	margin: 0 0 14px;
+	padding: 8px 12px;
+	border-left: 3px solid var(--isha-gold, #8e6837);
+	border-radius: var(--imn-r-sm);
+	background: rgba(142, 104, 55, 0.12);
+	font-size: 12px;
+}
+
+.isha-menu-props__note.is-error {
+	border-left-color: var(--isha-error, #9b2c2c);
+}
+
+.isha-menu-field {
+	margin: 0 0 18px;
+	padding: 0;
+	border: 0;
+}
+
+.isha-menu-field__label {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.isha-menu-field .regular-text {
+	width: 100%;
+	max-width: none;
+}
+
+.isha-menu-field__help {
+	margin: 6px 0 0;
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+.isha-menu-field__help.is-error {
+	color: var(--isha-error, #9b2c2c);
+}
+
+.isha-menu-icons__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+	gap: 4px;
+	margin: 0 0 10px;
+}
+
+.isha-menu-icons__choice {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--imn-line);
+	border-radius: var(--imn-r-sm);
+	background: rgba(255, 255, 255, 0.62);
+	cursor: pointer;
+}
+
+.isha-menu-icons__choice[aria-pressed="true"] {
+	border-color: var(--isha-gold, #8e6837);
+	background: rgba(142, 104, 55, 0.12);
+	box-shadow: inset 0 0 0 1px var(--isha-gold, #8e6837);
+}
+
+.isha-menu-icons__choice:focus {
+	outline: none;
+}
+
+.isha-menu-icons__choice:focus-visible {
+	box-shadow: var(--isha-adm-focus, 0 0 0 3px rgba(142, 104, 55, 0.22));
+}
+
+.isha-menu-icons__custom {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.isha-menu-icons__custom textarea {
+	flex: 1 1 auto;
+	min-height: 38px;
+	font-size: 12px;
+}
+
+/* --- Thanh admin --------------------------------------------------------- */
+
+.isha-menu-editor__adminbar {
+	max-width: 880px;
+	margin-top: 16px;
+}
+
+.isha-menu-editor__adminbar[hidden] {
+	display: none;
+}
+
+.isha-menu-ab {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.isha-menu-ab__item {
+	margin: 0 0 6px;
+	border: 1px solid var(--imn-line);
+	border-radius: var(--imn-r-sm);
+	background: rgba(255, 255, 255, 0.62);
+}
+
+.isha-menu-ab__item.is-hidden {
+	box-shadow: inset 3px 0 0 var(--isha-gold, #8e6837);
+}
+
+.isha-menu-ab__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	padding: 8px 12px;
+}
+
+.isha-menu-ab__info {
+	display: flex;
+	flex: 1 1 260px;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.isha-menu-ab__label {
+	font-weight: 500;
+}
+
+.isha-menu-ab__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.isha-menu-ab__tag {
+	color: var(--imn-muted);
+	font-size: 11px;
+}
+
+.isha-menu-ab__tag.is-missing {
+	color: var(--isha-error, #9b2c2c);
+}
+
+.isha-menu-ab__summary {
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+.isha-menu-ab__item.is-hidden .isha-menu-ab__summary {
+	color: var(--isha-gold-ink, #6f5129);
+	font-weight: 600;
+}
+
+.isha-menu-ab__panel {
+	padding: 4px 12px 10px 24px;
+	border-top: 1px solid var(--imn-line);
+}
+
+.isha-menu-ab__panel[hidden] {
+	display: none;
+}
+
+.isha-menu-ab__roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 18px;
+	margin: 8px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.isha-menu-ab__roles .isha-menu-roles__item--all {
+	flex: 1 0 100%;
+}
+
+/* --- Sao lưu và phiên bản -------------------------------------------------- */
+
+.isha-menu-editor__backup {
+	max-width: 880px;
+	margin-top: 16px;
+}
+
+.isha-menu-editor__backup[hidden] {
+	display: none;
+}
+
+.isha-menu-editor .isha-menu-editor__subtitle {
+	margin: 22px 0 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.isha-menu-editor__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+}
+
+.isha-menu-editor__actions .button .dashicons {
+	width: 16px;
+	height: 16px;
+	margin: 0 4px 0 -2px;
+	font-size: 16px;
+	vertical-align: -3px;
+}
+
+/* Ô chọn tệp ẩn trong nhãn "Nhập JSON": focus bàn phím hiện trên nhãn. */
+.isha-menu-editor__file:focus-within {
+	box-shadow: var(--isha-adm-focus, 0 0 0 3px rgba(142, 104, 55, 0.22));
+}
+
+.isha-menu-import {
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	border-left: 3px solid var(--isha-gold, #8e6837);
+	border-radius: var(--imn-r-sm);
+	background: rgba(142, 104, 55, 0.12);
+}
+
+.isha-menu-import[hidden] {
+	display: none;
+}
+
+.isha-menu-import p {
+	margin: 0 0 8px;
+}
+
+.isha-menu-revisions {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.isha-menu-revisions__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border: 1px solid var(--imn-line);
+	border-radius: var(--imn-r-sm);
+	background: rgba(255, 255, 255, 0.62);
+}
+
+.isha-menu-revisions__info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.isha-menu-revisions__when {
+	font-weight: 500;
+}
+
+.isha-menu-revisions__meta,
+.isha-menu-revisions__empty {
+	color: var(--imn-muted);
+	font-size: 12px;
+}
+
+/* --- Ẩn theo vai trò ------------------------------------------------------- */
+
+.isha-menu-roles__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 6px;
+	font-size: 13px;
+}
+
+.isha-menu-roles__item--all {
+	flex-wrap: wrap;
+	margin-bottom: 10px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--imn-line);
+	font-weight: 600;
+}
+
+.isha-menu-roles__hint {
+	flex: 1 0 100%;
+	padding-left: 22px;
+	color: var(--imn-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.isha-menu-roles__item:has(input:disabled) {
+	color: var(--imn-muted);
+}
+
+.isha-menu-roles .isha-menu-props__note {
+	margin-top: 10px;
+}
+
+/* Mục nằm dưới một nhóm/menu đang ẩn: mờ đi để thấy phạm vi ẩn. */
+.isha-menu-node.is-under-hidden > .isha-menu-node__row {
+	border-style: dashed;
+}
+
+.isha-menu-node.is-under-hidden > .isha-menu-node__row .isha-menu-node__main {
+	color: var(--imn-muted);
+}

@@ -1,0 +1,132 @@
+/**
+ * ISHA Menu: tiêu đề nhóm trên sidebar admin.
+ *
+ * Dùng token của isha-core/assets/css/isha-admin.css (có giá trị dự phòng khi isha-core tắt).
+ * Chữ vàng nhỏ trên nền tối dùng #c9a46a theo quy ước của theme. Mặc định tĩnh; chuyển động chỉ khi người dùng không
+ * yêu cầu giảm chuyển động; hover chỉ trên thiết bị có chuột.
+ */
+
+/* Không JS: giữ dạng đường phân cách của WordPress. Có JS (.is-ready): thành tiêu đề nhóm. */
+#adminmenu li.isha-menu-group.is-ready {
+	height: auto;
+	margin-top: 14px;
+	margin-bottom: 2px;
+	padding: 0;
+	cursor: default;
+}
+
+#adminmenu li.isha-menu-group.is-ready:first-child {
+	margin-top: 6px;
+}
+
+.isha-menu-group__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 28px;
+	margin: 0;
+	padding: 4px 12px 4px 12px;
+	border: 0;
+	border-top: 1px solid rgba(217, 197, 173, 0.16);
+	border-radius: 0;
+	background: transparent;
+	color: #c9a46a;
+	font-family: var(--isha-adm-font-ui, "Montserrat", "Helvetica Neue", Arial, sans-serif);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.08em;
+	text-align: left;
+	cursor: pointer;
+}
+
+.isha-menu-group__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.isha-menu-group__chev {
+	flex: none;
+	width: 6px;
+	height: 6px;
+	margin-top: -3px;
+	border-right: 1px solid currentColor;
+	border-bottom: 1px solid currentColor;
+	transform: rotate(45deg);
+	opacity: 0.8;
+}
+
+#adminmenu li.isha-menu-group.is-collapsed .isha-menu-group__chev {
+	margin-top: 0;
+	transform: rotate(-45deg);
+}
+
+.isha-menu-group__toggle:focus {
+	outline: none;
+}
+
+.isha-menu-group__toggle:focus-visible {
+	border-radius: var(--isha-adm-r-sm, 4px);
+	box-shadow: var(--isha-adm-focus, 0 0 0 3px rgba(142, 104, 55, 0.22));
+	color: var(--isha-metal-light, #eadcbc);
+}
+
+#adminmenu li.isha-menu-member-hidden {
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.isha-menu-group__toggle:hover {
+		color: var(--isha-metal-light, #eadcbc);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.isha-menu-group__chev {
+		transition: transform var(--isha-dur-ui, 200ms) var(--isha-ease-out, ease-out), margin var(--isha-dur-ui, 200ms) var(--isha-ease-out, ease-out);
+	}
+
+	.isha-menu-group__toggle {
+		transition: color var(--isha-dur-ui, 200ms) var(--isha-ease-out, ease-out);
+	}
+}
+
+/*
+ * Sidebar thu gọn chỉ còn icon (người dùng bấm thu gọn, hoặc WordPress tự thu ở 783–960px): không có chỗ cho tên nhóm,
+ * nên nhóm trở lại đường phân cách mảnh và mọi mục luôn hiện.
+ */
+.folded #adminmenu li.isha-menu-group.is-ready .isha-menu-group__toggle {
+	min-height: 0;
+	padding: 0;
+	pointer-events: none;
+}
+
+.folded #adminmenu li.isha-menu-group.is-ready .isha-menu-group__label,
+.folded #adminmenu li.isha-menu-group.is-ready .isha-menu-group__chev {
+	display: none;
+}
+
+.folded #adminmenu li.isha-menu-member-hidden {
+	display: block;
+}
+
+@media only screen and (min-width: 783px) and (max-width: 960px) {
+	.auto-fold #adminmenu li.isha-menu-group.is-ready .isha-menu-group__toggle {
+		min-height: 0;
+		padding: 0;
+		pointer-events: none;
+	}
+
+	.auto-fold #adminmenu li.isha-menu-group.is-ready .isha-menu-group__label,
+	.auto-fold #adminmenu li.isha-menu-group.is-ready .isha-menu-group__chev {
+		display: none;
+	}
+
+	.auto-fold #adminmenu li.isha-menu-member-hidden {
+		display: block;
+	}
+}
