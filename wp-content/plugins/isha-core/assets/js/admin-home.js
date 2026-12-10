@@ -134,6 +134,20 @@
 			remember( next );
 		} );
 
+		// Khi lưu, gửi kèm section đang mở để máy chủ chuyển lại đúng thẻ sau khi tải lại trang.
+		var form = root.closest ? root.closest( 'form' ) : null;
+		var activeInput = root.querySelector( '#isha-home-active' );
+
+		if ( form && activeInput ) {
+			form.addEventListener( 'submit', function () {
+				tabs.forEach( function ( tab ) {
+					if ( tab.getAttribute( 'aria-selected' ) === 'true' ) {
+						activeInput.value = tab.getAttribute( 'data-section' );
+					}
+				} );
+			} );
+		}
+
 		window.addEventListener( 'hashchange', function () {
 			var index = indexFromHash( window.location.hash );
 

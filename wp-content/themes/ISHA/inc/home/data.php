@@ -98,19 +98,18 @@ function isha_home_defaults( $section = '' ) {
 		case 'results':
 			return array(
 				'title'  => __( 'Hiệu quả liệu trình', 'isha' ),
+				'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
 				// ĐÚNG 2 cặp, mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú riêng.
 				'pairs'  => array(
 					array(
 						'title'  => __( 'Chăm sóc đều đặn', 'isha' ),
 						'before' => 0,
 						'after'  => 0,
-						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
 					),
 					array(
 						'title'  => __( 'Liệu trình theo phác đồ riêng', 'isha' ),
 						'before' => 0,
 						'after'  => 0,
-						'note'   => __( 'Hình ảnh thực tế của khách hàng đã đồng ý chia sẻ, kết quả có thể khác nhau tùy cơ địa và phác đồ.', 'isha' ),
 					),
 				),
 			);
@@ -801,7 +800,6 @@ function isha_home_data_build_results( array $merged ) {
 			'after'      => $a,
 			'before_alt' => isha_home_data_plain( get_post_meta( $b, '_wp_attachment_image_alt', true ) ),
 			'after_alt'  => isha_home_data_plain( get_post_meta( $a, '_wp_attachment_image_alt', true ) ),
-			'note'       => isha_home_data_plain( isset( $row['note'] ) ? $row['note'] : '' ),
 		);
 	}
 	if ( ! $pairs ) {
@@ -811,6 +809,7 @@ function isha_home_data_build_results( array $merged ) {
 	return array(
 		'section' => 'results',
 		'title'   => $merged['title'],
+		'note'    => isha_home_data_plain( isset( $merged['note'] ) ? $merged['note'] : '' ),
 		'pairs'   => $pairs,
 	);
 }

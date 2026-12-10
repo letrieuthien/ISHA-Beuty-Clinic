@@ -1,7 +1,7 @@
 <?php
 /**
  * Section Hiệu quả liệu trình (results) của trang chủ điện ảnh: tiêu đề của section, ĐÚNG 2 cặp ảnh trước/sau hiện cùng lúc
- * (mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau và ghi chú miễn trừ riêng).
+ * (mỗi cặp có tiêu đề, câu dẫn, ảnh trước, ảnh sau; ghi chú miễn trừ dùng chung cho section).
  *
  * Nền tối (tông noir). Mỗi cặp là một "diptych": hai ảnh dọc 4:5 liền nhau, ngăn bằng một vạch vàng kim, trong khung viền vàng có vệt ánh kim
  * chạy quanh; ảnh trước hơi trầm, ảnh sau sáng. Nhãn "Trước" và "Sau" nằm dưới từng ảnh (không đè lên ảnh). Hai cặp xếp hai cột ở màn hình
@@ -10,7 +10,7 @@
  * Lớp trang trí `.isha-results__liner` (aria-hidden): các đường liner vàng kim trôi chậm và vài đường cong có vệt sáng chạy; chỉ động khi
  * home.js (khối results) thêm `.is-live` cho section đang trong khung nhìn; tĩnh khi không có JS hoặc giảm chuyển động.
  *
- * Dữ liệu: `$args` là isha_home_data( 'results' ): title, pairs (title, before, after, before_alt, after_alt, note).
+ * Dữ liệu: `$args` là isha_home_data( 'results' ): title, pairs (title, before, after, before_alt, after_alt); note là ghi chú chung của section.
  * Giá trị thô, template tự escape. Alt lấy từ Thư viện phương tiện, trống thì "Ảnh trước/sau điều trị n".
  *
  * @package ISHA
@@ -69,19 +69,12 @@ if ( isset( $isha_data['pairs'] ) && is_array( $isha_data['pairs'] ) ) {
 			'before'  => $isha_img_b,
 			'after'   => $isha_img_a,
 			'title'   => $isha_text( $isha_row, 'title' ),
-			'note'    => $isha_text( $isha_row, 'note' ),
 		);
 	}
 }
 
-// Ghi chú chung của section (góc dưới trái): lấy ghi chú đầu tiên có chữ.
-$isha_note = '';
-foreach ( $isha_slides as $isha_s ) {
-	if ( '' !== $isha_s['note'] ) {
-		$isha_note = $isha_s['note'];
-		break;
-	}
-}
+// Ghi chú chung của section (góc dưới trái), nhập một lần ở ô Ghi chú của section.
+$isha_note = $isha_text( $isha_data, 'note' );
 
 if ( ! $isha_slides ) {
 	return;

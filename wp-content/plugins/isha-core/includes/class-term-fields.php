@@ -380,16 +380,19 @@ class ISHA_Core_Term_Fields {
 		}
 
 		// Khung nhóm "Hiệu quả liệu trình" và trình soạn thảo nội dung giới thiệu: vài quy tắc nhỏ, màu theo wp-admin.
-		$css = '.isha-term-group{max-width:760px;margin:0;padding:16px 20px 4px;border:1px solid #c3c4c7;border-radius:4px;background:#fff}'
+		$css = '.isha-term-group{max-width:none;margin:0;padding:16px 20px 4px;border:1px solid #c3c4c7;border-radius:4px;background:#fff}'
 			. '.isha-term-group__item{margin:0 0 20px}'
 			. '.isha-term-group__item+.isha-term-group__item{padding-top:16px;border-top:1px solid #f0f0f1}'
 			. '.form-field .isha-term-group__label,.isha-term-group__label{display:block;margin:0 0 6px;font-weight:600;color:#1d2327}'
 			. '.isha-term-group textarea{width:100%;max-width:100%}'
 			. '.isha-term-group__lead{margin:0 0 16px;color:#646970}'
-			. '.isha-term-field--intro .wp-editor-wrap{max-width:760px}';
+			. '.isha-term-field--intro .wp-editor-wrap{max-width:none}';
 		wp_register_style( 'isha-term-fields', false, array(), ISHA_CORE_VERSION );
 		wp_enqueue_style( 'isha-term-fields' );
 		wp_add_inline_style( 'isha-term-fields', $css );
+		wp_register_script( 'isha-term-fields', false, array(), ISHA_CORE_VERSION, true );
+		wp_enqueue_script( 'isha-term-fields' );
+		wp_add_inline_script( 'isha-term-fields', self::notes_script() );
 	}
 
 	/**
@@ -427,8 +430,7 @@ class ISHA_Core_Term_Fields {
 		// Dịch vụ tiêu biểu: ô ẩn "0" đứng trước checkbox "1" nên bỏ tick vẫn gửi giá trị (lưu thành bỏ cờ).
 		self::open_field( $mode, 'featured', __( 'Dịch vụ tiêu biểu', 'isha-core' ), 'isha-term-featured' );
 		echo '<input type="hidden" name="' . esc_attr( self::FIELD_FEATURE ) . '" value="0">';
-		echo '<label for="isha-term-featured"><input type="checkbox" name="' . esc_attr( self::FIELD_FEATURE ) . '" id="isha-term-featured" value="1"' . checked( $data['featured'], true, false ) . ' aria-describedby="isha-term-featured-help"> ' . esc_html__( 'Hiện nhóm này ở section "Dịch vụ tiêu biểu" của trang chủ', 'isha-core' ) . '</label>';
-		echo '<p class="description" id="isha-term-featured-help">' . esc_html__( 'Các nhóm được tick hiện theo Thứ tự hiển thị bên dưới. Chưa nhóm nào được tick thì section ẩn khỏi trang chủ.', 'isha-core' ) . '</p>';
+		echo '<label for="isha-term-featured"><input type="checkbox" name="' . esc_attr( self::FIELD_FEATURE ) . '" id="isha-term-featured" value="1"' . checked( $data['featured'], true, false ) . '> ' . esc_html__( 'Hiện nhóm này ở section "Dịch vụ tiêu biểu" của trang chủ', 'isha-core' ) . '</label>';
 		self::close_field( $mode );
 
 		if ( class_exists( 'ISHA_Core_Admin_Media' ) ) {
@@ -439,7 +441,7 @@ class ISHA_Core_Term_Fields {
 					'type'  => 'image',
 					'value' => $data['cover_id'],
 					'label' => __( 'Ảnh bìa', 'isha-core' ),
-					'help'  => __( 'Ảnh dọc tỉ lệ 4:5, cạnh dài từ 1500px. Hiển thị ở section Dịch vụ tiêu biểu của trang chủ (khi nhóm được tick) và ở các trang dịch vụ.', 'isha-core' ),
+					'help'  => __( 'Ảnh dọc tỉ lệ 4:5, cạnh dài từ 1500px.', 'isha-core' ),
 					'id'    => 'isha-term-cover',
 				)
 			);
@@ -486,12 +488,11 @@ class ISHA_Core_Term_Fields {
 		if ( class_exists( 'ISHA_Core_Admin_Media' ) ) {
 			// Nhóm "Hiệu quả liệu trình": mô tả ngắn, ảnh trước, ảnh sau. Tên nhóm (th ở màn Sửa, nhãn ở màn Thêm) là tên truy cập của khung.
 			self::open_group( $mode, 'ba', __( 'Hiệu quả liệu trình', 'isha-core' ) );
-			echo '<p class="isha-term-group__lead">' . esc_html__( 'Tablet và điện thoại: section "Hiệu quả liệu trình" gồm tiêu đề cố định, mô tả ngắn, khung kéo so sánh ảnh trước/sau và dải ảnh ghép của các cặp. Máy tính: section này ẩn, các cặp ảnh hiện trong khung so sánh ở cột trái của "Giới thiệu dịch vụ" (có nút Trước/Sau để đổi cặp). Không có cặp ảnh hợp lệ nào thì không hiện khung.', 'isha-core' ) . '</p>';
 
 			echo '<div class="isha-term-group__item">';
 			echo '<label class="isha-term-group__label" for="isha-term-ba-desc">' . esc_html__( 'Mô tả ngắn hiệu quả liệu trình', 'isha-core' ) . '</label>';
 			echo '<textarea name="' . esc_attr( self::FIELD_BA_DESC ) . '" id="isha-term-ba-desc" rows="3" maxlength="' . esc_attr( (string) self::BA_DESC_MAX ) . '" aria-describedby="isha-term-ba-desc-help">' . esc_textarea( $data['ba_desc'] ) . '</textarea>';
-			echo '<p class="description" id="isha-term-ba-desc-help">' . esc_html( sprintf( /* translators: %d: số ký tự tối đa */ __( 'Một đến hai câu, hiện dưới tiêu đề "Hiệu quả liệu trình". Lưu ý: chỉ hiển thị trên tablet và điện thoại (trên máy tính, section này được thay bằng khung so sánh ở cột trái của "Giới thiệu dịch vụ"; nếu nhóm chưa có nội dung giới thiệu thì section vẫn hiện cả trên máy tính). Tối đa %d ký tự, không định dạng.', 'isha-core' ), self::BA_DESC_MAX ) ) . '</p>';
+			echo '<p class="description" id="isha-term-ba-desc-help">' . esc_html( sprintf( /* translators: %d: số ký tự tối đa */ __( 'Một đến hai câu, hiện dưới tiêu đề "Hiệu quả liệu trình". Tối đa %d ký tự, không định dạng.', 'isha-core' ), self::BA_DESC_MAX ) ) . '</p>';
 			echo '</div>';
 
 			echo '<div class="isha-term-group__item">';
@@ -504,7 +505,7 @@ class ISHA_Core_Term_Fields {
 					'max'   => self::BA_MAX,
 					'label' => __( 'Ảnh trước điều trị', 'isha-core' ),
 					/* translators: %d: số cặp ảnh tối đa */
-					'help'  => $ba_warn . sprintf( __( 'Tối đa %d ảnh, cùng tỉ lệ dọc 4:5 (tối thiểu 1200×1500), cùng góc chụp và ánh sáng với ảnh sau; đặt vùng điều trị ở giữa ảnh (khung so sánh trên máy tính là 3:2 nên phần trên và dưới ảnh bị cắt bớt). Ảnh thứ n ở đây ghép cặp với ảnh thứ n ở ô "Ảnh sau điều trị". Chỉ dùng ảnh khách đã đồng ý cho công khai. Quy chuẩn xử lý ảnh: nếu cần che mắt, dùng MỘT dải kính mờ (frosted glass) hoặc Liner pattern của ISHA che ngang vùng mắt, cùng vị trí, cùng độ rộng và cùng độ mờ trên CẢ HAI ảnh trước và sau; không dùng dải màu bệt, không để một ảnh che bằng dải màu còn ảnh kia đeo kính bảo hộ. Hai ảnh nên cùng tông sáng, cùng cân bằng trắng.', 'isha-core' ), self::BA_MAX ),
+					'help'  => $ba_warn . sprintf( __( 'Tối đa %d ảnh, cùng tỉ lệ dọc 4:5 (tối thiểu 1200×1500).', 'isha-core' ), self::BA_MAX ),
 					'id'    => 'isha-term-ba-before',
 				)
 			);
@@ -573,6 +574,27 @@ class ISHA_Core_Term_Fields {
 	 * @param string $modifier Hậu tố class và id.
 	 * @param string $label    Tên nhóm.
 	 */
+	/**
+	 * Ghi chú của ô Đường dẫn, Danh mục cha; bỏ ô Miêu tả. WordPress in các ô này, nên gán ghi chú bằng JS khi trang tải.
+	 *
+	 * @return string
+	 */
+	private static function notes_script() {
+		$notes = array(
+			'slug'   => __( 'Chỉ bao gồm kí tự viết thường, số và dấu gạch ngang, không dùng tiếng Việt.', 'isha-core' ),
+			'parent' => __( 'Chỉ định một danh mục cha để tạo đa cấp. Chẳng hạn, chuyên mục "Chăm sóc da chuyên sâu" là danh mục cha của "Peel và tái tạo bề mặt da".', 'isha-core' ),
+		);
+
+		return '(function(){var n=' . wp_json_encode( $notes ) . ';function run(){'
+			. 'document.querySelectorAll(".term-slug-wrap,.term-parent-wrap,.term-description-wrap").forEach(function(w){'
+			. 'if(w.classList.contains("term-description-wrap")){var d=w.querySelector("p.description");if(d){d.parentNode.removeChild(d);}return;}'
+			. 'var key=w.classList.contains("term-slug-wrap")?"slug":"parent";'
+			. 'var host=w.querySelector("td")||w;var p=host.querySelector("p.description");'
+			. 'if(!p){p=document.createElement("p");p.className="description";host.appendChild(p);}'
+			. 'p.textContent=n[key];});}'
+			. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);}else{run();}})();';
+	}
+
 	private static function open_group( $mode, $modifier, $label ) {
 		$id    = 'isha-term-' . $modifier . '-group';
 		$class = 'form-field isha-term-field isha-term-field--' . $modifier;

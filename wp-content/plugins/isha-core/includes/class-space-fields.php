@@ -158,29 +158,22 @@ class ISHA_Core_Space_Fields {
 					<th scope="row"><?php esc_html_e( 'Trang chủ', 'isha-core' ); ?></th>
 					<td>
 						<label for="isha_space_home">
-							<input type="checkbox" id="isha_space_home" name="isha_space_home" value="1" <?php checked( $data['home'] ); ?> aria-describedby="isha_space_home_desc">
+							<input type="checkbox" id="isha_space_home" name="isha_space_home" value="1" <?php checked( $data['home'] ); ?>>
 							<?php esc_html_e( 'Xuất hiện bài này ở trang chủ', 'isha-core' ); ?>
 						</label>
-						<p class="description" id="isha_space_home_desc">
-							<?php
-							/* translators: %d: số bài tối đa. */
-							echo esc_html( sprintf( __( 'Bài được chọn hiện trong section Không gian ISHA của trang chủ (ảnh đại diện và tên bài, bấm vào mở bài này), tối đa %d bài theo ô Thứ tự. Chưa chọn bài nào thì section dùng ảnh ở mục Trang chủ › Không gian ISHA.', 'isha-core' ), self::HOME_MAX ) );
-							?>
-						</p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="isha_space_subtitle"><?php esc_html_e( 'Tiêu đề nhỏ', 'isha-core' ); ?></label></th>
 					<td>
-						<input type="text" id="isha_space_subtitle" name="isha_space_subtitle" class="large-text" maxlength="<?php echo esc_attr( (string) self::SUBTITLE_MAX ); ?>" value="<?php echo esc_attr( $data['subtitle'] ); ?>" aria-describedby="isha_space_subtitle_desc">
-						<p class="description" id="isha_space_subtitle_desc"><?php esc_html_e( 'Một câu ngắn, chữ nghiêng dưới tên không gian. Ví dụ: Nơi mỗi hành trình bắt đầu.', 'isha-core' ); ?></p>
+						<input type="text" id="isha_space_subtitle" name="isha_space_subtitle" class="large-text" maxlength="<?php echo esc_attr( (string) self::SUBTITLE_MAX ); ?>" value="<?php echo esc_attr( $data['subtitle'] ); ?>">
 					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="isha_space_summary"><?php esc_html_e( 'Mô tả ngắn', 'isha-core' ); ?></label></th>
 					<td>
 						<textarea id="isha_space_summary" name="isha_space_summary" class="large-text" rows="3" maxlength="<?php echo esc_attr( (string) self::SUMMARY_MAX ); ?>" aria-describedby="isha_space_summary_desc"><?php echo esc_textarea( $data['summary'] ); ?></textarea>
-						<p class="description" id="isha_space_summary_desc"><?php esc_html_e( '2–3 câu (tối đa 400 ký tự) hiện ở trang Không gian ISHA. Nội dung chi tiết soạn ở khung soạn thảo phía trên, hiện ở trang của bài.', 'isha-core' ); ?></p>
+						<p class="description" id="isha_space_summary_desc"><?<?php esc_html_e( 'Tối đa 400 ký tự.', 'isha-core' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -193,7 +186,7 @@ class ISHA_Core_Space_Fields {
 								'type'  => 'gallery',
 								'value' => $data['gallery'],
 								'label' => __( 'Ảnh không gian', 'isha-core' ),
-								'help'  => __( '3–12 ảnh ở trang của bài, cạnh dài từ 2000 px, cả dọc và ngang. Chú thích dưới ảnh lấy từ trường Chú thích trong Thư viện phương tiện. Ảnh đại diện (dọc 4:5) dùng ở trang chủ và trang danh sách; chưa đặt thì dùng ảnh đầu tiên ở đây.', 'isha-core' ),
+								'help'  => __( '3–12 ảnh ở trang của bài, cạnh dài từ 2000 px.', 'isha-core' ),
 								'id'    => 'isha-space-gallery',
 								'max'   => self::GALLERY_MAX,
 							)

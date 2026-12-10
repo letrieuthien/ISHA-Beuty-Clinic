@@ -12,7 +12,7 @@
  *
  * Mỗi section:
  *   'label'  => tên thẻ (tab)
- *   'note'   => dòng hướng dẫn (tuỳ chọn)
+ *   'note'   => dòng hướng dẫn (tuỳ chọn): một chuỗi, hoặc mảng các dòng (mỗi dòng xuống hàng riêng); 'note_bullets' => true để hiện các dòng dạng gạch đầu dòng
  *   'fields' => array( khoá => trường )
  *   'groups' => array( khoá => array( 'label' => 'Nhóm %d', 'count' => N, 'columns' => số cột trong admin (tuỳ chọn, 1 đến 4), 'fields' => array( khoá => trường ) ) )
  * Mọi section đều có công tắc "Hiển thị section này" (khoá `enabled`, mặc định bật) do code tự thêm, không khai ở đây.
@@ -110,7 +110,10 @@ return array(
 	),
 	'space'         => array(
 		'label'  => __( 'Không gian ISHA', 'isha-core' ),
-		'note'   => __( 'Section hiện các bài ở menu Không gian ISHA có đánh dấu "Xuất hiện bài này ở trang chủ" (ảnh đại diện và tên bài, bấm vào mở bài), theo ô Thứ tự của bài. Chưa đánh dấu bài nào thì section dùng ảnh dự phòng bên dưới.', 'isha-core' ),
+		'note'   => array(
+			__( 'Nội dung của section Không gian ISHA', 'isha-core' ),
+			__( 'Ưu tiên dùng ảnh của bài viết "Không gian ISHA" trước; nếu không có bài nào được đánh dấu hiện ở trang chủ thì lấy ảnh ở khu vực này.', 'isha-core' ),
+		),
 		'fields' => array(
 			'title'   => array(
 				'type'  => 'text',
@@ -142,12 +145,21 @@ return array(
 	),
 	'results'       => array(
 		'label'  => __( 'Hiệu quả liệu trình', 'isha-core' ),
-		'note'   => __( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, đúng 2 cặp hiện cùng lúc. Mỗi cặp có tiêu đề, ảnh trước, ảnh sau và ghi chú riêng; cặp thiếu một trong hai ảnh thì không hiện, không có cặp nào thì section ẩn.', 'isha-core' ),
+		'note'   => array(
+			__( 'Ảnh trước và sau điều trị dành riêng cho trang chủ, với 2 cặp ảnh hiện cùng lúc.', 'isha-core' ),
+			__( 'Mỗi cặp có tiêu đề, ảnh trước và ảnh sau.', 'isha-core' ),
+			__( 'Cặp nào thiếu một trong hai ảnh thì không hiện. Nếu không có cặp nào thì section ẩn.', 'isha-core' ),
+		),
 		'fields' => array(
 			'title' => array(
 				'type'  => 'text',
 				'label' => __( 'Tiêu đề section', 'isha-core' ),
 				'max'   => 80,
+			),
+			'note' => array(
+				'type'  => 'text',
+				'label' => __( 'Ghi chú dưới ảnh (miễn trừ kết quả)', 'isha-core' ),
+				'max'   => 160,
 			),
 		),
 		'groups' => array(
@@ -165,17 +177,12 @@ return array(
 					'before' => array(
 						'type'  => 'image',
 						'label' => __( 'Ảnh trước điều trị', 'isha-core' ),
-						'help'  => __( 'Ảnh dọc 4:5 (tối thiểu 1200×1500), cùng góc chụp và ánh sáng với ảnh sau; đặt vùng điều trị ở giữa ảnh. Chỉ dùng ảnh khách đã đồng ý cho công khai.', 'isha-core' ),
+						'help'  => __( 'Ảnh dọc 4:5 (tối thiểu 1200×1500)', 'isha-core' ),
 					),
 					'after'  => array(
 						'type'  => 'image',
 						'label' => __( 'Ảnh sau điều trị', 'isha-core' ),
 						'help'  => __( 'Cùng tỉ lệ 4:5, cùng góc chụp và ánh sáng với ảnh trước.', 'isha-core' ),
-					),
-					'note'   => array(
-						'type'  => 'text',
-						'label' => __( 'Ghi chú dưới ảnh (miễn trừ kết quả)', 'isha-core' ),
-						'max'   => 160,
 					),
 				),
 			),
@@ -183,7 +190,6 @@ return array(
 	),
 	'services'      => array(
 		'label'  => __( 'Dịch vụ tiêu biểu', 'isha-core' ),
-		'note'   => __( 'Chỉ nhóm dịch vụ được tick "Dịch vụ tiêu biểu" (Dịch vụ › Nhóm dịch vụ › Sửa) mới hiện ở đây, theo thứ tự hiển thị của nhóm; chưa nhóm nào được tick thì section ẩn. Lời dẫn từng nhóm, ảnh bìa và thứ tự nhập ở cùng màn hình đó; liệu trình nhập tại Dịch vụ.', 'isha-core' ),
 		'fields' => array(
 			'title'      => array(
 				'type'  => 'text',
@@ -209,7 +215,13 @@ return array(
 	),
 	'founder-story' => array(
 		'label'  => __( 'Founder', 'isha-core' ),
-		'note'   => __( 'Câu chuyện của bác sĩ sáng lập. Bên trái là thư viện ảnh 3D: khách lăn chuột, kéo hoặc vuốt ngang để đi qua từng ảnh; hết ảnh thì ảnh chân dung hiện ở giữa kèm chức danh và tên. Bên phải là tiêu đề, câu trích và câu chuyện. Chưa có ảnh gallery thì khung trái chỉ hiện ảnh chân dung. Câu trích và câu chuyện mặc định lấy từ section Tầm nhìn cũ; hãy thay bằng nội dung chính thức.', 'isha-core' ),
+		'note'   => array(
+			__( 'Câu chuyện của bác sĩ sáng lập.', 'isha-core' ),
+			__( 'Bên trái là thư viện ảnh 3D: khách lăn chuột, kéo hoặc vuốt ngang để đi qua từng ảnh; hết ảnh thì ảnh chân dung hiện ở giữa kèm chức danh và tên.', 'isha-core' ),
+			__( 'Bên phải là tiêu đề, câu trích và câu chuyện.', 'isha-core' ),
+			__( 'Chưa có ảnh gallery thì khung trái chỉ hiện ảnh chân dung.', 'isha-core' ),
+		),
+		'note_bullets' => true,
 		'fields' => array(
 			'title'     => array(
 				'type'  => 'text',
@@ -263,7 +275,6 @@ return array(
 	),
 	'events'        => array(
 		'label'  => __( 'Workshop & sự kiện', 'isha-core' ),
-		'note'   => __( 'Sự kiện nhập tại Sự kiện. Trang chủ hiện 3 sự kiện: sự kiện đánh dấu Nổi bật đứng trước, thiếu thì bổ sung bằng sự kiện mới nhất. Bộ lọc theo Loại sự kiện chỉ hiện khi có từ 2 loại. Liên kết "Xem tất cả" dẫn tới trang có slug danh-sach-su-kien. Ảnh lấy từ Ảnh đại diện của sự kiện.', 'isha-core' ),
 		'fields' => array(
 			'title'      => array(
 				'type'  => 'text',
@@ -288,7 +299,6 @@ return array(
 	),
 	'articles'      => array(
 		'label'  => __( 'Tin tức', 'isha-core' ),
-		'note'   => __( 'Bài viết nhập tại Tin tức. Bài được đánh dấu Nổi bật đứng đầu (dùng Ảnh banner 16:10 của bài, không có thì Ảnh đại diện). Liên kết "Xem tất cả" dẫn tới trang Tin tức.', 'isha-core' ),
 		'fields' => array(
 			'eyebrow'    => array(
 				'type'  => 'text',
@@ -313,7 +323,6 @@ return array(
 	),
 	'testimonials'  => array(
 		'label'  => __( 'Lời kể khách hàng', 'isha-core' ),
-		'note'   => __( 'Lời kể nhập tại Lời kể khách hàng; trang chủ hiện tối đa 20 lời kể đã xuất bản và có nội dung (mới nhất trước). Máy tính: từ 6 lời kể trở lên thì chia thành hai dãy thẻ trôi ngược chiều, rê chuột vào một thẻ thì cả hai dãy dừng. Điện thoại: một hàng vuốt ngang kèm thanh tiến trình.', 'isha-core' ),
 		'fields' => array(
 			'eyebrow' => array(
 				'type'  => 'text',

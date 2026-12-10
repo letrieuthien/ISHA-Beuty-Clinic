@@ -34,6 +34,11 @@ class ISHA_Core_Home_Fields {
 	const NONCE_FIELD  = 'isha_home_nonce';
 
 	/**
+	 * Trường ẩn giữ section (thẻ) đang mở khi lưu, để sau khi lưu trang mở lại đúng thẻ đó.
+	 */
+	const ACTIVE_FIELD = 'isha_home_active';
+
+	/**
 	 * Tên input gốc: isha_home[<section>][...].
 	 */
 	const INPUT = 'isha_home';
@@ -77,6 +82,7 @@ class ISHA_Core_Home_Fields {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'register_admin_menu' ) );
 		add_filter( 'parent_file', array( __CLASS__, 'filter_parent_file' ) );
+		add_filter( 'redirect_post_location', array( __CLASS__, 'filter_redirect_location' ), 10, 2 );
 	}
 
 	/* --- Lối tắt "Trang chủ" trong menu quản trị ------------------------------ */
@@ -305,10 +311,26 @@ class ISHA_Core_Home_Fields {
 		}
 
 		return array(
-			'note'   => ( isset( $def['note'] ) && is_string( $def['note'] ) ) ? $def['note'] : '',
+			'note'         => self::normalize_note( $def ),
+			'note_bullets' => ! empty( $def['note_bullets'] ),
 			'fields' => self::normalize_fields( isset( $def['fields'] ) ? $def['fields'] : array() ),
 			'groups' => $groups,
 		);
+	}
+
+	/**
+	 * Ghi chú section: chuỗi, hoặc mảng các dòng (bỏ dòng trống).
+	 *
+	 * @param array $def Khai báo section.
+	 * @return string[]|string
+	 */
+	private static function normalize_note( $def ) {
+		$note = isset( $def['note'] ) ? $def['note'] : '';
+		if ( is_array( $note ) ) {
+			return array_values( array_filter( array_map( 'strval', $note ), 'strlen' ) );
+		}
+
+		return is_string( $note ) ? $note : '';
 	}
 
 	/**
@@ -659,6 +681,45 @@ class ISHA_Core_Home_Fields {
 		return file_exists( $path ) ? (string) filemtime( $path ) : ISHA_CORE_VERSION;
 	}
 
+	/**
+	 * Sau khi lưu, chuyển lại đúng thẻ đang mở: thêm tham số isha_home_tab (section) vào địa chỉ chuyển hướng.
+	 *
+	 * @param string $location Địa chỉ chuyển hướng WordPress dựng sẵn.
+	 * @param int    $post_id  ID trang vừa lưu.
+	 * @return string
+	 */
+	public static function filter_redirect_location( $location, $post_id ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- chỉ đổi hash của địa chỉ chuyển hướng, không ghi dữ liệu.
+		if ( ! isset( $_POST[ self::ACTIVE_FIELD ] ) || ! self::is_home_post( get_post( $post_id ) ) ) {
+			return $location;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$section = sanitize_key( wp_unslash( $_POST[ self::ACTIVE_FIELD ] ) );
+		if ( '' === $section || ! array_key_exists( $section, self::sections() ) ) {
+			return $location;
+		}
+
+		return add_query_arg( 'isha_home_tab', $section, $location );
+	}
+
+	/**
+	 * Section (thẻ) mở khi tải trang: thẻ vừa lưu (tham số isha_home_tab trên URL), không thì thẻ đầu tiên.
+	 *
+	 * @param array $sections id => nhãn.
+	 * @return string
+	 */
+	private static function active_section( array $sections ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- chỉ chọn thẻ mở, không ghi dữ liệu.
+		if ( isset( $_GET['isha_home_tab'] ) ) {
+			$requested = sanitize_key( wp_unslash( $_GET['isha_home_tab'] ) );
+			if ( '' !== $requested && array_key_exists( $requested, $sections ) ) {
+				return $requested;
+			}
+		}
+
+		return (string) array_key_first( $sections );
+	}
+
 	/* --- Hiển thị ---------------------------------------------------------- */
 
 	/**
@@ -694,24 +755,24 @@ class ISHA_Core_Home_Fields {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD, false );
 
 		echo '<div class="isha-home" id="isha-home">';
+		echo '<input type="hidden" id="isha-home-active" name="' . esc_attr( self::ACTIVE_FIELD ) . '" value="">';
 		echo '<p class="description isha-home__hint">' . esc_html__( 'Ô để trống sẽ dùng nội dung mặc định, hiện mờ ngay trong ô.', 'isha-core' ) . '</p>';
 
 		echo '<div class="isha-home__tabs" role="tablist" aria-label="' . esc_attr__( 'Các section của trang chủ', 'isha-core' ) . '">';
-		$active = true;
+		$current = self::active_section( $sections );
 		foreach ( $sections as $id => $label ) {
+			$active = ( (string) $id === $current );
 			echo '<button type="button" role="tab" class="isha-home__tab" id="' . esc_attr( 'isha-home-tab-' . $slugs[ $id ] ) . '"'
 				. ' aria-selected="' . ( $active ? 'true' : 'false' ) . '"'
 				. ' aria-controls="' . esc_attr( 'isha-home-panel-' . $slugs[ $id ] ) . '"'
 				. ' tabindex="' . ( $active ? '0' : '-1' ) . '"'
 				. ' data-section="' . esc_attr( (string) $id ) . '">' . esc_html( $label ) . '</button>';
-			$active = false;
 		}
 		echo '</div>';
 
-		$active = true;
 		foreach ( $sections as $id => $label ) {
+			$active = ( (string) $id === $current );
 			self::render_panel( (string) $id, $slugs[ $id ], $active, $post_id, $defaults );
-			$active = false;
 		}
 
 		echo '</div>';
@@ -829,8 +890,17 @@ class ISHA_Core_Home_Fields {
 		echo '<label for="' . esc_attr( $toggle_id ) . '"><input type="checkbox" id="' . esc_attr( $toggle_id ) . '" name="' . esc_attr( $toggle_name ) . '" value="1"' . checked( $enabled, true, false ) . '> ' . esc_html__( 'Hiển thị section này', 'isha-core' ) . '</label>';
 		echo '</div>';
 
-		if ( '' !== $def['note'] ) {
-			echo '<p class="description isha-home__note">' . esc_html( $def['note'] ) . '</p>';
+		$note_lines = array_filter( is_array( $def['note'] ) ? $def['note'] : array( $def['note'] ), 'strlen' );
+		if ( $note_lines && ! empty( $def['note_bullets'] ) ) {
+			echo '<ul class="description isha-home__note">';
+			foreach ( $note_lines as $line ) {
+				echo '<li>' . esc_html( $line ) . '</li>';
+			}
+			echo '</ul>';
+		} else {
+			foreach ( $note_lines as $line ) {
+				echo '<p class="description isha-home__note">' . esc_html( $line ) . '</p>';
+			}
 		}
 
 		// Gom các trường liền nhau có cùng nhóm (set) thành một fieldset có tiêu đề; mỗi nhóm là một lưới hai cột trên máy tính.

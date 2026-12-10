@@ -130,7 +130,6 @@ class ISHA_Core_Testimonial_Fields {
 
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD, false );
 		?>
-		<p class="description"><?php esc_html_e( 'Tên hiển thị của khách là tiêu đề của bài; ảnh chân dung (tuỳ chọn) đặt ở “Ảnh chân dung” bên phải.', 'isha-core' ); ?></p>
 		<table class="form-table isha-fields" role="presentation">
 			<tbody>
 				<tr>
@@ -138,7 +137,6 @@ class ISHA_Core_Testimonial_Fields {
 					<td>
 						<textarea id="isha_tm_quote" name="isha_tm_quote" class="large-text" rows="4" maxlength="<?php echo esc_attr( (string) self::QUOTE_MAX ); ?>" aria-describedby="isha_tm_quote_desc"><?php echo esc_textarea( $data['quote'] ); ?></textarea>
 						<p class="description" id="isha_tm_quote_desc">
-							<?php esc_html_e( 'Lời khách kể bằng giọng của họ, tối đa 300 ký tự.', 'isha-core' ); ?>
 							<span class="isha-tm-count"><span id="isha_tm_quote_count"><?php echo esc_html( (string) mb_strlen( $data['quote'] ) ); ?></span> / <?php echo esc_html( (string) self::QUOTE_MAX ); ?> <?php esc_html_e( 'ký tự', 'isha-core' ); ?></span>
 						</p>
 					</td>
@@ -152,7 +150,7 @@ class ISHA_Core_Testimonial_Fields {
 								<option value="<?php echo esc_attr( (string) $service_id ); ?>"<?php selected( $data['service_id'], $service_id ); ?>><?php echo esc_html( $label ); ?></option>
 							<?php endforeach; ?>
 						</select>
-						<p class="description" id="isha_tm_service_desc"><?php esc_html_e( 'Tên liệu trình hiển thị dưới tên khách. Danh sách gồm các liệu trình đã xuất bản, nháp, chờ duyệt và riêng tư, kèm tên nhóm trong ngoặc.', 'isha-core' ); ?></p>
+						<p class="description" id="isha_tm_service_desc"><?php esc_html_e( 'Tên liệu trình hiển thị dưới tên khách.', 'isha-core' ); ?></p>
 					</td>
 				</tr>
 			</tbody>
